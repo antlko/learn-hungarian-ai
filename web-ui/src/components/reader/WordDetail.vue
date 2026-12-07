@@ -72,6 +72,7 @@ const emit = defineEmits<{
   (e: 'addCard', token: StoredToken, gloss: string): void
   (e: 'translateSentence'): void
   (e: 'clearSentenceTranslation'): void
+  (e: 'close'): void
 }>()
 
 const { t } = useI18n()
@@ -311,6 +312,18 @@ const statusDisabledReason = computed(() =>
         <div class="flex items-center gap-1">
           <p class="font-mono text-xl" lang="hu">{{ token.form }}</p>
           <SpeakButton :text="token.form" />
+          <!-- The phone sheet has its own handle; the desktop rail needs a way to put the word away. -->
+          <Button
+            v-if="!embedded"
+            variant="ghost"
+            size="icon"
+            class="ml-auto size-8"
+            :aria-label="$t('common.close')"
+            data-testid="word-detail-close"
+            @click="emit('close')"
+          >
+            <X class="size-4" aria-hidden="true" />
+          </Button>
         </div>
         <p v-if="lemma" class="text-sm text-muted-foreground">
           <span lang="hu">{{ lemma.lemma }}</span>

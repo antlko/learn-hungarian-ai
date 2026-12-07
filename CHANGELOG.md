@@ -5,6 +5,12 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.8.2] — 2026-12-07 — Unit words: learning vs not met yet; close the word in the reader
+
+### Added
+- **The unit page's word list says which words are already being learned.** A green check means the word has been met in an exercise (at least one review, or «Знаю»); a dot means it is in the deck but has not come up yet; an empty circle is not in the deck; dashed is no real example. `GET /api/course` gains `plan.units[].started` (derived per request, display only; no scheduling effect).
+- **A close button on the word panel in the reader** (desktop). The phone sheet already had its own.
+
 ## [1.8.1] — 2026-11-21 — «Письмо»: mistakes on demand, delete a piece
 
 ### Added

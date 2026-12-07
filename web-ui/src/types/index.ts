@@ -1484,6 +1484,8 @@ export interface UnitState {
   settled?: number
   /** The unit's words with no card yet — named, so the UI never infers them. */
   notInPlay: string[]
+  /** In-deck words already met in an exercise (reviewed at least once, or known); the other in-deck words wait for a first review. */
+  started?: string[]
   /** Not-in-deck words of an ENROLLED unit that the pack has no sentence to illustrate (derived per request; ADR-072). */
   noExample: string[]
 }

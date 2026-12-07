@@ -759,6 +759,7 @@ onUnmounted(() => {
       @add-card="addCard"
       @translate-sentence="selectedToken && translateSentence(selectedToken)"
       @clear-sentence-translation="clearTranslation"
+      @close="selected = null"
     />
     <!-- Phone: the same panel in a pull-out sheet; the page behind stays live, so
          tapping another word just switches it. -->

@@ -302,6 +302,10 @@ early.
 `source` is `course:<code>`, so the card can say where the word came from. Display-only; no
 effect on scheduling or scope.
 
+**`GET /api/course` — `started`.** Each `plan.units[]` entry has `started: string[]` (always a list):
+the unit's in-deck words already met in an exercise (a card with `reps > 0`, or learned/«Знаю»).
+In-deck words not listed are still waiting for their first review. Derived per request, display only.
+
 **`GET /api/course` — `noExample`.** Each `plan.units[]` entry has `noExample: string[]` (always a
 list): for an ENROLLED unit, the words not yet in the deck that a dry run of the enrolment lookup
 still cannot illustrate with an attested pack sentence. Derived per request, nothing stored; a word

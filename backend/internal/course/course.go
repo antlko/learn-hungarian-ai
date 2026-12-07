@@ -256,6 +256,11 @@ type UnitState struct {
 	// nothing. A unit is forty words; naming them is cheap and lets the word
 	// list show per-word state as fact rather than inference.
 	NotInPlay []string `json:"notInPlay"`
+	// Started names the WordsInPlay words the learner has already met in an
+	// exercise (the lemma has a reviewed card, or is known). The rest of the
+	// in-play words are in the deck but still waiting for a first review. Filled
+	// by the API layer per request; always a list; derived, never stored.
+	Started []string `json:"started"`
 	// NoExample names the NotInPlay words of an ENROLLED unit that the pack has
 	// no attested sentence to illustrate, so enrolment could not give them a
 	// card. Filled by the API layer (a dry run of the enrol lookup, per request,
@@ -327,6 +332,7 @@ func (s *Syllabus) ResolveCounted(progress map[string]Progress, inPlay func(lemm
 		}
 		st.NotInPlay = []string{}
 		st.NoExample = []string{}
+		st.Started = []string{}
 		for _, w := range u.Words {
 			if inPlay(w.Lemma) {
 				st.WordsInPlay++

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Circle, CircleCheck, CircleDashed, Sparkles } from '@lucide/vue'
+import { Circle, CircleCheck, CircleDashed, CircleDot, Sparkles } from '@lucide/vue'
 import { buttonVariants } from '@/components/ui/button'
 import InfoTip from '@/components/common/InfoTip.vue'
 import ProgressRing from '@/components/visual/ProgressRing.vue'
@@ -76,12 +76,13 @@ const fromElsewhere = computed(() =>
   Math.max(0, props.state.wordsInPlay - (props.state.fromHere ?? 0)),
 )
 
-type DeckState = 'in' | 'out' | 'noMaterial'
+type DeckState = 'in' | 'queued' | 'out' | 'noMaterial'
 
 /** An enrol report is evidence about the unit it was produced for, and no other. */
 const report = computed(() => (props.enrol?.unitCode === unit.value.code ? props.enrol : null))
 
 const notInPlay = computed(() => new Set(props.state.notInPlay))
+const started = computed(() => new Set(props.state.started))
 const noExample = computed(() => new Set(props.state.noExample ?? []))
 const noExampleCount = computed(() => noExample.value.size)
 const phraseRows = computed(() =>
@@ -94,12 +95,16 @@ function deckState(w: CourseWord): DeckState {
   // it would be a promise the pack cannot keep.
   if (noExample.value.has(w.lemma)) return 'noMaterial'
   if (report.value?.skipped.some((sk) => sk.lemma === w.lemma && !sk.known)) return 'noMaterial'
-  return notInPlay.value.has(w.lemma) ? 'out' : 'in'
+  if (notInPlay.value.has(w.lemma)) return 'out'
+  // In the deck: met in an exercise already («учится»), or still waiting for the
+  // first review («ещё не встречалось»). Older servers send no list: say 'in'.
+  return props.state.started === undefined || started.value.has(w.lemma) ? 'in' : 'queued'
 }
 
-const icons = { in: CircleCheck, out: Circle, noMaterial: CircleDashed }
+const icons = { in: CircleCheck, queued: CircleDot, out: Circle, noMaterial: CircleDashed }
 const tones = {
   in: 'text-known',
+  queued: 'text-primary/70',
   out: 'text-muted-foreground/50',
   noMaterial: 'text-uncertain',
 }
@@ -255,6 +260,7 @@ const gloss = (w: CourseWord) => pickGloss(w.glossRu, w.glossEn, ui.locale)
             :class="tones[deckState(w)]"
             role="img"
             :aria-label="$t(`plan.word.${deckState(w)}`)"
+            :title="$t(`plan.word.${deckState(w)}`)"
           />
           <span class="min-w-0 flex-1 truncate text-sm">
             <span class="font-semibold" lang="hu">{{ w.lemma }}</span>

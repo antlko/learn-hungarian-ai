@@ -363,7 +363,7 @@ and 1280 px with no scrolling, no toast and no scroll-into-view. The action read
 before enrolment, «Добавить N слов» while enrolled words can still be added (not in the deck,
 minus `noExample`), and the bar is **hidden** otherwise. Words the pack has no sentence for
 (`noExample`) get a quiet line over the list, «N слов пока без примера», with an InfoTip. `/?unit=<code>` redirects to the page; a
-unit becoming fully learned still raises the celebration. On load the page does not scroll,
+unit becoming fully learned still raises the celebration. Each word row's icon tells where it stands: green check = learning (met in an exercise, `started`), blue dot = in the deck but not met yet, empty circle = not in the deck, dashed = no example. On load the page does not scroll,
 except once: if the current node is below the first screenful, `<main>` is scrolled (instant) to
 centre it. Performance: plain node elements, rings only on started units, `content-visibility:
 auto` per tier. `plan.handedOver` adds one small «Куда дальше» link.

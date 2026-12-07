@@ -213,7 +213,8 @@
     "closedNotice": "First settle “{prev}”: {pct}% of {need}%",
     "openAnyway": "Open anyway",
     "word": {
-      "in": "in the deck",
+      "in": "learning: already met in exercises",
+      "queued": "in the deck, not met yet",
       "out": "not in the deck",
       "unknown": "cannot be told from here",
       "partialNotice": "Some of these are already in your deck, but the plan reports a count rather than naming them — so they are left unmarked instead of guessed at. Take the unit on and the list becomes exact.",

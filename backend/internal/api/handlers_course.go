@@ -183,8 +183,57 @@ func (s *Server) handleCourse(c fiber.Ctx) error {
 	if err := s.fillNoExample(&plan); err != nil {
 		return err
 	}
+	if err := s.fillStarted(u.ID, &plan, learned); err != nil {
+		return err
+	}
 	return c.JSON(CourseResponse{Plan: plan, Enrolled: progress, Totals: plan.Totals(),
 		Unlock: course.Unlock{Share: course.UnlockShare, SettledDays: srs.MatureDays}})
+}
+
+// fillStarted names, per unit, the in-play words the learner has already met in
+// an exercise: the lemma has a card with at least one review, or it is learned
+// (known counts — «Знаю» is a decision, not a gap). Words in the deck that are
+// not here are still waiting for their first review. Display only; it never
+// feeds scheduling and mixes no state space.
+func (s *Server) fillStarted(userID int64, plan *course.Plan, learned map[string]bool) error {
+	rows, err := s.db.Query(`
+		SELECT DISTINCT n.lemma_id
+		  FROM card c JOIN note n ON n.id = c.note_id
+		 WHERE n.user_id = ? AND n.lemma_id IS NOT NULL AND c.reps > 0`, userID)
+	if err != nil {
+		return err
+	}
+	ids := []int64{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			rows.Close()
+			return err
+		}
+		ids = append(ids, id)
+	}
+	err = rows.Err()
+	rows.Close()
+	if err != nil {
+		return err
+	}
+	met, err := s.lemmaNames(ids)
+	if err != nil {
+		return err
+	}
+	for i := range plan.Units {
+		st := &plan.Units[i]
+		out := map[string]bool{}
+		for _, l := range st.NotInPlay {
+			out[l] = true
+		}
+		for _, w := range st.Unit.Words {
+			if !out[w.Lemma] && (met[w.Lemma] || learned[w.Lemma]) {
+				st.Started = append(st.Started, w.Lemma)
+			}
+		}
+	}
+	return nil
 }
 
 // fillNoExample names, for each enrolled unit, the words not in the deck that a
