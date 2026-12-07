@@ -306,24 +306,25 @@ const statusDisabledReason = computed(() =>
     <p v-if="!token" class="text-sm text-muted-foreground">{{ $t('reader.pickAWord') }}</p>
 
     <template v-else>
+      <!-- Put the word away: on the white of the rail, above the word's own tinted box. The phone sheet has its own handle. -->
+      <div v-if="!embedded" class="-mb-2 flex justify-end">
+        <Button
+          variant="ghost"
+          size="sm"
+          class="h-8 gap-1 px-2 text-muted-foreground"
+          data-testid="word-detail-close"
+          @click="emit('close')"
+        >
+          <X class="size-4" aria-hidden="true" />
+          {{ $t('common.close') }}
+        </Button>
+      </div>
       <div class="flex flex-col gap-1 rounded-xl border border-tint-mist-edge bg-tint-mist p-3 max-md:order-[-3]">
         <!-- Hearing the form is half of learning it, and this is where the
              learner already is: one click, the device says it. -->
         <div class="flex items-center gap-1">
           <p class="font-mono text-xl" lang="hu">{{ token.form }}</p>
           <SpeakButton :text="token.form" />
-          <!-- The phone sheet has its own handle; the desktop rail needs a way to put the word away. -->
-          <Button
-            v-if="!embedded"
-            variant="ghost"
-            size="icon"
-            class="ml-auto size-8"
-            :aria-label="$t('common.close')"
-            data-testid="word-detail-close"
-            @click="emit('close')"
-          >
-            <X class="size-4" aria-hidden="true" />
-          </Button>
         </div>
         <p v-if="lemma" class="text-sm text-muted-foreground">
           <span lang="hu">{{ lemma.lemma }}</span>
