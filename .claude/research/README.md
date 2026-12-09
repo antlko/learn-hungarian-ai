@@ -55,6 +55,7 @@ In Vue, the same convention in a `<!-- -->` or `//` comment above the component 
 | R24 | [24-written-corrective-feedback.md](24-written-corrective-feedback.md) | A marked essay names place, fix, reason and rule; hint-first is the default but a lock is not; every model claim is labelled; nothing becomes a card | Low-Medium |
 | R25 | [25-exercise-variability.md](25-exercise-variability.md) | Repeating a few items trains the items, not the rule; rotate kinds and sentences per topic, keep the gate; a multi-part item grades each feature once | Medium |
 | R26 | [26-pictures-and-matching.md](26-pictures-and-matching.md) | Pictures help concrete-noun learning only weakly and not grammar; use them as a cue for six locative cases, never as the authority; match only cue-to-form pairs of one lemma | Low-medium |
+| R27 | [27-accent-grading.md](27-accent-grading.md) | An answer missing only diacritics is a successful retrieval: rate Good, keep the spelling note visible, and never derive Hard from accent or slowness (Hard stalls a learning step); replay uses the stored rating | Medium (reasoning + one measured scheduler fact) |
 
 ## Confidence scale
 

@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { CircleHelp } from '@lucide/vue'
 import { Check } from '@lucide/vue'
 import HowItWorks from '@/components/review/HowItWorks.vue'
 import WordProgress from '@/components/common/WordProgress.vue'
-import { daysInterval, type Interval } from '@/lib/interval'
+import { daysInterval, untilInterval, type Interval } from '@/lib/interval'
 import { useI18n } from 'vue-i18n'
-import type { Memory } from '@/types'
+import type { AnswerExplain, DirectionName, Memory } from '@/types'
 
 /**
  * Where this card stands, in one line under the progress strip.
@@ -32,11 +32,15 @@ const props = withDefaults(
     after?: Memory | null
     /** Whether the card's grade preview applies (it is absent from practice cards). */
     scheduled?: boolean
+    /** What the answer just given did to the card and why (ADR-091). */
+    explain?: AnswerExplain | null
+    /** The card's direction: names what the bar measures. */
+    direction?: DirectionName
   }>(),
-  { after: null, scheduled: true },
+  { after: null, scheduled: true, explain: null, direction: 'recognize' },
 )
 
-const { t } = useI18n()
+const { t, locale: uiLocale } = useI18n()
 
 /** The card AFTER the answer once there is one, so the chip moves with the verdict. */
 const shown = computed(() => props.after ?? props.memory)
@@ -76,36 +80,65 @@ const change = computed(() => {
 })
 
 /**
- * The change the answer made, shown for ~1.5 s and then dropped (the bar keeps
- * the new value). A same-day answer on a settled card gives +0 by the
- * scheduler's own arithmetic; say so quietly rather than leave a bare «+0».
+ * The change the answer made, drawn on the bar and kept until the next card
+ * (the component is keyed by card). A bare «+0» is never shown: the pill appears
+ * only when the server's explanation is there to say WHY (`why` below).
  */
-const DELTA_MS = 1500
-const delta = ref<number | null>(null)
-let deltaTimer: number | undefined
-watch(
-  () => props.after,
-  (a) => {
-    window.clearTimeout(deltaTimer)
-    if (!a) {
-      delta.value = null
-      return
-    }
-    delta.value = a.progress - props.memory.progress
-    deltaTimer = window.setTimeout(() => (delta.value = null), DELTA_MS)
-  },
-  { immediate: true },
-)
-onBeforeUnmount(() => window.clearTimeout(deltaTimer))
+const delta = computed<number | null>(() => {
+  if (!props.after || !props.explain) return null
+  return props.after.progress - props.memory.progress
+})
+
+const onSteps = (m: Memory) => m.stage === 'learning' || m.stage === 'relearning'
 
 const settledToday = computed(
   () =>
     props.after !== null &&
     props.after.progress === props.memory.progress &&
-    props.after.stage !== 'learning' &&
-    props.after.stage !== 'relearning' &&
+    !onSteps(props.after) &&
     props.after.stage !== 'new',
 )
+
+const locale = computed(() => (uiLocale.value === 'ru' ? 'ru-RU' : 'en-GB'))
+function dateLabel(iso: string) {
+  return new Date(iso).toLocaleDateString(locale.value, { day: 'numeric', month: 'long' })
+}
+function whenLabel(iso: string) {
+  return label(untilInterval(iso, Date.now()))
+}
+
+/**
+ * Why the bar moved or did not, and what to do next — plain words, from the
+ * server's explanation of THIS answer (ADR-091). Receptive cards have no hint:
+ * a Hard there is the learner's own grade.
+ */
+const why = computed(() => {
+  const x = props.explain
+  const a = props.after
+  if (!x || !a) return null
+  const when = whenLabel(x.nextDue)
+  const moved = a.progress !== props.memory.progress
+  let main = ''
+  if (x.rating === 1) {
+    main = onSteps(a) ? t('review.memory.explain.restart', { when }) : ''
+  } else if (onSteps(a) && !x.stepAdvanced) {
+    const productive = props.direction !== 'recognize' && props.direction !== 'listen'
+    main = t(productive ? 'review.memory.explain.repeatHint' : 'review.memory.explain.repeatHard', { when })
+  } else if (onSteps(a)) {
+    main = t('review.memory.explain.stepDone', { n: x.stepAfter, total: x.stepTotal, when })
+  } else if (!moved) {
+    main = t('review.memory.explain.settled', { when })
+  }
+  if (!main && !moved) main = t('review.memory.explain.unchanged', { when })
+  const mark =
+    x.rating > 1 && x.nextMark
+      ? t('review.memory.explain.nextMark', {
+          mark: t(`review.memory.explain.markName.${x.nextMark.mark}`),
+          date: dateLabel(x.nextMark.approxDate),
+        })
+      : ''
+  return main || mark ? { main, mark } : null
+})
 
 /** «шаг 2 из 2»: `stepsLeft` counts DOWN from `stepsTotal`. Absent once on days. */
 const step = computed(() => {
@@ -129,7 +162,13 @@ const step = computed(() => {
     </span>
     <!-- Where the word is now; the chip above names the stage in words. -->
     <div class="min-w-64 max-w-96 flex-1">
-      <WordProgress :value="shown.progress" :stage="shown.stage" size="card" :delta="delta" />
+      <WordProgress
+        :value="shown.progress"
+        :stage="shown.stage"
+        size="card"
+        :delta="delta"
+        :label="$t(`review.memory.progressOf.${direction}`)"
+      />
     </div>
     <button
       type="button"
@@ -151,7 +190,19 @@ const step = computed(() => {
     >
       {{ $t('review.memory.intervalChange', { from: change.from, to: change.to }) }}
     </span>
-    <p v-if="settledToday" class="animate-tick-up basis-full text-xs text-muted-foreground" data-testid="same-day-note">
+    <!-- A hard word: a label with a plain suggestion, never an action (ADR-093). -->
+    <div v-if="shown.leech" class="flex basis-full flex-wrap items-center gap-2 text-xs" data-testid="leech-note">
+      <span class="inline-flex items-center rounded-md border border-tint-cream-edge bg-tint-cream px-2 py-0.5 font-medium text-foreground">
+        {{ $t('leech.chip') }}
+      </span>
+      <span>{{ $t('leech.hint', { n: shown.lapses }) }}</span>
+    </div>
+    <!-- The reason, whenever the bar did not move (and what comes next). -->
+    <div v-if="why" class="animate-tick-up flex basis-full flex-col gap-0.5 text-xs text-muted-foreground" data-testid="progress-why">
+      <p v-if="why.main" :data-testid="settledToday ? 'same-day-note' : undefined">{{ why.main }}</p>
+      <p v-if="why.mark">{{ why.mark }}</p>
+    </div>
+    <p v-else-if="settledToday" class="animate-tick-up basis-full text-xs text-muted-foreground" data-testid="same-day-note">
       {{ $t('review.memory.sameDay') }}
     </p>
   </div>

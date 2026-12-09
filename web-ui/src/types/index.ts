@@ -288,6 +288,8 @@ export interface Memory {
   intervalDays: number
   reps: number
   lapses: number
+  /** Lapsed often enough to be labelled «трудное слово» (ADR-093). Display only. */
+  leech?: boolean
   /** This card's answers in the review log. */
   correct: number
   total: number
@@ -469,6 +471,8 @@ export interface PracticeAnswerResponse {
   /** Absent = none. */
   gradedFeatures?: FeatureGrade[]
   memory?: Memory
+  /** Present on a counted answer (a real review). */
+  explain?: AnswerExplain
 }
 
 /** Practice volume AND accuracy: a count alone only ever goes up. */
@@ -569,7 +573,7 @@ export interface TrashResponse {
 }
 
 /** How the served queue is arranged: overdue first, or a day-stable shuffle. ADR-026. */
-export type ReviewOrder = 'due' | 'random'
+export type ReviewOrder = 'due' | 'random' | 'fresh'
 
 export interface QueueResponse {
   items: QueueItem[]
@@ -621,6 +625,47 @@ export interface FeatureGrade {
   Correct: boolean
 }
 
+/** One word whose latest typed answer lacked the right marks (ADR-094). */
+export interface SpellingItem {
+  noteId: number
+  direction: DirectionName
+  typed: string
+  correct: string
+  kind: 'length' | 'quality'
+  at: string
+}
+
+export interface SpellingResponse {
+  items: SpellingItem[]
+  total: number
+}
+
+/** Why an answer was rated as it was (review_log.grade_reason, ADR-090). */
+export type GradeReason = 'accent_length' | 'accent_quality' | 'hint' | 'none'
+
+/** The next progress mark a card is expected to reach, as a date only (ADR-091). */
+export interface MarkProjection {
+  mark: 20 | 70 | 100
+  /** Approximate, on the assumption that every answer from here is right. */
+  approxDate: string
+}
+
+/** What one answer did to its card and why: the numbers behind «+0» (ADR-091). */
+export interface AnswerExplain {
+  rating: number
+  reason: GradeReason
+  progressBefore: number
+  progressAfter: number
+  /** 1-based places on the minute-scale steps; 0 when the card is not on them. */
+  stepBefore: number
+  stepAfter: number
+  stepTotal: number
+  stepAdvanced: boolean
+  /** The exact next due instant. */
+  nextDue: string
+  nextMark?: MarkProjection
+}
+
 export interface AnswerResponse {
   correct: boolean
   rating: number
@@ -633,6 +678,8 @@ export interface AnswerResponse {
   acceptedWithAccents?: boolean
   /** The card's memory AFTER this answer, so the interval change can be shown. */
   memory?: Memory
+  /** What the answer did to the card and why; absent on an uncounted practice answer. */
+  explain?: AnswerExplain
   /** Practice only: false when the answer moved nothing (ADR-064). */
   counted?: boolean
   reason?: 'known' | 'new'
@@ -1017,10 +1064,12 @@ export interface LemmaMemory {
   intervalDays: number
   reps: number
   lapses: number
+  /** Any card of the word has lapsed often enough to be labelled (ADR-093). */
+  leech?: boolean
   retrievability: number
   /** Newest last, at most eight. */
   history: boolean[]
-  cards: { direction: DirectionName; progress: number; stage: MemoryStage }[]
+  cards: { direction: DirectionName; progress: number; stage: MemoryStage; leech?: boolean }[]
 }
 
 // ─── Curriculum & grammar drills ───────────────────────────────────────────

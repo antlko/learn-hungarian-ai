@@ -49,7 +49,8 @@ func (s *Server) lemmaMemory(userID, lemmaID int64) (*LemmaMemory, error) {
 		c.mem = srs.MemoryFor(c.st, sched, now, false)
 		cards = append(cards, c)
 		out.Cards = append(out.Cards, LemmaCardMemory{
-			Direction: dir, Progress: c.mem.Progress, Stage: string(c.mem.Stage)})
+			Direction: dir, Progress: c.mem.Progress, Stage: string(c.mem.Stage), Leech: c.mem.Leech})
+		out.Leech = out.Leech || c.mem.Leech
 		out.Lapses += int(c.st.Lapses)
 		if c.st.State != 0 && !c.st.Due.IsZero() && (nextDue.IsZero() || c.st.Due.Before(nextDue)) {
 			nextDue = c.st.Due

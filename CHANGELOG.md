@@ -5,6 +5,21 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.9.0] — 2026-12-09 — Review: a word typed without marks is not a mistake; why progress moved; «New first» order
+
+### Fixed
+- **«+0» forever on words typed without diacritics.** With «accept answers without diacritics» on, `onnel` for `önnel` was accepted but rated Hard, and Hard never advances a learning step, so the word sat on «step 1 of 2» (6%) at every visit. An accepted answer without marks is now rated Good (never Easy; the `spell` direction is still exempt), for the card and for the features it required (ADR-090, R27). A hint still gives Hard, and a slow correct answer is no longer demoted to Hard.
+- **An accepted answer was drawn as a mistake** (red typed word, «нужно» row, an error note). It now shows the green «Верно» with the full spelling, and the note names the mark correctly: ö/ü against o/u are different sounds, á é í ó ő ú ű are long vowels.
+
+### Added
+- **Every answer explains itself** (ADR-091). `AnswerResponse.explain`: the stored rating and its reason, progress before and after, the learning step, the exact next due time and the approximate date of the next milestone (20 / 70 / 100, dry-run, dates only, no invented «N answers to go»). The panel stays until the next card; a zero change always says why and what to do next.
+- **Review order «New first»** (ADR-092, amends ADR-026): four new words, then one that is back in a learning step (or the oldest due review). Opt-in per device; the default stays «by due date», counts, burial and the daily new budget are unchanged. The mix holds at the start of the queue, because every new word still returns twice more the same day.
+- **«Words without marks»** on Progress: words whose latest typed answer was accepted without the marks, with the full spelling (`GET /api/stats/spelling`, ADR-094). A word leaves the list once typed correctly.
+- **«Hard word» label** on a card with 8 or more lapses (ADR-093, R28): a label and two suggestions, no auto-suspend, no scheduling change.
+
+### Changed
+- The progress bar is labelled by direction, and the inspector says «best card» instead of implying a word-level score. `review_log.grade_reason` (migration 00026) is additive and nullable: old rows stay as they are and still replay bit-for-bit; ratings are stored, never re-derived. ADR-070's step text is corrected (learning steps are 1 and 10 minutes, relearning 10).
+
 ## [1.8.2] — 2026-12-07 — Unit words: learning vs not met yet; close the word in the reader
 
 ### Added

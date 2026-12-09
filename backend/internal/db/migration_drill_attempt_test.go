@@ -100,3 +100,54 @@ func TestMigration00025KeepsOldDrillAttempts(t *testing.T) {
 		t.Errorf("attempts left after deleting the user: %d (%v)", n, err)
 	}
 }
+
+// Migration 00026 adds review_log.grade_reason. Rows written before it keep
+// every value and read NULL; nothing is backfilled (ADR-090).
+func TestMigration00026AddsGradeReasonWithoutTouchingOldRows(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "old.db")
+	raw, err := sql.Open("sqlite", path+"?_pragma=foreign_keys(1)")
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw.SetMaxOpenConns(1)
+	gooseMu.Lock()
+	goose.SetBaseFS(embedMigrations)
+	goose.SetLogger(goose.NopLogger())
+	if err := goose.SetDialect("sqlite3"); err != nil {
+		t.Fatal(err)
+	}
+	err = goose.UpTo(raw, "migrations", 25)
+	gooseMu.Unlock()
+	if err != nil {
+		t.Fatalf("migrate to 25: %v", err)
+	}
+	for _, q := range []string{
+		`INSERT INTO user (id, email, password_hash, role) VALUES (1, 'a@example.com', 'x', 'admin')`,
+		`INSERT INTO note (id, user_id, kind, hu, target_form) VALUES (1, 1, 'sentence', 'A ház.', 'ház')`,
+		`INSERT INTO card (id, note_id, direction, due) VALUES (1, 1, 'cloze', '2026-01-01T00:00:00.000Z')`,
+		`INSERT INTO review_log (card_id, rating, state, due, stability, difficulty, elapsed_days, last_elapsed_days, scheduled_days, review_time, correct)
+		 VALUES (1, 2, 1, '2026-01-01T00:00:00.000Z', 1, 5, 0, 0, 0, '2026-01-01T00:00:00.000Z', 1)`,
+	} {
+		if _, err := raw.Exec(q); err != nil {
+			t.Fatalf("%s: %v", q, err)
+		}
+	}
+	if err := raw.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	d, err := Open(path)
+	if err != nil {
+		t.Fatalf("Open (applies 00026): %v", err)
+	}
+	defer d.Close()
+	var rating int
+	var reason sql.NullString
+	if err := d.QueryRow(`SELECT rating, grade_reason FROM review_log WHERE card_id = 1`).
+		Scan(&rating, &reason); err != nil {
+		t.Fatal(err)
+	}
+	if rating != 2 || reason.Valid {
+		t.Errorf("old row: rating=%d reason=%v, want 2 and NULL", rating, reason)
+	}
+}

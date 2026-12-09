@@ -222,9 +222,18 @@ One cloze or produce answer emits **1 card review + N feature reviews**.
 | Outcome | FSRS rating |
 |---|---|
 | correct, latency < learner's median | `Easy` (4) |
-| correct, normal latency | `Good` (3) |
-| correct but slow, or after a hint | `Hard` (2) |
+| correct, normal or slow latency | `Good` (3) |
+| correct, accent-only pass by tolerance | `Good` (3), never `Easy`; reason `accent_length`/`accent_quality` |
+| correct after a hint (or a self-graded «Трудно») | `Hard` (2) |
 | incorrect | `Again` (1) |
+
+Hard is derived from a hint only: on a Learning/Relearning card go-fsrs repeats the step on Hard, so
+a Hard from accent or slowness would stall a card the learner answered correctly (ADR-090,
+[R27](../.claude/research/27-accent-grading.md)). The reason is stored in `review_log.grade_reason`
+(NULL = unknown, written before migration 00026) and replay never reads it. `Engine.Answer` also
+returns `srs.Explain` (rating, reason, step and progress before/after, exact `nextDue`, and
+`srs.ProjectMark`: the date the next 20/70/100 mark is reached by dry-running Good at each due date
+on a fuzz-free copy, ≤12 iterations; ADR-091) — dates only, no «N more answers».
 
 **Only features actually required by the item are graded** — derived from the blanked span's
 `feats`, not from every token in the sentence. Grading unrequired features is what would turn

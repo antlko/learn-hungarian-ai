@@ -129,7 +129,7 @@ func (e *Engine) Answer(in AnswerInput, now time.Time) (AnswerResult, error) {
 		errorClass = string(d.Class)
 
 		// Same policy as the review loop: the right form on a plain keyboard
-		// passes at Hard, with the missing mark underlined. The features the
+		// passes at Good (ADR-090), with the missing mark underlined. The features the
 		// item required WERE produced — the case ending was right; what was
 		// dropped is a diacritic, and that is a perception gap, which
 		// errorClass still reports. A harmony choice can never slip
@@ -137,7 +137,8 @@ func (e *Engine) Answer(in AnswerInput, now time.Time) (AnswerResult, error) {
 		// and the folds do not merge a with e.
 		if d.AccentOnly() && in.AccentTolerance {
 			outcome.Correct = true
-			outcome.PartiallyCorrect = true
+			outcome.PartiallyCorrect = false
+			outcome.Accent = srs.GradeReason(d.AccentReason())
 			res.AcceptedWithAccents = true
 		}
 		// A right verb in the wrong person is its own mistake, and one the diff

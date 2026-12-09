@@ -269,12 +269,14 @@ type CapabilityDTO struct {
 // retrievability, then reps — the Words list's rule), built by
 // srs.Store.CardMemory; Progress is srs.Memory.Progress (ADR-070).
 type LemmaMemory struct {
-	Progress       int     `json:"progress"`
-	Stage          string  `json:"stage"`
-	NextDue        string  `json:"nextDue,omitempty"`
-	IntervalDays   int     `json:"intervalDays"`
-	Reps           int     `json:"reps"`
-	Lapses         int     `json:"lapses"`
+	Progress     int    `json:"progress"`
+	Stage        string `json:"stage"`
+	NextDue      string `json:"nextDue,omitempty"`
+	IntervalDays int    `json:"intervalDays"`
+	Reps         int    `json:"reps"`
+	Lapses       int    `json:"lapses"`
+	// Leech: any card of the word has srs.LeechLapses or more lapses (ADR-093).
+	Leech          bool    `json:"leech"`
 	Retrievability float64 `json:"retrievability"`
 	// History is the best card's last outcomes, most recent LAST, at most 8.
 	History []bool `json:"history"`
@@ -287,6 +289,7 @@ type LemmaCardMemory struct {
 	Direction string `json:"direction"`
 	Progress  int    `json:"progress"`
 	Stage     string `json:"stage"`
+	Leech     bool   `json:"leech"`
 }
 
 // SpeechVoiceDTO is one Piper persona the learner can pick (ADR-079). Name and

@@ -295,7 +295,19 @@ const uncertain = computed(
             {{ $t(`review.memory.chip.${memory.stage}`) }}
           </span>
         </div>
-        <WordProgress :value="memory.progress" :stage="memory.stage" size="detail" />
+        <WordProgress
+          :value="memory.progress"
+          :stage="memory.stage"
+          size="detail"
+          :label="$t('inspector.memory.bestCard')"
+        />
+        <!-- A label, not an action: nothing is suspended or rescheduled (ADR-093). -->
+        <div v-if="memory.leech" class="flex flex-col gap-1" data-testid="leech-note">
+          <span class="inline-flex w-fit items-center rounded-md border border-tint-cream-edge bg-tint-cream px-2 py-0.5 text-xs font-medium text-foreground">
+            {{ $t('leech.chip') }}
+          </span>
+          <p class="text-xs text-muted-foreground">{{ $t('leech.hint', { n: memory.lapses }) }}</p>
+        </div>
         <p v-if="returnsLine" class="text-xs text-muted-foreground">{{ returnsLine }}</p>
         <p class="text-xs tabular-nums text-muted-foreground">
           {{ $t('inspector.memory.counts', { reps: memory.reps, lapses: memory.lapses }) }}

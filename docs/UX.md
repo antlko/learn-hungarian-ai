@@ -708,11 +708,20 @@ queue the server serves — unchanged, every number on it unchanged
 ([ADR-021](../.claude/DECISIONS.md#adr-021)) — is dealt out by the client in **sets**
 ([ADR-026](../.claude/DECISIONS.md#adr-026)).
 
+- **A hard word** (ADR-093, [R28](../.claude/research/28-leeches.md)): a card with 8 or more
+  lapses (`srs.LeechLapses`, a heuristic) shows a «трудное слово» chip and one plain line under the
+  stage line and in the word inspector's memory block: ask the teacher to explain it another way, or
+  mark «Знаю» if it is really known; the schedule is unchanged. A label, never an action: no
+  auto-suspend, no counter.
 - **Size and order are per-device chips on the start screen** (§4.5, ADR-028 — until
   2026-09-03 they sat above the bar), like practice round length (ADR-024): 10 / 15 / 20 / 30,
   default 15; «сначала просроченные» (the default — the most overdue card is decaying fastest)
   or «вперемешку», a random order that is **stable for the day** so a reload cannot reshuffle
-  the remainder. Chosen before the sitting; changing one mid-sitting means going back to the
+  the remainder, or «сначала новые» (opt-in, [ADR-092](../.claude/DECISIONS.md#adr-092)): the day's
+  new words are dealt four to one with due cards at the START of the queue, so a long backlog does
+  not bury them. When chosen, one line beside the chips gives the «к повторению» count and says the
+  mix holds only at the start and that every new word still comes back twice more today. The
+  default stays by due date; the same cards, counts, burial and daily budgets as the other orders. Chosen before the sitting; changing one mid-sitting means going back to the
   start screen. Practice rounds are one set and read neither.
 - **A sitting survives navigation, not a reload** (ADR-065). It stays in the store; opening
   the tutor or any other screen and returning to the same pile resumes at the same card, with
@@ -749,9 +758,20 @@ queue the server serves — unchanged, every number on it unchanged
   only on rows), «62% прогресс» in `tabular-nums`, `role="progressbar"` with an `aria-valuetext`
   («прогресс 62 из 100, повторяю»). Before the answer it stands at the queue item's value;
   after it the fill animates to the response's value (not under reduced motion) and a pill shows
-  the change for ~1.5 s: «+4» in the success tone, a fall as «−58» with a down arrow in the
-  muted tone (never red: it is a fact about the word, not a failure), and when a settled card
-  gives «+0» one quiet line says «сегодня уже повторяли — память растёт от перерывов». It is
+  the change: «+4» in the success tone, a fall as «−58» with a down arrow in the
+  muted tone (never red: it is a fact about the word, not a failure). The pill and the lines below
+  it **stay until the next card** (amended 2026-12-09, [ADR-091](../.claude/DECISIONS.md#adr-091)) and
+  come from the server's `explain`, never a client guess. The bar is labelled per direction
+  («венгерский → русский», «форма в предложении»…), not «прогресс слова»: a card has its own bar. **A
+  bare «+0» never appears**: whenever the bar did not move, one plain line says why and what to do —
+  with a hint «шаг повторится через ~X мин; ответьте без подсказки, чтобы перейти дальше», «Трудно»
+  on a receptive card «повторяет шаг», a miss «шаг начнётся заново», a settled card «сегодня уже
+  повторяли… следующий показ через ~X» — plus «следующая метка — …: примерно {дата}, если отвечать
+  верно» (a date, never a count of answers). On a card on the minute steps the «Трудно» button says
+  «повторит шаг». **An accepted no-diacritics answer is a hit** (amended 2026-12-09, ADR-090): the
+  green «Верно» line with the full form, no red diff, and a spelling note naming the class — ö/ü
+  against o/u «разные звуки», á é í ó ő ú ű «длинный гласный». The inspector's bar is labelled
+  «прогресс лучшей карточки». It is
   progress, never a score, points or level; 100 = about half a year between showings and the
   word still comes back. In **practice** a counted answer shows the same after-state and
   enables undo (`canUndo` only after a counted answer); an uncounted one says why in one quiet
@@ -1596,6 +1616,12 @@ element is keyboard-operable. Section order:
    the learner does not yet count, glossed through `lib/gloss.ts`. «Хочу выучить» calls the same
    `POST /api/notes` the reader uses (a duplicate says «уже есть»). Nothing here is stored or
    only rises; both figures can go down.
+2a. **«Слова без значков»** (`SpellingList`, `GET /api/stats/spelling`, [ADR-094](../.claude/DECISIONS.md#adr-094)),
+   a quiet card above the checkpoints: words whose latest typed answer was accepted without the
+   right marks, as «typed → full spelling» plus a plain kind («значок долготы» / «точки над
+   гласным»), newest first, at most 30 and «и ещё N». A word leaves the list by itself when it is
+   typed with its marks. Display only: no scoring, no count badge, no scheduling; empty state
+   «Пока таких слов нет…»; a failed load hides the card.
 2. **Lemma curve** (`LemmaCurve`). Hover/touch crosshair with date and count, ← → / Home / End
    from the keyboard, range 30 дн · 90 дн · всё (client-side), dashed reference lines from the
    server's plan targets (labelled as reference points, not judgements), table alternative.

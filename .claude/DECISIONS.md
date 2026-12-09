@@ -3015,7 +3015,7 @@ GPU libraries).
 | Stage | Progress |
 |---|---|
 | new | 0 |
-| learning, relearning | 0–19: `floor(20·(done+1)/(total+1))`, done = steps total − steps left (default steps: 6, then 13) |
+| learning, relearning | 0–19: `floor(20·(done+1)/(total+1))`, done = steps total − steps left (default steps: learning {1, 10} min, relearning {10} min; progress 6 on step 1 of 2, then 13 on step 2) |
 | young (< 21 d) | 20–69: `20 + floor(50·min(S/21, 1))` |
 | mature (≥ 21 d) | 70–100: `70 + floor(30·clamp(ln(S/21)/ln(180/21), 0, 1))` |
 
@@ -3023,7 +3023,7 @@ S is FSRS stability in days. 180 days (`srs.ProgressFullDays`) is a declared dis
 
 **Behaviour.** It rises on correct answers and falls on a lapse (relearning is below 20). It never counts up on its own: time passing changes nothing, only answers do. Display-only: never called a score, points or level; no XP-like surface (see the motivation invariants).
 
-**Known edges, documented not patched.** Interval fuzz can flip a card between mature and young at the 21-day boundary, so a correct answer may show a small drop (−1; up to −9 in the property test, because the mature band is by interval and the fuzzed interval can exceed S) and the stage chip flips with it. A same-day answer on a settled card shows +0 by FSRS's own arithmetic. The property test logs these flips.
+**Known edges, documented not patched.** Interval fuzz can flip a card between mature and young at the 21-day boundary, so a correct answer may show a small drop (−1; up to −9 in the property test, because the mature band is by interval and the fuzzed interval can exceed S) and the stage chip flips with it. A same-day answer on a settled card shows +0 by FSRS's own arithmetic (amended by [ADR-091](#adr-091): the screen now says why and gives the next date; and the step text above corrected from "6, then 13" to the real steps). The property test logs these flips.
 
 **Consequences.** `WordRow.progress`, `DeckStages.progress` (deciles of words with a reviewed card), `memory` on the lemma detail. Deciles count words by memory state, not reviews, so "every review number comes from `srs.Breakdowns`" still holds.
 
@@ -3334,3 +3334,57 @@ S is FSRS stability in days. 180 days (`srs.ProgressFullDays`) is a declared dis
 - **Helper.** `langpack/tools/picture_coverage.py` (offline, not shipped) lists top-frequency nouns that could get a picture: 22/300 (7.3%), a lower bound because top-frequency nouns are abstract.
 
 **Rejected.** OpenMoji / Mulberry (CC BY-SA inside an MIT binary needs an owner decision); Twemoji (attribution burden, no gain); ARASAAC (NC); system emoji fonts (differ per OS; cross-platform misreadings, Miller et al., ICWSM 2016); picture dictation (weakest evidence); **"name the picture"** as a grammar drill (grades a lemma and would mix the two state spaces; the future form is an additive picture cue on word cards, **not built**); listening ([ADR-084](#adr-084) removed the ear trainer at the owner's request; nothing here blocks adding audio later).
+
+## ADR-090 — An accepted accent-only answer is Good; Hard comes from a hint only
+
+**Status:** accepted 2026-12-09 *(user report)* · research [R27](research/27-accent-grading.md) · amends the derived-rating rule (Hard from accent or slowness) · see [ADR-003](#adr-003)
+
+**Context.** With «Принимать ответ без диакритики» on (default), `onnel` for `önnel` was accepted but rated Hard (`PartiallyCorrect`). In go-fsrs v4 Hard on a Learning/Relearning card does not advance `RemainingSteps`, so the card stayed at «шаг 1 из 2», progress 6, «+0», forever: the learner was penalised for an answer the app had accepted.
+
+**Decision.**
+- An accent-only answer accepted through tolerance (still skipped for `spell`) rates **Good** (`Correct`, not `PartiallyCorrect`), for the card and for the required features, in review, practice and the drill path. It never reaches Easy.
+- `DeriveRating` derives **Hard only from a hint**. Accent and slowness never derive Hard. An explicit self-graded Hard (receptive cards) stays as the learner chose.
+- The reason is stored: migration `00026_review_grade_reason.sql` adds `review_log.grade_reason TEXT` (`accent_length` | `accent_quality` | `hint` | `none`; NULL = unknown, no backfill). `srs.Outcome.Accent` -> `srs.DeriveReason` -> `Engine.Answer` -> `AppendLog`.
+- **Replay uses the stored rating** and never re-derives one, so old logs (with Hard-in-learning) replay bit for bit. `grade_reason` is an explanation, not an input.
+- The UI treats an accepted answer as a hit (green «Верно», no diff) with a spelling note that names the class: ö/ü against o/u is a different sound, á/é/í/ó/ő/ú/ű a long vowel.
+
+**Rejected.** Keep Hard and teach «Трудно» to advance (would be a scheduling change, ADR-003); rewrite old ratings (breaks replay); a «tolerance rates Hard» setting (a second knob for one rule).
+
+**Consequences.** `profile` export/import carry the column with no manifest change (columns are discovered); an export without it imports with NULL. Slow-but-correct answers no longer rate Hard: latency is reported through `median_ms` and the automaticity flag.
+
+## ADR-091 — The answer explains itself: reason, step, next date and next mark
+
+**Status:** accepted 2026-12-09 · research [R27](research/27-accent-grading.md) · amends [ADR-039](#adr-039) and [ADR-070](#adr-070)
+
+**Context.** After an answer the bar showed a client-computed delta for 1.5 s, and a bare «+0» with no reason; the step text in ADR-070 ("6, then 13") also misdescribed the real steps.
+
+**Decision.** `POST /api/review/answer` (and a counted `/api/practice/answer`) returns `explain`: the stored `rating` and `reason`, `progressBefore`/`progressAfter`, `stepBefore`/`stepAfter`/`stepTotal`, `stepAdvanced`, the exact `nextDue`, and `nextMark {mark: 20|70|100, approxDate}` from the pure `srs.ProjectMark`: Good dry-run at each due date on a copy of the state, fuzz off, at most 12 iterations, using the scheduler itself (ADR-003). **Dates only**: no «N more answers», which ADR-039 forbids as an invented threshold. The widget is labelled per direction («венгерский → русский»), keeps the result until the next card, and whenever the bar did not move says why and what to do next in plain words.
+
+**Consequences.** `MemoryMeter.vue` no longer computes the delta by itself; the Hard button says it repeats the step on the minute steps.
+
+## ADR-092 — «Сначала новые»: an opt-in review order that interleaves new words with due ones
+
+**Status:** accepted 2026-12-09 *(user request)* · amends [ADR-026](#adr-026) (set size and order) · builds on [ADR-016](#adr-016) and [ADR-021](#adr-021)
+
+**Context.** Order `due` serves all due cards first and the day's new words after them; with a long backlog a learner may never reach the new words in a sitting, and the daily new budget is then spent only on paper.
+
+**Decision.** `?order=fresh` (per-device chip «сначала новые», default stays `due`) changes only the final ORDER. Selection, the day cap, burial, deferrals, the global new budget and every `QueueCounts`/`Breakdowns` figure are those of `due` (a test pins the parity). The due items are split into L (learning/relearning, step elapsed) and R (graduated, due today, oldest first); the pure `interleaveFresh(N, L, R)` deals 4 new, then 1 from L (from R when L is empty), and repeats; when N runs out, L then R follow; with no new cards the due order is unchanged. `spreadSentences` runs last over the whole list. The screen says the mix holds at the start of the queue and that each new word still returns twice more today (its learning steps).
+
+**Rejected.** Making it the default (changes every existing learner's session unasked); a 1:1 mix (the day's new words would still be last in a long queue); changing the new budget (ADR-016 keeps it global).
+
+## ADR-093 — A card that keeps failing is labelled «трудное слово», nothing more
+
+**Status:** accepted 2026-12-09 *(user request)* · research [R28](research/28-leeches.md) · builds on [ADR-070](#adr-070)
+
+**Decision.** A card with `srs.LeechLapses` (8, exported; a heuristic borrowed from Anki's default, not an FSRS rule) or more lapses is labelled: `Memory.leech`, `LemmaMemory.leech` (any card), `LemmaCardMemory.leech`. The word inspector and the review card's progress line show a «трудное слово» chip with one plain suggestion: ask the tutor to explain the word, or mark «Знаю». **No auto-suspend, no migration, no scheduling change**, no counter; the label is read from the stored `card.lapses` at request time and disappears with the data.
+
+**Rejected.** Auto-suspend (a schedule change made unasked; Anki's own default is debated); a leech count on Progress (a score-like surface); deriving the threshold from FSRS (it has none, [R3](research/03-fsrs.md)).
+
+## ADR-094 — A spelling list on Progress, derived from the review log
+
+**Status:** accepted 2026-12-09 *(user request)* · follows [ADR-090](#adr-090) · research [R27](research/27-accent-grading.md)
+
+**Decision.** `GET /api/stats/spelling` lists words whose LATEST typed answer (per card) was accepted by accent tolerance: `review_log.grade_reason IN ('accent_length','accent_quality')` plus `review_log.answer`; the full form is resolved from the note at read time (`expectedAnswer`), so nothing new is stored. Newest first, one row per word, 30 rows plus `total`, trashed words excluded. A word typed with its marks drops off by itself. It sits on the Progress screen with plain wording («Слова без значков»), an empty state, and no score, badge or scheduling. Old rows (NULL `grade_reason`) are simply absent: the list starts when the column does.
+
+**Rejected.** Backfilling old rows by re-diffing their answers (rewrites history and guesses); a stored list table (a second copy that can drift); counting "accent mistakes" as a figure (a score of a non-error, ADR-090).
+

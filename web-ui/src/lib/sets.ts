@@ -20,7 +20,7 @@ export const SET_SIZES = [10, 15, 20, 30] as const
 export type SetSize = (typeof SET_SIZES)[number]
 export const DEFAULT_SET_SIZE: SetSize = 15
 
-export type ReviewOrder = 'due' | 'random'
+export type ReviewOrder = 'due' | 'random' | 'fresh'
 
 const SIZE_KEY = 'tanulom.review.setSize'
 const ORDER_KEY = 'tanulom.review.order'
@@ -36,7 +36,8 @@ function readSize(): SetSize {
 
 function readOrder(): ReviewOrder {
   try {
-    return localStorage.getItem(ORDER_KEY) === 'random' ? 'random' : 'due'
+    const v = localStorage.getItem(ORDER_KEY)
+    return v === 'random' || v === 'fresh' ? v : 'due'
   } catch {
     return 'due'
   }

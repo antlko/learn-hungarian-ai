@@ -16,10 +16,15 @@ func TestDeriveRating(t *testing.T) {
 		{"wrong", Outcome{Correct: false}, Again},
 		{"wrong even if fast", Outcome{Correct: false, Duration: time.Second, MedianDuration: median}, Again},
 		{"correct after a hint is not retrieval", Outcome{Correct: true, UsedHint: true}, Hard},
-		{"correct but only nearly", Outcome{Correct: true, PartiallyCorrect: true}, Hard},
+		{"correct but only nearly is still Good", Outcome{Correct: true, PartiallyCorrect: true}, Good},
+		{"accent pass (length) is Good", Outcome{Correct: true, Accent: ReasonAccentLength}, Good},
+		{"accent pass (quality) is Good", Outcome{Correct: true, Accent: ReasonAccentQuality}, Good},
+		{"accent pass is capped at Good even when fast", Outcome{Correct: true, Accent: ReasonAccentQuality, Duration: time.Second, MedianDuration: median}, Good},
+		{"hint beats an accent pass", Outcome{Correct: true, UsedHint: true, Accent: ReasonAccentLength}, Hard},
+		{"accent on a wrong answer is still wrong", Outcome{Correct: false, Accent: ReasonAccentLength}, Again},
 		{"correct and fast", Outcome{Correct: true, Duration: 2 * time.Second, MedianDuration: median}, Easy},
 		{"correct at typical speed", Outcome{Correct: true, Duration: 5 * time.Second, MedianDuration: median}, Good},
-		{"correct but laboured", Outcome{Correct: true, Duration: 20 * time.Second, MedianDuration: median}, Hard},
+		{"slow is not an error: laboured stays Good", Outcome{Correct: true, Duration: 20 * time.Second, MedianDuration: median}, Good},
 		{"no latency data", Outcome{Correct: true}, Good},
 	}
 	for _, tt := range tests {

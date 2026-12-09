@@ -255,9 +255,25 @@ const expectedAnswer = computed(
  */
 const verdictKind = computed<'diff' | 'correct' | 'expected'>(() => {
   const r = store.result
-  if (r?.diff && !r.diff.match) return 'diff'
+  // An accepted answer is a hit even when the diff still shows a missing
+  // accent (tolerance): never the red diff for something that was right.
   if (r?.correct) return 'correct'
+  if (r?.diff && !r.diff.match) return 'diff'
   return 'expected'
+})
+
+/**
+ * The spelling note under an accepted-without-accents answer, naming the class
+ * the server stored: ö/ü against o/u is a different SOUND; á/é/í/ó/ő/ú/ű is
+ * a LONG vowel. Never error wording: the answer was right.
+ */
+const acceptedNote = computed(() => {
+  const r = store.result
+  const expected = r?.expected || store.current?.targetForm || ''
+  const kind = r?.explain?.reason
+  if (kind === 'accent_quality') return t('review.acceptedAccentsQuality', { expected })
+  if (kind === 'accent_length') return t('review.acceptedAccentsLength', { expected })
+  return t('review.acceptedAccents', { expected })
 })
 
 /**
@@ -485,7 +501,7 @@ const tutorChips = computed<TutorChip[]>(() => {
     }
   }
   const res = store.result
-  const missed = !!res?.diff && !res.diff.match
+  const missed = !!res?.diff && !res.diff.match && !res.correct
   // `targetFeats` is null from an older server for a form with no features.
   const whyForm = (c.targetFeats?.length ?? 0) > 0 || (!!c.lemma && c.targetForm !== c.lemma) ? [chip('whyForm')] : []
   switch (c.direction) {
@@ -504,6 +520,12 @@ const tutorChips = computed<TutorChip[]>(() => {
 })
 
 type RatingKey = 'again' | 'hard' | 'good' | 'easy'
+/** «Трудно» on a card on the minute steps repeats the step; the button says so. */
+function hardRepeats(key: RatingKey) {
+  const stage = store.current?.memory?.stage
+  return key === 'hard' && store.mode === 'review' && (stage === 'learning' || stage === 'relearning')
+}
+
 /** Good and Easy are capped at Hard once «Подсказка» showed the answer; the buttons say so. */
 function capped(key: RatingKey) {
   return store.usedHint && (key === 'good' || key === 'easy')
@@ -1389,6 +1411,8 @@ const ratingKeys = [
             :key="store.current.cardId"
             :memory="store.current.memory"
             :after="store.result?.memory ?? null"
+            :explain="store.result?.explain ?? null"
+            :direction="store.current.direction"
           />
           <!--
             Phone: «Знаю» lives up here, a screen away from «Дальше» and the
@@ -1674,7 +1698,7 @@ const ratingKeys = [
               v-if="store.result?.acceptedWithAccents"
               class="text-center text-xs leading-relaxed text-uncertain"
             >
-              {{ $t('review.acceptedAccents', { expected: store.result?.expected || store.current.targetForm }) }}
+              {{ acceptedNote }}
             </p>
 
             <FeatureChips v-if="store.result" :features="store.result.gradedFeatures" />
@@ -1818,6 +1842,10 @@ const ratingKeys = [
                      button says so. The tutor does not do this (ADR-046). -->
                 <span v-if="capped(r.key)" class="text-[10px] leading-tight text-uncertain">
                   {{ $t('review.ratings.cappedHard') }}
+                </span>
+                <!-- On the minute steps Hard repeats the step instead of moving on. -->
+                <span v-if="hardRepeats(r.key)" class="text-[10px] leading-tight text-muted-foreground">
+                  {{ $t('review.ratings.hardRepeats') }}
                 </span>
                 <!-- What this grade schedules, from the scheduler's own preview.
                      Approximate, and absent in practice. -->

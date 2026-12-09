@@ -320,7 +320,7 @@
       "accentTolerance": "Accept answers without diacritics",
       "accentKeys": "Show buttons for á é ő ű…",
       "accentKeysHint": "This device only. Answers count without diacritics too — the buttons are for writing exactly.",
-      "accentToleranceHint": "Type viszlat for viszlát and the answer counts, rated Hard, with the missing mark underlined: hat and hát are different words, and vowel length stays something to learn. The spelling direction is exempt — it exists precisely for the diacritics."
+      "accentToleranceHint": "Type viszlat for viszlát and the answer counts like any correct one (rated Good), with the missing mark underlined: hat and hát are different words, and vowel length stays something to learn. The spelling direction is exempt — it exists precisely for the diacritics."
     },
     "drill": {
       "title": "Grammar drills",
@@ -810,6 +810,7 @@
     },
     "ratings": {
       "cappedHard": "counts as Hard",
+      "hardRepeats": "repeats the step",
       "again": "Again",
       "hard": "Hard",
       "good": "Good",
@@ -829,7 +830,9 @@
     "paceDays": "Started today: {today} of {perDay} cards. At this pace the queue clears in about {days} days.",
     "paceWhy": "The limit is a guard, not a fault. Every new word comes back for review again and again; taking a hundred today means a queue three weeks from now that cannot be cleared. That is how people quit.",
     "pacePace": "Change the pace",
-    "acceptedAccents": "Accepted without diacritics. The full spelling is “{expected}”: vowel length changes meaning in Hungarian.",
+    "acceptedAccents": "Accepted without diacritics. The full spelling is “{expected}”.",
+    "acceptedAccentsLength": "Accepted without the length mark. It is spelled “{expected}”: in Hungarian a long vowel (á, é, í, ó, ő, ú, ű) changes the word.",
+    "acceptedAccentsQuality": "Accepted without the dots. It is spelled “{expected}”: ö and o (ü and u) are different sounds, not one sound held longer.",
     "putInForm": "Put into the right form:",
     "typeAnswerWord": "one Hungarian word",
     "cardType": "card type",
@@ -914,7 +917,9 @@
       "label": "Order",
       "due": "by due date",
       "random": "shuffled",
-      "hint": "\"By due date\" serves the fastest-fading cards first. \"Shuffled\" is one random order for the whole day."
+      "fresh": "new first",
+      "freshNote": "To review: {n}. New words come at the start of the queue, mixed in with reviews (four new, one review). Every new word still comes back twice more today.",
+      "hint": "\"By due date\" serves the fastest-fading cards first. \"Shuffled\" is one random order for the whole day. \"New first\" mixes new words in with reviews at the start of the queue; the same words and the same daily limit."
     },
     "answerMode": {
       "label": "Answers",
@@ -978,7 +983,7 @@
       "buttonsTitle": "What each button schedules",
       "button": {
         "again": "Again — the word comes back in about a minute.",
-        "hard": "Hard — the word comes back, but not as soon as after Good.",
+        "hard": "Hard — the word comes back, but not as soon as after Good. On the learning steps the step repeats instead of advancing.",
         "good": "Good — the next step (about 10 minutes on the learning steps) or, once the steps are done, a gap of days.",
         "easy": "Easy — the longest gap; on the learning steps the word moves straight to days."
       },
@@ -1001,6 +1006,27 @@
         "relearning": "relearning"
       },
       "stepShort": "step {n} of {total}",
+      "progressOf": {
+        "recognize": "Hungarian → English",
+        "produce": "English → Hungarian",
+        "listen": "listening",
+        "cloze": "form in a sentence",
+        "spell": "spelling"
+      },
+      "explain": {
+        "stepDone": "Step {n} of {total} done: the word comes back in ~{when}.",
+        "repeatHint": "With a hint the step repeats in ~{when}. Answer without a hint to move on.",
+        "repeatHard": "Hard repeats the step: the word comes back in ~{when}. Answer Good to move on.",
+        "restart": "A miss: the step starts over, and the word comes back in ~{when}.",
+        "settled": "You already reviewed this word today, and memory grows from breaks, so the bar did not move. Next showing in ~{when}.",
+        "unchanged": "The bar did not move. Next showing in ~{when}.",
+        "nextMark": "Next mark — {mark}: about {date}, if you keep answering correctly.",
+        "markName": {
+          "20": "“reviewing”",
+          "70": "“settled”",
+          "100": "100%"
+        }
+      },
       "unseen": "first time",
       "interval": "interval",
       "intervalChange": "{from} → {to}",
@@ -1474,6 +1500,16 @@
     "inDeck": "in the deck",
     "tile": { "inDeck": "Words in deck", "known": "Learned", "solid": "Solid in grammar" },
     "known": "learned",
+    "spelling": {
+      "title": "Words typed without marks",
+      "intro": "Words you last typed without the dots or length marks: the answer counted, and here is the full spelling. A word leaves the list once you type it with its marks.",
+      "empty": "None right now: everything you typed had its marks.",
+      "more": "and {n} more",
+      "kind": {
+        "length": "length mark",
+        "quality": "dots over the vowel"
+      }
+    },
     "byProgress": {
       "title": "Words by progress",
       "hint": "How many words sit in each tenth of the 0 to 100 scale. The marks are the stage boundaries.",
@@ -1598,6 +1634,10 @@
     "voicesFound": "Hungarian voices on this device: {n}",
     "compactHint": "Sounds robotic? That is the built-in “compact” voice — your system has a better one, it just needs downloading. macOS: Accessibility → Spoken Content → System Voice → Manage Voices, and pick the Hungarian entry marked Enhanced or Premium. Windows: Time & Language → Speech → Manage voices. It appears in the list above once installed. While the voice is a compact one the app reads slightly slower, which makes vowel length easier to hear."
   },
+  "leech": {
+    "chip": "hard word",
+    "hint": "{n} misses so far. Ask the teacher to explain this word another way, or mark it “Know it” if you really know it. Its schedule is unchanged."
+  },
   "wordProgress": {
     "label": "progress",
     "aria": "progress {n} of 100, {stage}",
@@ -1609,6 +1649,7 @@
   "inspector": {
     "memory": {
       "toggle": "How well I know this word",
+      "bestCard": "best card’s progress",
       "title": "Memory of the word",
       "returnsIn": "comes back in {when}",
       "dueNow": "due now",

@@ -27,8 +27,10 @@ const props = withDefaults(
     size?: 'row' | 'card' | 'detail'
     /** Change from the answer just given. Absent = no pill. */
     delta?: number | null
+    /** Names what the bar measures; defaults to the plain «прогресс». */
+    label?: string
   }>(),
-  { stage: null, size: 'card', delta: null },
+  { stage: null, size: 'card', delta: null, label: '' },
 )
 
 const { t } = useI18n()
@@ -133,7 +135,7 @@ const deltaSpoken = computed(() => {
     >
       <!-- Fixed width for «0%»…«100%»: the bar beside it never changes size. -->
       <span class="inline-block min-w-[4ch] text-right">{{ pct }}%</span><span v-if="labelled" class="ml-1 text-xs font-normal text-muted-foreground">{{
-        $t('wordProgress.label')
+        label || $t('wordProgress.label')
       }}</span>
     </span>
   </div>

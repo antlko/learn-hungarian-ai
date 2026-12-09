@@ -132,6 +132,10 @@ type Order string
 const (
 	OrderDue    Order = "due"
 	OrderRandom Order = "random"
+	// OrderFresh interleaves the day's new words with the due ones at the START
+	// of the queue (4 new : 1 due), so a long review backlog does not push every
+	// new word to the end. Opt-in; ADR-092.
+	OrderFresh Order = "fresh"
 )
 
 // ParseOrder maps a query parameter to an Order; blank is OrderDue.
@@ -139,7 +143,7 @@ func ParseOrder(s string) (Order, bool) {
 	switch Order(s) {
 	case "":
 		return OrderDue, true
-	case OrderDue, OrderRandom:
+	case OrderDue, OrderRandom, OrderFresh:
 		return Order(s), true
 	}
 	return "", false
@@ -274,7 +278,11 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 	if order == OrderRandom {
 		shuffleDayStable(items, userID, now)
 	}
-	items = spreadSentences(items)
+	// OrderFresh spreads once, at the very end, over the interleaved list.
+	if order != OrderFresh {
+		items = spreadSentences(items)
+	}
+	merged := false
 
 	// New cards, after the due ones and under today's limit.
 	//
@@ -338,8 +346,14 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 		if order == OrderRandom {
 			shuffleDayStable(fresh, userID, now)
 		}
-		fresh = spreadSentences(fresh)
-		items = append(items, fresh...)
+		if order == OrderFresh && len(fresh) > 0 {
+			l, r := splitDueForFresh(items)
+			items = spreadSentences(interleaveFresh(fresh, l, r))
+			merged = true
+		} else {
+			fresh = spreadSentences(fresh)
+			items = append(items, fresh...)
+		}
 
 		shownNotes := map[int64]bool{}
 		for _, it := range fresh {
@@ -348,9 +362,54 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 		counts.NewShownNotes = len(shownNotes)
 		counts.NewDeferredNotes = len(deferred)
 	}
+	if order == OrderFresh && !merged {
+		items = spreadSentences(items)
+	}
 	counts.NewBacklogNotes = max(0, bd.NewNotes-counts.NewShownNotes-counts.NewDeferredNotes)
 	counts.Total = len(items)
 	return items, counts, nil
+}
+
+// freshNewRun is how many new cards are dealt before one due card in
+// OrderFresh. ADR-092.
+const freshNewRun = 4
+
+// splitDueForFresh splits the served due items into L (learning/relearning
+// steps that have elapsed) and R (graduated cards due today, oldest first),
+// each keeping the order selectQueue returned them in.
+func splitDueForFresh(due []QueueItem) (l, r []QueueItem) {
+	for _, it := range due {
+		if it.fsrs.State == 1 || it.fsrs.State == 3 {
+			l = append(l, it)
+		} else {
+			r = append(r, it)
+		}
+	}
+	return l, r
+}
+
+// interleaveFresh deals freshNewRun new cards, then one due card (from L, the
+// minute-scale steps, or from R when L is empty), and repeats. When N runs out
+// the rest of L then R follows; with no new cards the due order is returned
+// unchanged. Pure: it only arranges what the selection already chose.
+func interleaveFresh(n, l, r []QueueItem) []QueueItem {
+	if len(n) == 0 {
+		return append(append([]QueueItem{}, l...), r...)
+	}
+	out := make([]QueueItem, 0, len(n)+len(l)+len(r))
+	for len(n) > 0 {
+		k := min(freshNewRun, len(n))
+		out = append(out, n[:k]...)
+		n = n[k:]
+		switch {
+		case len(l) > 0:
+			out, l = append(out, l[0]), l[1:]
+		case len(r) > 0:
+			out, r = append(out, r[0]), r[1:]
+		}
+	}
+	out = append(out, l...)
+	return append(out, r...)
 }
 
 // reviewStateAnswersToday counts today's answers on graduated (state 2) cards —

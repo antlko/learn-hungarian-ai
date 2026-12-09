@@ -222,14 +222,18 @@ func (s *Store) AppendLog(tx *sql.Tx, cardID int64, e LogEntry) error {
 	if e.Correct {
 		correct = 1
 	}
+	var reason any // NULL = unknown (a row from before the column)
+	if e.GradeReason != "" {
+		reason = string(e.GradeReason)
+	}
 	_, err := exec(`
 		INSERT INTO review_log (card_id, rating, state, due, stability, difficulty,
 		                        elapsed_days, last_elapsed_days, scheduled_days,
-		                        review_time, duration_ms, answer, correct)
-		VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+		                        review_time, duration_ms, answer, correct, grade_reason)
+		VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
 		cardID, int(e.Rating), e.State, db.FmtTime(e.Due), e.Stability, e.Difficulty,
 		e.ElapsedDays, e.LastElapsedDays, e.ScheduledDays,
-		db.FmtTime(e.ReviewTime), e.DurationMs, e.Answer, correct)
+		db.FmtTime(e.ReviewTime), e.DurationMs, e.Answer, correct, reason)
 	if err != nil {
 		return fmt.Errorf("append review log: %w", err)
 	}

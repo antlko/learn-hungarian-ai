@@ -131,6 +131,7 @@ type PracticeAnswerResponse struct {
 	IntervalDays   *uint64            `json:"intervalDays,omitempty"`
 	GradedFeatures []srs.FeatureGrade `json:"gradedFeatures,omitempty"`
 	Memory         *srs.Memory        `json:"memory,omitempty"`
+	Explain        *srs.Explain       `json:"explain,omitempty"`
 }
 
 func (s *Server) handlePracticeAnswer(c fiber.Ctx) error {
@@ -225,6 +226,7 @@ func (s *Server) handlePracticeAnswer(c fiber.Ctx) error {
 	out.NextDue = &res.NextDue
 	out.IntervalDays = &res.IntervalDays
 	out.GradedFeatures = res.GradedFeatures
+	out.Explain = &res.Explain
 	if m, err := e.Store().CardMemory(card.ID, card.NoteID, res.Card.State, e.Scheduler(), now); err == nil {
 		out.Memory = &m
 	}

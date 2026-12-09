@@ -32,6 +32,15 @@ const (
 	StageRelearning Stage = "relearning"
 )
 
+// LeechLapses is the lapse count at which a card is LABELLED a hard word. A
+// heuristic borrowed from Anki's default, not an FSRS rule: it only drives a
+// chip and a suggestion, never scheduling, suspension or any stored state.
+// ADR-093, [R28] see .claude/research/28-leeches.md
+const LeechLapses = 8
+
+// IsLeech reports whether a card has lapsed often enough to be labelled.
+func IsLeech(lapses uint64) bool { return lapses >= LeechLapses }
+
 // MatureDays is Anki's convention for a mature card: an interval of 21 days or
 // more. https://docs.ankiweb.net/stats.html
 const MatureDays = 21
@@ -81,6 +90,8 @@ type Memory struct {
 	IntervalDays  uint64  `json:"intervalDays"`
 	Reps          uint64  `json:"reps"`
 	Lapses        uint64  `json:"lapses"`
+	// Leech labels a card with LeechLapses or more lapses (ADR-093). Display only.
+	Leech bool `json:"leech"`
 	// Correct/Total count this card's answers in the review log; the Word pair
 	// counts every card of the note, so "this word: 5 of 7" is answerable.
 	Correct     int `json:"correct"`
@@ -151,6 +162,7 @@ func MemoryFor(st CardState, sched *Scheduler, now time.Time, withPreview bool) 
 		IntervalDays:   st.ScheduledDays,
 		Reps:           st.Reps,
 		Lapses:         st.Lapses,
+		Leech:          IsLeech(st.Lapses),
 		History:        []bool{},
 	}
 	m.StepsLeft, m.StepsTotal = stepsFor(st, sched)

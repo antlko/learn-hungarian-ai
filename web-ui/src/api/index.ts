@@ -69,6 +69,7 @@ import type {
   MorphFeature,
   QueueResponse,
   ReviewOrder,
+  SpellingResponse,
   Settings,
   UpdateSettingsRequest,
   LLMProfileRequest,
@@ -255,6 +256,9 @@ export const api = {
 
   /** Words by stage (the Words list's rule). A word count, not a due count. */
   deckStages: () => http.get<DeckStages>('/api/stats/deck'),
+
+  /** Words typed without the right marks lately, with the full spelling. Display only. */
+  spelling: () => http.get<SpellingResponse>('/api/stats/spelling'),
 
   /** The highest-frequency words of one band the learner does not yet count. Read-only. */
   levelBand: (band: string, limit = 50) =>

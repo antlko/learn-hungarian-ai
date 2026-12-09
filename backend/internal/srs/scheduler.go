@@ -191,6 +191,9 @@ type LogEntry struct {
 	DurationMs      int64
 	Answer          string
 	Correct         bool
+	// GradeReason is why the rating is what it is (ADR-090). Empty = unknown,
+	// stored as NULL. Replay never reads it: the stored rating is authoritative.
+	GradeReason GradeReason
 }
 
 // NewCardState returns the state of a never-reviewed card, due immediately.

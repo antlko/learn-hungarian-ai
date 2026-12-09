@@ -11,6 +11,7 @@ import StatCard from '@/components/visual/StatCard.vue'
 import Note from '@/components/common/Note.vue'
 import LevelPanel from '@/components/progress/LevelPanel.vue'
 import LemmaCurve from '@/components/progress/LemmaCurve.vue'
+import SpellingList from '@/components/progress/SpellingList.vue'
 import WordProgressChart from '@/components/progress/WordProgressChart.vue'
 import { api } from '@/api'
 import { describeError } from '@/lib/errors'
@@ -505,6 +506,8 @@ function cpState(status: 'passed' | 'failed') {
       </Card>
 
       <!-- 5. Checkpoints -->
+      <SpellingList />
+
       <Card variant="quiet" class="card-in" style="--i: 4">
         <CardHeader class="flex flex-row items-baseline justify-between pb-3">
           <CardTitle class="text-base">{{ $t('checkpoint.title') }}</CardTitle>

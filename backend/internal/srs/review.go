@@ -33,6 +33,8 @@ type AnswerResult struct {
 	NextDue        time.Time      `json:"nextDue"`
 	IntervalDays   uint64         `json:"intervalDays"`
 	GradedFeatures []FeatureGrade `json:"gradedFeatures"`
+	// Explain says what this answer did to the card and why (ADR-091).
+	Explain Explain `json:"-"`
 }
 
 // Answer applies one answer, updating BOTH state spaces atomically.
@@ -49,6 +51,8 @@ func (e *Engine) Answer(
 	now time.Time,
 ) (AnswerResult, error) {
 	rating := DeriveRating(outcome)
+	reason := DeriveReason(outcome)
+	before := card.State
 
 	nextState, log, err := e.scheduler.Review(card.State, rating, now)
 	if err != nil {
@@ -57,6 +61,7 @@ func (e *Engine) Answer(
 	log.DurationMs = outcome.Duration.Milliseconds()
 	log.Correct = outcome.Correct
 	log.Answer = outcome.Typed
+	log.GradeReason = reason
 
 	// Only cloze grades features: blanking exactly one span is what makes it
 	// sound to say which suffix was wrong. See Direction.GradesFeatures.
@@ -89,6 +94,7 @@ func (e *Engine) Answer(
 		Card: card, Rating: rating,
 		NextDue: nextState.Due, IntervalDays: nextState.ScheduledDays,
 		GradedFeatures: grades,
+		Explain:        ExplainAnswer(before, nextState, rating, reason, e.scheduler, now),
 	}, nil
 }
 

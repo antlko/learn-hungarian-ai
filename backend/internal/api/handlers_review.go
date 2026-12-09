@@ -69,7 +69,7 @@ func (s *Server) handleQueue(c fiber.Ctx) error {
 	// served — see srs.Order.
 	order, ok := srs.ParseOrder(c.Query("order"))
 	if !ok {
-		return badRequest("order must be due or random")
+		return badRequest("order must be due, random or fresh")
 	}
 	cfg := s.Config()
 	store := srs.NewStore(s.db.DB)
@@ -348,6 +348,10 @@ type AnswerResponse struct {
 	// Memory is the card's memory AFTER this answer, so the screen can show
 	// the interval it had against the one it has now. ADR-026.
 	Memory *srs.Memory `json:"memory,omitempty"`
+	// Explain is what this answer did to the card and why — the stored rating
+	// and its reason, the step and progress before/after, the exact next due
+	// date and the approximate date of the next progress mark. ADR-091.
+	Explain *srs.Explain `json:"explain,omitempty"`
 }
 
 // answerOutcome folds the request and the verdict into the srs.Outcome the
@@ -359,6 +363,7 @@ func answerOutcome(d srs.Direction, req AnswerRequest, g gradedAnswer) srs.Outco
 		Duration:         time.Duration(req.DurationMs) * time.Millisecond,
 		Correct:          g.outcome.Correct,
 		PartiallyCorrect: g.outcome.PartiallyCorrect,
+		Accent:           g.outcome.Accent,
 	}
 	if d.Productive() {
 		o.Typed = strings.TrimSpace(req.Typed)
@@ -393,14 +398,17 @@ func (s *Server) gradeTyped(d srs.Direction, expected string, req AnswerRequest)
 
 		// Accent tolerance: `viszlat` for `viszlát` is accepted — the learner
 		// produced the right word on a keyboard that cannot type the mark. It
-		// rates Hard (PartiallyCorrect), the diff still underlines the missing
+		// rates GOOD, like any correct answer (ADR-090: an accepted answer is
+		// not an error, and Hard on a learning card would repeat the step
+		// forever), the reason is stored, the diff still underlines the missing
 		// accent, and the response says out loud that this was a tolerated
 		// pass, never a silent one. `spell` is exempt: that direction exists
 		// to train exactly the diacritics being forgiven.
 		if diff.AccentOnly() && d != srs.Spell &&
 			s.Config().Review.AccentToleranceEnabled() {
 			g.outcome.Correct = true
-			g.outcome.PartiallyCorrect = true
+			g.outcome.PartiallyCorrect = false
+			g.outcome.Accent = srs.GradeReason(diff.AccentReason())
 			g.acceptedWithAccents = true
 		}
 		return g, nil
@@ -538,6 +546,7 @@ func (s *Server) handleAnswer(c fiber.Ctx) error {
 		NextDue: res.NextDue, IntervalDays: res.IntervalDays,
 		GradedFeatures: res.GradedFeatures, Diff: diff,
 		AcceptedWithAccents: acceptedWithAccents,
+		Explain:             &res.Explain,
 	}
 	// Best-effort like the ledger: the answer is committed, and a figure the
 	// widget can do without must not fail the response that carries the verdict.

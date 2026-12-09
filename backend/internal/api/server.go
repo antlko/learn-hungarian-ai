@@ -474,6 +474,7 @@ func (s *Server) buildApp() *fiber.App {
 	api.Get("/stats/overview", s.requireAuth, s.handleOverview)
 	api.Get("/stats/level", s.requireAuth, s.handleStatsLevel)
 	api.Get("/stats/deck", s.requireAuth, s.handleStatsDeck)
+	api.Get("/stats/spelling", s.requireAuth, s.handleStatsSpelling)
 	api.Get("/stats/level/band/:band", s.requireAuth, s.handleStatsLevelBand)
 	api.Post("/checkpoints", s.requireAuth, s.handleCheckpoint)
 	api.Post("/today/human", s.requireAuth, s.handleAttestHuman)

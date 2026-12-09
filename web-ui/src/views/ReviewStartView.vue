@@ -412,7 +412,7 @@ const chipOff = 'hover:bg-accent hover:text-foreground'
                   <InfoTip>{{ $t('review.order.hint') }}</InfoTip>
                   <div role="group" :aria-label="$t('review.order.label')" class="flex gap-1">
                     <button
-                      v-for="o in ['due', 'random'] as const"
+                      v-for="o in ['due', 'random', 'fresh'] as const"
                       :key="o"
                       type="button"
                       :class="[chip, reviewOrder === o ? chipOn : chipOff]"
@@ -422,6 +422,10 @@ const chipOff = 'hover:bg-accent hover:text-foreground'
                       {{ $t(`review.order.${o}`) }}
                     </button>
                   </div>
+                  <!-- «Сначала новые»: say what it does and does not do, with the due count beside it. -->
+                  <p v-if="reviewOrder === 'fresh'" class="basis-full text-xs text-muted-foreground" data-testid="order-fresh-hint">
+                    {{ $t('review.order.freshNote', { n: current.dueNow }) }}
+                  </p>
                 </div>
               </div>
             </div>

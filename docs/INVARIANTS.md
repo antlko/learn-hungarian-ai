@@ -278,6 +278,11 @@ whole file. Each rule is here because breaking it caused a real bug.
 - **`COLLATE NOCASE` defeats the pack's indexes.** `idx_wordform_form` is BINARY-collated, so
   `WHERE form = ? COLLATE NOCASE` scans two million rows. Use `caseVariants` +
   `IN (?,?,?)` — `internal/morph/casefold.go`.
+- **Derived Hard never comes from an accent or from slowness; the stored rating is authoritative.**
+  An accepted accent-only answer rates Good (`DeriveRating`, ADR-090) — Hard on a learning card
+  repeats the step and never advances it. Hard is derived from a hint only (or chosen by the learner).
+  Replay and import read `review_log.rating`, never `grade_reason` and never a re-derived rating, so
+  logs written under the old rule replay exactly.
 - **The review log replays to stored state bit-for-bit** — fuzz is seeded, so this includes due
   dates. Undo is delete-and-replay on that property (`internal/srs/replay.go`); do not add
   stored-previous-state bookkeeping beside it, and keep `review_time` at millisecond precision.

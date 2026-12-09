@@ -1,6 +1,7 @@
 package srs
 
 import (
+	"slices"
 	"testing"
 	"time"
 )
@@ -134,5 +135,110 @@ func TestRandomOrderDiffersPerLearner(t *testing.T) {
 	}
 	if same {
 		t.Error("two learners were dealt the same order")
+	}
+}
+
+// OrderFresh (ADR-092): the day's new words are dealt 4 : 1 with the due ones
+// at the start of the queue; nothing about WHICH cards are served changes.
+
+func idItems(state int, ids ...int64) []QueueItem {
+	out := make([]QueueItem, len(ids))
+	for i, id := range ids {
+		out[i] = QueueItem{CardID: id, NoteID: id}
+		out[i].fsrs.State = state
+	}
+	return out
+}
+
+func TestParseOrderAcceptsFresh(t *testing.T) {
+	if got, ok := ParseOrder("fresh"); !ok || got != OrderFresh {
+		t.Errorf("ParseOrder(fresh) = %q, %v", got, ok)
+	}
+}
+
+func TestInterleaveFreshDealsFourNewThenOneDue(t *testing.T) {
+	n := idItems(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
+	l := idItems(1, 101, 102)
+	r := idItems(2, 201, 202, 203)
+	got := cardIDs(interleaveFresh(n, l, r))
+	// 4 new, L; 4 new, L; 1 new, R (L is empty); then the rest of R.
+	want := []int64{1, 2, 3, 4, 101, 5, 6, 7, 8, 102, 9, 201, 202, 203}
+	if !slices.Equal(got, want) {
+		t.Errorf("got %v\nwant %v", got, want)
+	}
+}
+
+func TestInterleaveFreshFallsBackToReviewsWhenNoSteps(t *testing.T) {
+	got := cardIDs(interleaveFresh(idItems(0, 1, 2, 3, 4, 5), nil, idItems(2, 201, 202)))
+	want := []int64{1, 2, 3, 4, 201, 5, 202}
+	if !slices.Equal(got, want) {
+		t.Errorf("got %v\nwant %v", got, want)
+	}
+}
+
+func TestInterleaveFreshWithoutNewKeepsDueOrder(t *testing.T) {
+	got := cardIDs(interleaveFresh(nil, idItems(1, 101), idItems(2, 201, 202)))
+	if want := []int64{101, 201, 202}; !slices.Equal(got, want) {
+		t.Errorf("got %v want %v", got, want)
+	}
+}
+
+// The same data under due and fresh serves the same cards and reports the same
+// counts: selection, burial, the review cap and the new budget are untouched.
+func TestFreshOrderHasParityWithDueOrder(t *testing.T) {
+	e, uid := newEngine(t)
+	s := e.store
+	now := time.Date(2026, 9, 2, 10, 0, 0, 0, time.UTC)
+	orderedDeck(t, s, uid, now)
+	for i, w := range []string{"szék", "asztal", "ablak", "ajtó", "tető", "kert"} {
+		if _, _, err := s.CreateNote(Note{
+			UserID: uid, Kind: "sentence", HU: "Nézd a " + w + " most " + string(rune('a'+i)) + ".",
+			TargetForm: w, TargetStart: -1, TargetEnd: -1,
+		}, []Direction{Recognize}, now); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	for _, maxReviews := range []int{0, 3} {
+		due, dc, err := s.QueueOrdered(uid, ScopeAll, 5, maxReviews, true, OrderDue, now)
+		if err != nil {
+			t.Fatal(err)
+		}
+		fresh, fc, err := s.QueueOrdered(uid, ScopeAll, 5, maxReviews, true, OrderFresh, now)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if dc != fc {
+			t.Errorf("max %d: counts differ:\n due   %+v\n fresh %+v", maxReviews, dc, fc)
+		}
+		if !sameSet(cardIDs(due), cardIDs(fresh)) {
+			t.Errorf("max %d: fresh changed WHICH cards are served:\n due   %v\n fresh %v",
+				maxReviews, cardIDs(due), cardIDs(fresh))
+		}
+		// New cards lead: the first four are all unseen.
+		for _, it := range fresh[:min(4, len(fresh))] {
+			if it.fsrs.State != 0 {
+				t.Errorf("max %d: a due card inside the first run of new ones: %v", maxReviews, cardIDs(fresh))
+				break
+			}
+		}
+	}
+}
+
+func TestFreshOrderStillSpreadsSentencesAndBuries(t *testing.T) {
+	// The final list never serves one sentence twice in a row, even after
+	// interleaving, and a word's siblings stay buried.
+	n := queueOf("A", "A", "B", "C")
+	l := idItems(1, 101)
+	l[0].HU = "A"
+	got := spreadSentences(interleaveFresh(n, l, nil))
+	s := sentences(got)
+	for i := 1; i < len(s); i++ {
+		if s[i] == s[i-1] {
+			t.Fatalf("a sentence repeats back to back: %q", s)
+		}
+	}
+	if len(got) != 5 {
+		t.Errorf("lost cards: %d", len(got))
 	}
 }

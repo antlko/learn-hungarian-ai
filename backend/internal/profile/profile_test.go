@@ -69,6 +69,9 @@ func seed(t *testing.T, d *db.DB, dir string, email string) int64 {
 		card := c
 		for step := 0; step < 4+i; step++ {
 			out := srs.Outcome{Correct: step != 2, Duration: 1200 * time.Millisecond, Typed: "hazaimban"}
+			if step == 1 {
+				out.Accent = srs.ReasonAccentLength // review_log.grade_reason must round-trip
+			}
 			res, err := e.Answer(uid, card, note, out, "", now)
 			if err != nil {
 				t.Fatal(err)
@@ -654,5 +657,57 @@ func TestWritingChecksFollowTheirPieceAcrossImport(t *testing.T) {
 	}
 	if pieces != 1 || checks != 2 || orphans != 0 {
 		t.Errorf("pieces=%d checks=%d orphans=%d, want 1/2/0 (import replaces)", pieces, checks, orphans)
+	}
+}
+
+// grade_reason (00026) round-trips, and an export from before the column — no
+// such column in the file — still imports, leaving it NULL (ADR-090).
+func TestGradeReasonRoundTripsAndOldExportsImportWithout(t *testing.T) {
+	src, srcDir := openDB(t)
+	uid := seed(t, src, srcDir, "learner@example.com")
+	if n := scalar(t, src.DB, `SELECT COUNT(*) FROM review_log WHERE grade_reason = 'accent_length'`); n == "0" {
+		t.Fatal("fixture has no grade_reason to round-trip")
+	}
+	var buf bytes.Buffer
+	if err := Export(src.DB, srcDir, uid, "test", &buf); err != nil {
+		t.Fatal(err)
+	}
+
+	dst, dstDir := openDB(t)
+	dstUID := freshUser(t, dst, "elsewhere@example.com")
+	mustImport(t, dst, dstDir, dstUID, buf.Bytes())
+	q := `SELECT COUNT(*) FROM review_log WHERE grade_reason = 'accent_length'`
+	if got, want := scalar(t, dst.DB, q), scalar(t, src.DB, q); got != want {
+		t.Errorf("grade_reason rows after import = %s, want %s", got, want)
+	}
+
+	old := rewriteEnvelope(t, buf.Bytes(), func(env map[string]any) {
+		rl := env["tables"].(map[string]any)["review_log"].(map[string]any)
+		cols := rl["columns"].([]any)
+		idx := -1
+		for i, c := range cols {
+			if c == "grade_reason" {
+				idx = i
+			}
+		}
+		if idx < 0 {
+			t.Fatal("export has no grade_reason column")
+		}
+		strip := func(row []any) []any { return append(append([]any{}, row[:idx]...), row[idx+1:]...) }
+		rl["columns"] = strip(cols)
+		var rows []any
+		for _, r := range rl["rows"].([]any) {
+			rows = append(rows, strip(r.([]any)))
+		}
+		rl["rows"] = rows
+	})
+	dst2, dst2Dir := openDB(t)
+	dst2UID := freshUser(t, dst2, "third@example.com")
+	rep := mustImport(t, dst2, dst2Dir, dst2UID, old)
+	if !rep.ReplayOK {
+		t.Errorf("replay check failed for an export without grade_reason: %s", rep.ReplayWarning)
+	}
+	if n := scalar(t, dst2.DB, `SELECT COUNT(*) FROM review_log WHERE grade_reason IS NOT NULL`); n != "0" {
+		t.Errorf("a missing column must import as NULL, got %s non-NULL rows", n)
 	}
 }

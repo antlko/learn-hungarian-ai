@@ -31,7 +31,14 @@ type Outcome struct {
 	MedianDuration time.Duration
 	// PartiallyCorrect marks a typed answer that differed from the target only
 	// in ways the diff classified as minor (an accent, a single character).
+	// It never lowers a CORRECT answer's rating (ADR-090): an accepted answer is
+	// not an error, and Hard on a learning card repeats the step instead of
+	// advancing it.
 	PartiallyCorrect bool
+	// Accent is set (ReasonAccentLength or ReasonAccentQuality) when the answer
+	// was accepted only through accent tolerance. It caps the rating at Good
+	// and is stored as review_log.grade_reason.
+	Accent GradeReason
 	// Typed is what the learner actually wrote on a productive direction. It
 	// goes into review_log.answer — a column migration 00002 created for error
 	// mining and never filled — so a wrong form can be shown back later: the
@@ -39,27 +46,52 @@ type Outcome struct {
 	Typed string
 }
 
+// GradeReason says why an answer was rated as it was, for the "why +0" panel
+// and for error mining. Stored in review_log.grade_reason; NULL there means a
+// row written before the column existed. ADR-090.
+type GradeReason string
+
+const (
+	ReasonNone          GradeReason = "none"
+	ReasonHint          GradeReason = "hint"
+	ReasonAccentLength  GradeReason = "accent_length"
+	ReasonAccentQuality GradeReason = "accent_quality"
+)
+
+// DeriveReason names what, if anything, shaped the rating.
+func DeriveReason(o Outcome) GradeReason {
+	switch {
+	case !o.Correct:
+		return ReasonNone
+	case o.UsedHint:
+		return ReasonHint
+	case o.Accent == ReasonAccentLength || o.Accent == ReasonAccentQuality:
+		return o.Accent
+	}
+	return ReasonNone
+}
+
 // DeriveRating turns an outcome into an FSRS grade.
 //
-// Latency matters because speed is the observable side of automaticity. For
-// vowel harmony in particular the target is a motor skill: a learner who answers
-// correctly but slowly has not automated it, and scheduling as though they had
-// would stop the practice too early. See [R15].
+// Hard is derived from ONE thing: a hint (retrieval that needed help). An
+// accent-only answer accepted by tolerance, or a slow one, is not an error and
+// must not be penalised: on a Learning/Relearning card go-fsrs does not advance
+// the step on Hard, so a derived Hard there is a card stuck at "+0" forever.
+// Fast recall can still earn Easy, except through an accent pass, which is
+// capped at Good. An explicit self-graded Hard arrives as UsedHint and stays
+// Hard, as the learner chose it. See [R15], [R27], ADR-090.
 func DeriveRating(o Outcome) Rating {
 	if !o.Correct {
 		return Again
 	}
-	if o.UsedHint || o.PartiallyCorrect {
+	if o.UsedHint {
 		return Hard
 	}
-	if o.MedianDuration > 0 && o.Duration > 0 {
-		switch {
-		case o.Duration < o.MedianDuration:
-			return Easy
-		case o.Duration > 2*o.MedianDuration:
-			// Correct but laboured: it will need to come back sooner.
-			return Hard
-		}
+	if o.PartiallyCorrect || o.Accent != "" {
+		return Good
+	}
+	if o.MedianDuration > 0 && o.Duration > 0 && o.Duration < o.MedianDuration {
+		return Easy
 	}
 	return Good
 }

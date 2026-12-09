@@ -116,6 +116,22 @@ func (d Diff) AccentOnly() bool {
 	return !d.Match && (d.Class == ErrVowelLength || d.Class == ErrVowelQuality)
 }
 
+// AccentReason names which diacritic class an accent-only diff is, as the
+// review log's grade_reason ("accent_length", "accent_quality"); "" otherwise.
+// Length is á/é/í/ó/ő/ú/ű against the short vowel; quality is ö/ü against o/u,
+// a different SOUND, not a longer one.
+func (d Diff) AccentReason() string {
+	switch {
+	case d.Match:
+		return ""
+	case d.Class == ErrVowelLength:
+		return "accent_length"
+	case d.Class == ErrVowelQuality:
+		return "accent_quality"
+	}
+	return ""
+}
+
 // DiffForms compares a typed answer with the expected form.
 //
 // The analyzer is optional: without a language pack the diff still reports
