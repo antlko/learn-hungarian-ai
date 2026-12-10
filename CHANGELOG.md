@@ -5,6 +5,15 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.11.0] — 2026-12-10 — Practice by course unit; practice deals only words you have met
+
+### Added
+- **Practice and review for one course unit** (ADR-097). The unit page has «Тренировка» and «Повторение» buttons that work on that unit's words only (`?scope=unit:<code>` on the review and practice queues). It is a filter, not a scheduler: the daily new-word limit stays global. Words of the unit that came into the deck from the reader or «Мои слова» are not included.
+- When the words pile has cards but today's new-word limit is spent, the review start screen now says how many are waiting and that they appear tomorrow (it used to say «Карточек со словами пока нет»).
+
+### Changed
+- **Practice deals only words that have already appeared.** A round used to be topped up with never-shown cards after the seen ones; now it is made of met words only, and an empty pool reads as «nothing to practise yet». The «Знаю» pile is the exception, since those words may never have appeared.
+
 ## [1.10.0] — 2026-12-10 — Exam preparation; word-only review; learn words in plain form
 
 ### Added

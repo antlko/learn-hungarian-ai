@@ -38,14 +38,19 @@ func (s *Store) PracticeQueue(userID int64, scope Scope, limit int) ([]QueueItem
 	}
 	// Over-select so that burying siblings does not leave the session short of
 	// what was asked for.
-	// Seen cards first, still in random order among themselves; new cards only
-	// fill what is left. A practice answer on a new card is not counted
-	// (ADR-064: it would bypass the daily new budget), so a round dealt
-	// blindly from a deck that is mostly new would be a round that moves
-	// nothing — the opposite of what practice is for. This is which cards are
-	// dealt, not when a card is due: no scheduling.
+	// Only cards the learner has already met (state != 0): practice trains
+	// what has appeared, never a word they have not been introduced to yet.
+	// A practice answer on a new card would not count anyway (ADR-064: it
+	// would bypass the daily new budget). This is which cards are dealt, not
+	// when a card is due: no scheduling.
+	// The trash («Знаю») is the exception: a word declared known may never have
+	// appeared, and practising exactly those is the point of that pile.
+	met := ` AND c.state != 0`
+	if scope == ScopeTrash {
+		met = ``
+	}
 	items, err := s.selectQueue(userID, scope,
-		` ORDER BY (c.state = 0), RANDOM() LIMIT ?`, limit*4)
+		met+` ORDER BY RANDOM() LIMIT ?`, limit*4)
 	if err != nil {
 		return nil, err
 	}
@@ -143,14 +148,14 @@ func (s *Store) PracticeQueueWeak(userID int64, scope Scope, limit int, sched *S
 	return items, nil
 }
 
-// PracticeCount is how many cards a scope could offer at all, so the screen can
+// PracticeCount is how many already-met words a scope could offer at all, so the screen can
 // say "there is nothing here yet" rather than opening an empty session.
 func (s *Store) PracticeCount(userID int64, scope Scope) (int, error) {
 	var n int
 	err := s.db.QueryRow(`
 		SELECT COUNT(DISTINCT c.note_id)
 		  FROM card c JOIN note n ON n.id = c.note_id
-		 WHERE n.user_id = ? AND c.suspended = 0`+scope.filter(), userID).Scan(&n)
+		 WHERE n.user_id = ? AND c.suspended = 0`+metOnly(scope)+scope.filter(), userID).Scan(&n)
 	if err != nil {
 		return 0, fmt.Errorf("count practice pool: %w", err)
 	}
@@ -292,4 +297,12 @@ func (s *Store) Practice(userID int64, now time.Time) (PracticeStats, error) {
 		return p, fmt.Errorf("read practice stats: %w", err)
 	}
 	return p, nil
+}
+
+// metOnly restricts a practice query to cards that have appeared before.
+func metOnly(scope Scope) string {
+	if scope == ScopeTrash {
+		return ""
+	}
+	return " AND c.state != 0"
 }

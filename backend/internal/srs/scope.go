@@ -1,6 +1,7 @@
 package srs
 
 import (
+	"regexp"
 	"strconv"
 	"strings"
 )
@@ -79,8 +80,28 @@ func ParseScope(s string) (Scope, bool) {
 		}
 		return Scope("text:" + strconv.FormatInt(id, 10)), true
 	}
+	if code, ok := strings.CutPrefix(s, "unit:"); ok && unitCodeRe.MatchString(code) {
+		return Scope(s), true
+	}
 	return "", false
 }
+
+// unitCodeRe is the shape of a course unit code (`m1-u1-koszones`). Strict,
+// because filter() inlines the code into SQL.
+var unitCodeRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$`)
+
+// UnitCode returns the course unit code of a `unit:<code>` scope: the words
+// the course added for ONE unit (a sub-slice of the course pile).
+func (s Scope) UnitCode() (string, bool) {
+	code, ok := strings.CutPrefix(string(s), "unit:")
+	if !ok || !unitCodeRe.MatchString(code) {
+		return "", false
+	}
+	return code, true
+}
+
+// IsUnit reports whether this is a per-unit scope.
+func (s Scope) IsUnit() bool { _, ok := s.UnitCode(); return ok }
 
 // TextID returns the id of a text scope, or false for the fixed three.
 func (s Scope) TextID() (int64, bool) {
@@ -127,6 +148,9 @@ func (s Scope) filter() string {
 	if id, ok := s.TextID(); ok {
 		return NotTrashed + NotVocab + ` AND n.id IN (SELECT note_id FROM note_origin WHERE text_id = ` +
 			strconv.FormatInt(id, 10) + `)`
+	}
+	if code, ok := s.UnitCode(); ok {
+		return NotTrashed + NotVocab + ` AND n.source = 'course:` + code + `'`
 	}
 	return NotTrashed + NotVocab
 }

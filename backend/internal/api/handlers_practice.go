@@ -48,7 +48,7 @@ func (s *Server) handlePracticeQueue(c fiber.Ctx) error {
 	}
 	scope, ok := srs.ParseScope(c.Query("scope"))
 	if !ok {
-		return badRequest("scope must be all, course, reader, trash or text:<id>")
+		return badRequest("scope must be all, course, reader, words, trash, text:<id> or unit:<code>")
 	}
 
 	// Round length is a per-session choice, clamped rather than refused: the

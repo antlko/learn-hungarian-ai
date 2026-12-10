@@ -3409,3 +3409,9 @@ S is FSRS stability in days. 180 days (`srs.ProgressFullDays`) is a declared dis
 **Why no AI check yet.** Judging a spoken or written answer needs a model and a rubric we cannot verify; the writing check ([ADR-085](#adr-085)) already marks texts. A self-check against the outline is honest and needs nothing installed. A later AI check would follow the same rules (labelled, mints nothing).
 
 **Rejected.** Cards for exam words (a third state space beside lemmas and features, and an exam-only deck that distorts every review number); a stored "today" plan (a schedule we would have to keep true); showing the third-party figures as facts; points, levels or a streak for tickets (no gamification).
+
+## ADR-097 — Practice deals only words already met; a course unit is a practice/review scope
+
+**Status:** accepted 2026-12-10 *(user request)* · amends [ADR-064](#adr-064), [ADR-024](#adr-024), follows [ADR-022](#adr-022)
+
+**Decision.** Free practice (`/api/practice/queue`, random and weak) deals only cards with `state != 0` — words that have appeared. It used to fill the round with never-shown cards after the seen ones, which showed the learner words they had not met (and whose answers did not count, ADR-064). `pool` counts met words only, so an empty pool reads "nothing to practise yet". The trash («Знаю») pile is exempt: a word declared known may never have appeared, and practising those is its purpose. A new scope `unit:<code>` (code `[A-Za-z0-9_-]{1,64}`, validated because the filter is inlined) selects the notes with `source = 'course:<code>'` — the words that unit added, a sub-slice of the course pile like `text:<id>`, never a second scheduler and never a larger daily budget (ADR-016). It is accepted by the review queue and the practice queue; the unit screen offers «Тренировка» and «Повторение» for it. Words of the unit that reached the deck another way (reader, «Мои слова») carry another source and are not in this scope.

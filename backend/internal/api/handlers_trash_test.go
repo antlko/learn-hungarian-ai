@@ -286,6 +286,7 @@ func TestKnowingAWordRemovesEveryNoteOfItFromReviewAndPractice(t *testing.T) {
 	a := noteOn(t, c, map[string]any{"hu": "Nagy a ház.", "targetForm": "ház"})
 	b := noteOn(t, c, map[string]any{"hu": "A házban van a könyv.", "targetForm": "házban"})
 	other := noteOn(t, c, map[string]any{"hu": "A könyv jó.", "targetForm": "könyv"})
+	markAllSeen(t, c, other.NoteID) // practice deals only cards already met
 	if la, lb := noteLemma(t, s, a.NoteID), noteLemma(t, s, b.NoteID); la == 0 || la != lb {
 		t.Fatalf("fixture notes must share a lemma, got %d and %d", la, lb)
 	}

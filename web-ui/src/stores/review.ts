@@ -575,7 +575,7 @@ export const useReviewStore = defineStore('review', () => {
   }
 
   /** True while the session is filtered to one text's words. */
-  const textScope = computed(() => String(scope.value).startsWith('text:'))
+  const textScope = computed(() => /^(text|unit):/.test(String(scope.value)))
 
   /**
    * Start a practice round.

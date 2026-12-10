@@ -117,7 +117,8 @@ func TestAttachMemoryWithoutPreviewForPractice(t *testing.T) {
 	e, uid := newEngine(t)
 	s := e.store
 	now := time.Date(2026, 9, 2, 10, 0, 0, 0, time.UTC)
-	noteWith(t, s, uid, "házban", []Direction{Recognize}, now)
+	met := noteWith(t, s, uid, "házban", []Direction{Recognize}, now)
+	forceCard(t, s, met[0].ID, 2, now.Add(24*time.Hour), now.Add(-time.Hour)) // practice deals met cards only
 
 	items, err := s.PracticeQueue(uid, ScopeAll, 10)
 	if err != nil || len(items) != 1 {
@@ -154,9 +155,9 @@ func TestMemoryHistoryIsBounded(t *testing.T) {
 }
 
 // [ADR-064] A practice answer on a new card is not counted, so a random round
-// must deal the cards the learner has already met before it deals new ones;
+// must never deal a card the learner has not met yet;
 // otherwise a deck that is mostly new gives a round that moves nothing.
-func TestPracticeQueueDealsSeenCardsBeforeNewOnes(t *testing.T) {
+func TestPracticeQueueDealsOnlySeenCards(t *testing.T) {
 	e, uid := newEngine(t)
 	s := e.store
 	now := time.Date(2026, 9, 2, 10, 0, 0, 0, time.UTC)
@@ -180,8 +181,8 @@ func TestPracticeQueueDealsSeenCardsBeforeNewOnes(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if len(items) != 4 {
-			t.Fatalf("round of %d, want 4", len(items))
+		if len(items) != len(seen) {
+			t.Fatalf("round of %d, want only the %d seen cards", len(items), len(seen))
 		}
 		got := 0
 		for _, it := range items {
@@ -190,7 +191,7 @@ func TestPracticeQueueDealsSeenCardsBeforeNewOnes(t *testing.T) {
 			}
 		}
 		if got != len(seen) {
-			t.Fatalf("round %d dealt %d of the %d seen cards; new cards may only fill what is left", round, got, len(seen))
+			t.Fatalf("round %d dealt %d of the %d seen cards; a never-shown card is never dealt", round, got, len(seen))
 		}
 	}
 }

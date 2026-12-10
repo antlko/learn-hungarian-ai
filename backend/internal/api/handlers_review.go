@@ -54,7 +54,7 @@ func (s *Server) handleQueue(c fiber.Ctx) error {
 	}
 	scope, ok := srs.ParseScope(c.Query("scope"))
 	if !ok {
-		return badRequest("scope must be all, course, reader, words or text:<id>")
+		return badRequest("scope must be all, course, reader, words, text:<id> or unit:<code>")
 	}
 	// The trash is practiseable, never schedulable (ADR-025). Refused here
 	// rather than in ParseScope, which practice shares: a scope that built a
@@ -116,7 +116,7 @@ func (s *Server) handleQueue(c fiber.Ctx) error {
 	// A text scope's numbers ride along after the three fixed piles, so the
 	// segmented control keeps its arithmetic and the text chip gets its own.
 	var extras []srs.Scope
-	if scope.IsText() {
+	if scope.IsText() || scope.IsUnit() {
 		extras = append(extras, scope)
 	}
 	scopes, err := store.Breakdowns(u.ID, cfg.Review.BurySiblingsEnabled(), now, extras...)

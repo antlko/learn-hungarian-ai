@@ -606,8 +606,10 @@ const currentBreakdown = computed(() => store.scopes.find((s) => s.scope === sto
 const pileLabel = computed(() => {
   if (store.mode === 'practice') {
     const from = String(store.practiceScope)
+    if (from.startsWith('unit:')) return t('review.unitScope')
     return from.startsWith('text:') ? t('review.textScope') : t(`review.practicePile.${from}`)
   }
+  if (String(store.scope).startsWith('unit:')) return t('review.unitScope')
   if (store.textScope) return t('review.textScope')
   // «Всё» is the default pile and not worth a word in the header.
   return store.scope === 'all' ? '' : t(`review.scope.${String(store.scope)}`)
@@ -1026,8 +1028,8 @@ function onKey(e: KeyboardEvent) {
  * stays `trash` — it is the server's wire contract from ADR-025, and only the
  * learner-facing name changed.
  */
-const REVIEW_SCOPE = /^(all|course|reader|words|text:\d+)$/
-const PRACTICE_SCOPE = /^(all|course|reader|words|trash|text:\d+)$/
+const REVIEW_SCOPE = /^(all|course|reader|words|text:\d+|unit:[A-Za-z0-9_-]+)$/
+const PRACTICE_SCOPE = /^(all|course|reader|words|trash|text:\d+|unit:[A-Za-z0-9_-]+)$/
 
 function startFrom(query: LocationQuery) {
   const practice = String(query.practice ?? '')

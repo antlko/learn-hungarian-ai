@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Repeat } from '@lucide/vue'
+import { Dumbbell, Repeat } from '@lucide/vue'
 import { buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import BackButton from '@/components/common/BackButton.vue'
@@ -153,10 +153,25 @@ watch(code, (c) => {
   <div class="page-narrow flex w-full min-w-0 flex-col gap-4" :class="report || actionError ? 'max-md:pb-36' : showBar ? 'max-md:pb-20' : ''">
     <div class="flex items-center justify-between gap-3">
       <BackButton :fallback="backTo" />
-      <RouterLink to="/review" :class="buttonVariants({ variant: 'outline', size: 'sm' })">
-        <Repeat class="size-4" aria-hidden="true" />
-        {{ $t('nav.review') }}
-      </RouterLink>
+      <!-- This unit's words only: review (scheduled) and practice (met words, random). -->
+      <div class="flex items-center gap-2">
+        <RouterLink
+          :to="{ path: '/review/session', query: { practice: `unit:${code}` } }"
+          :class="buttonVariants({ variant: 'outline', size: 'sm' })"
+          data-testid="unit-practice"
+        >
+          <Dumbbell class="size-4" aria-hidden="true" />
+          {{ $t('review.practice') }}
+        </RouterLink>
+        <RouterLink
+          :to="{ path: '/review/session', query: { scope: `unit:${code}` } }"
+          :class="buttonVariants({ variant: 'outline', size: 'sm' })"
+          data-testid="unit-review"
+        >
+          <Repeat class="size-4" aria-hidden="true" />
+          {{ $t('nav.review') }}
+        </RouterLink>
+      </div>
     </div>
 
     <template v-if="loading">

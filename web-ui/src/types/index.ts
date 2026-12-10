@@ -425,7 +425,7 @@ export type ReviewScope = 'all' | 'course' | 'reader' | 'words'
  * cards come back from, which is the opposite of what the button promised.
  * ADR-025.
  */
-export type QueueScope = ReviewScope | 'trash' | `text:${number}`
+export type QueueScope = ReviewScope | 'trash' | `text:${number}` | `unit:${string}`
 
 /**
  * One pile's numbers, in the single vocabulary every screen shares (ADR-021):

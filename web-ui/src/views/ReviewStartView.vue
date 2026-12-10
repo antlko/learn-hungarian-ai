@@ -207,6 +207,17 @@ const newToday = computed(
   () => counts.value[scope.value]?.newShownNotes ?? current.value.newNotes,
 )
 const newCount = useCountUp(newToday)
+/**
+ * Nothing to start. The word cards may well exist: the daily new-word limit is
+ * global, so once it is spent they wait for tomorrow. Say that, not «no cards».
+ */
+const emptyText = computed(() => {
+  const waiting = current.value.newNotes
+  if (waiting > 0 && counts.value[scope.value]?.newBudgetLeft === 0) {
+    return t('review.start.waitingBudget', { n: waiting })
+  }
+  return scope.value === 'words' ? t('review.start.wordsEmpty') : t('review.start.empty')
+})
 /** The badge on a pile: due plus new, so a pile at 0 due / 88 new is not blank. */
 function pileTotal(s: ReviewScope) {
   return countFor(s).dueNow + (counts.value[s]?.newShownNotes ?? countFor(s).newNotes)
@@ -361,7 +372,7 @@ const chipOff = 'hover:bg-accent hover:text-foreground'
               <span class="font-mono text-[10px] opacity-70 max-md:hidden [@media(pointer:coarse)]:hidden">space</span>
             </RouterLink>
             <p v-else class="text-sm text-muted-foreground">
-              {{ scope === 'words' ? $t('review.start.wordsEmpty') : $t('review.start.empty') }}
+              {{ emptyText }}
             </p>
 
             <!-- Word cards come from words the learner already studies; making

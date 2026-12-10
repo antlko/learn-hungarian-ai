@@ -1052,6 +1052,7 @@
       "missedBodyPractice": "The misses are counted: these words return to review when their step comes."
     },
     "textScope": "Only words from this text",
+    "unitScope": "Only words from this course unit",
     "textScopeLeave": "Remove the text filter",
     "practiceSize": "Words",
     "practiceWeak": "Weak words",
@@ -1084,6 +1085,7 @@
       "addedWords": "Cards made: {n}",
       "addMoreWords": "{n} more words are waiting; press again to add them.",
       "wordsEmpty": "No word cards yet.",
+      "waitingBudget": "{n} cards are waiting. Today's new-word limit is used up, so they will appear tomorrow. You can raise the limit in settings.",
       "practiceTip": "Random words, settled ones included. Answers count as a review; before a word is due memory grows less, so it takes more answers."
     },
     "plain": {

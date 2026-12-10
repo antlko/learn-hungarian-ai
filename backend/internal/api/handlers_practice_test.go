@@ -24,6 +24,25 @@ func practiceDeck(t *testing.T, c *client) {
 	}
 }
 
+// markAllSeen makes every card look met (reviewed once, due later): practice
+// deals only cards the learner has already seen.
+func markAllSeen(t *testing.T, c *client, noteIDs ...int64) {
+	t.Helper()
+	where := ``
+	for _, id := range noteIDs {
+		where += `,` + itoa(id)
+	}
+	if where != `` {
+		where = ` AND note_id IN (` + where[1:] + `)`
+	}
+	if _, err := c.app.db.Exec(`
+		UPDATE card SET state = 2, stability = 5, difficulty = 5, scheduled_days = 5, reps = 1,
+		       last_review = '2020-01-01T00:00:00.000Z', due = '2099-01-01T00:00:00.000Z'
+		 WHERE state = 0` + where); err != nil {
+		t.Fatal(err)
+	}
+}
+
 // The whole point: it opens whatever the queue says. A learner with nothing due
 // must still be able to train.
 func TestPracticeIsAvailableWithAnEmptyReviewQueue(t *testing.T) {
@@ -57,12 +76,14 @@ func TestPracticeChangesNoCardState(t *testing.T) {
 	_, c := newPackedServer(t)
 	practiceDeck(t, c)
 
-	var p PracticeQueueResponse
-	c.json(http.MethodGet, "/api/practice/queue", nil, &p)
-	if len(p.Items) == 0 {
-		t.Fatal("no practice items")
+	// A card the learner has not met is never dealt by practice, but the answer
+	// endpoint still must not move it (ADR-064: it would bypass the new budget).
+	var q QueueResponse
+	c.json(http.MethodGet, "/api/review/queue", nil, &q)
+	if len(q.Items) == 0 {
+		t.Fatal("no cards")
 	}
-	it := p.Items[0]
+	it := q.Items[0]
 
 	before := cardRow(t, c, it.CardID)
 	var out PracticeAnswerResponse
@@ -184,8 +205,8 @@ func TestPracticeIsReportedSeparatelyFromReviews(t *testing.T) {
 	_, c := newPackedServer(t)
 	practiceDeck(t, c)
 
-	var p PracticeQueueResponse
-	c.json(http.MethodGet, "/api/practice/queue", nil, &p)
+	var p QueueResponse
+	c.json(http.MethodGet, "/api/review/queue", nil, &p)
 	if len(p.Items) < 2 {
 		t.Fatal("need two items")
 	}
@@ -264,6 +285,7 @@ func TestPracticeSizeIsClampedAndHonoured(t *testing.T) {
 	t.Parallel()
 	_, c := newPackedServer(t)
 	practiceDeck(t, c)
+	markAllSeen(t, c)
 
 	var p PracticeQueueResponse
 	c.json(http.MethodGet, "/api/practice/queue?size=3", nil, &p)

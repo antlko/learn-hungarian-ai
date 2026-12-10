@@ -115,7 +115,7 @@ func (s *Server) moveTrash(c fiber.Ctx, trash bool) error {
 	// back fresh and the text scope simply was not in the list. An unparseable
 	// or absent value costs the extra, never the response.
 	var extras []srs.Scope
-	if sc, ok := srs.ParseScope(c.Query("scope")); ok && sc.IsText() {
+	if sc, ok := srs.ParseScope(c.Query("scope")); ok && (sc.IsText() || sc.IsUnit()) {
 		extras = append(extras, sc)
 	}
 

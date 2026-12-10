@@ -66,3 +66,49 @@ func TestWordsPileDueParityAndActionableDue(t *testing.T) {
 		t.Errorf("a trashed word card is still served: %d", len(items))
 	}
 }
+
+// Practice deals only words the learner has already met, and `unit:<code>`
+// selects one course unit's words.
+func TestPracticeOnlyMetCardsAndUnitScope(t *testing.T) {
+	e, uid := newEngine(t)
+	s := e.store
+	now := time.Date(2026, 8, 4, 9, 0, 0, 0, time.UTC)
+
+	met := wordNote(t, s, uid, 1, "ház", "course:m1-u1", now)
+	wordNote(t, s, uid, 2, "víz", "course:m1-u1", now) // never shown: stays new
+	wordNote(t, s, uid, 3, "kenyér", "course:m1-u2", now)
+	var c int64
+	if err := s.db.QueryRow(`SELECT id FROM card WHERE note_id = ? LIMIT 1`, met).Scan(&c); err != nil {
+		t.Fatal(err)
+	}
+	forceCard(t, s, c, 2, now.Add(24*time.Hour), now.Add(-time.Hour))
+
+	items, err := s.PracticeQueue(uid, ScopeAll, 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(items) != 1 || items[0].CardID != c {
+		t.Errorf("practice dealt %d cards, want only the one met card", len(items))
+	}
+	if n, _ := s.PracticeCount(uid, ScopeAll); n != 1 {
+		t.Errorf("pool = %d, want 1", n)
+	}
+
+	sc, ok := ParseScope("unit:m1-u1")
+	if !ok || !sc.IsUnit() {
+		t.Fatal("unit:m1-u1 must parse")
+	}
+	if _, ok := ParseScope("unit:x'; DROP"); ok {
+		t.Error("a malformed unit code must be refused")
+	}
+	if items, _ := s.PracticeQueue(uid, sc, 20); len(items) != 1 {
+		t.Errorf("unit scope dealt %d, want 1", len(items))
+	}
+	other, _ := ParseScope("unit:m1-u2")
+	if items, _ := s.PracticeQueue(uid, other, 20); len(items) != 0 {
+		t.Errorf("another unit dealt %d, want 0 (nothing met there)", len(items))
+	}
+	if bd, _ := s.Breakdowns(uid, true, now, sc); breakdownFor(bd, sc).NewNotes != 1 {
+		t.Errorf("unit breakdown new notes = %d, want 1", breakdownFor(bd, sc).NewNotes)
+	}
+}
