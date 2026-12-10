@@ -1,0 +1,99 @@
+{
+  "code": "plans",
+  "order": 19,
+  "title": {"hu": "Jövőbeli tervek", "ru": "Планы на будущее", "en": "Future plans"},
+  "hint": {
+    "ru": "Экзаменатор спрашивает о ближайших планах (выходные, лето) и о том, где вы видите себя через несколько лет; на B2 — рассуждение о планировании и гипотезы с условным наклонением.",
+    "en": "Examiners ask about near-term plans (weekend, summer) and where you see yourself in a few years; at B2, reflection on planning and hypotheticals with the conditional."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Mit fogsz csinálni a hétvégén?", "ru": "Что ты будешь делать на выходных?"},
+    {"level": "B1", "hu": "Hol szeretnél élni öt év múlva?", "ru": "Где ты хотел бы жить через пять лет?"},
+    {"level": "B1", "hu": "Milyen terveid vannak a nyárra?", "ru": "Какие у тебя планы на лето?"},
+    {"level": "B1", "hu": "Mit szeretnél megtanulni a jövőben?", "ru": "Чему ты хотел бы научиться в будущем?"},
+    {"level": "B2", "hu": "Hogyan képzeled el az életedet tíz év múlva?", "ru": "Как ты представляешь свою жизнь через десять лет?"},
+    {"level": "B2", "hu": "Szerinted mennyire fontos előre tervezni, és mikor jobb spontánnak lenni?", "ru": "Как ты думаешь, насколько важно планировать заранее и когда лучше действовать спонтанно?"},
+    {"level": "B2", "hu": "Mit csinálnál, ha nagy összeget nyernél a lottón?", "ru": "Что бы ты делал, если бы выиграл крупную сумму в лотерею?"},
+    {"level": "B2", "hu": "Mit tennél, ha egy külföldi cég munkát ajánlana neked?", "ru": "Что бы ты сделал, если бы иностранная компания предложила тебе работу?"}
+  ],
+  "vocab": [
+    {"hu": "terv", "ru": "план", "en": "plan", "ex": "Mik a terveid a nyárra?", "exRu": "Какие у тебя планы на лето?", "level": "B1"},
+    {"hu": "jövő", "ru": "будущее", "en": "future", "ex": "A jövőben szeretnék Magyarországon élni.", "exRu": "В будущем я хотел бы жить в Венгрии.", "level": "B1"},
+    {"hu": "álom", "ru": "мечта; сон", "en": "dream", "ex": "Az álmom egy saját kis ház vidéken.", "exRu": "Моя мечта — собственный домик в деревне.", "level": "B1"},
+    {"hu": "cél", "ru": "цель", "en": "goal", "ex": "A célom, hogy jól megtanuljak magyarul.", "exRu": "Моя цель — хорошо выучить венгерский.", "level": "B1"},
+    {"hu": "lehetőség", "ru": "возможность", "en": "opportunity, possibility", "ex": "Ez nagyon jó lehetőség a fejlődésre.", "exRu": "Это очень хорошая возможность для развития.", "level": "B1"},
+    {"hu": "karrier", "ru": "карьера", "en": "career", "ex": "A karrierem most a legfontosabb nekem.", "exRu": "Сейчас карьера для меня важнее всего.", "level": "B1"},
+    {"hu": "diploma", "ru": "диплом", "en": "diploma, degree", "ex": "Jövőre megszerzem a diplomámat.", "exRu": "В следующем году я получу диплом.", "level": "B1"},
+    {"hu": "tervezni", "ru": "планировать", "en": "to plan", "ex": "Szeretek előre tervezni.", "exRu": "Я люблю планировать заранее.", "level": "B1"},
+    {"hu": "remélni", "ru": "надеяться", "en": "to hope", "ex": "Remélem, hogy sikerül.", "exRu": "Надеюсь, что получится.", "level": "B1"},
+    {"hu": "költözni", "ru": "переезжать", "en": "to move (house, city)", "ex": "Jövőre Budapestre költözöm.", "exRu": "В следующем году я переезжаю в Будапешт.", "level": "B1"},
+    {"hu": "spórolni", "ru": "копить, экономить", "en": "to save (money)", "ex": "Spórolok egy külföldi útra.", "exRu": "Я коплю на поездку за границу.", "level": "B1"},
+    {"hu": "megtanulni", "ru": "выучить, научиться", "en": "to learn (to completion)", "ex": "Szeretnék megtanulni zongorázni.", "exRu": "Я хотел бы научиться играть на пианино.", "level": "B1"},
+    {"hu": "kipróbálni", "ru": "попробовать", "en": "to try out", "ex": "Nyáron szeretnék kipróbálni a vitorlázást.", "exRu": "Летом я хотел бы попробовать парусный спорт.", "level": "B1"},
+    {"hu": "fejlődni", "ru": "развиваться", "en": "to develop, to improve", "ex": "Minden évben fejlődni szeretnék a munkámban.", "exRu": "Я хочу развиваться в работе каждый год.", "level": "B1"},
+    {"hu": "tapasztalat", "ru": "опыт", "en": "experience", "ex": "Külföldön sok tapasztalatot szerezhetek.", "exRu": "За границей я могу получить много опыта.", "level": "B1"},
+    {"hu": "megtakarítás", "ru": "сбережения", "en": "savings", "ex": "Van egy kis megtakarításom az utazásra.", "exRu": "У меня есть небольшие сбережения на поездку.", "level": "B2"},
+    {"hu": "kihívás", "ru": "вызов, непростая задача", "en": "challenge", "ex": "Az új munka nagy kihívás lesz.", "exRu": "Новая работа будет серьёзным вызовом.", "level": "B2"},
+    {"hu": "nyugdíj", "ru": "пенсия", "en": "pension, retirement", "ex": "Még messze van a nyugdíj.", "exRu": "До пенсии ещё далеко.", "level": "B2"},
+    {"hu": "bizonytalan", "ru": "неопределённый, неуверенный", "en": "uncertain", "ex": "A jövő még bizonytalan.", "exRu": "Будущее ещё неопределённо.", "level": "B2"},
+    {"hu": "spontán", "ru": "спонтанный", "en": "spontaneous", "ex": "Néha jó spontánnak lenni.", "exRu": "Иногда хорошо быть спонтанным.", "level": "B2"},
+    {"hu": "elhatározni", "ru": "решить, твёрдо решиться", "en": "to decide, to resolve", "ex": "Elhatároztam, hogy minden nap tanulok magyarul.", "exRu": "Я твёрдо решил каждый день учить венгерский.", "level": "B2"},
+    {"hu": "megvalósítani", "ru": "осуществить, реализовать", "en": "to realise, to carry out", "ex": "Szeretném megvalósítani az álmaimat.", "exRu": "Я хотел бы осуществить свои мечты.", "level": "B2"},
+    {"hu": "elérni", "ru": "достичь", "en": "to achieve, to reach", "ex": "Sok mindent elérhetsz, ha kitartó vagy.", "exRu": "Ты можешь многого достичь, если настойчив.", "level": "B2"},
+    {"hu": "alapítani", "ru": "основывать, создавать", "en": "to found, to start (a family)", "ex": "Később szeretnék családot alapítani.", "exRu": "Позже я хотел бы создать семью.", "level": "B2"}
+  ],
+  "phrases": [
+    {"hu": "Jövőre szeretnék Budapestre költözni.", "ru": "В следующем году я хотел бы переехать в Будапешт."},
+    {"hu": "Még nem tudom biztosan, de remélem, hogy sikerül.", "ru": "Я ещё не знаю точно, но надеюсь, что получится."},
+    {"hu": "A legnagyobb álmom, hogy egyszer saját házam legyen.", "ru": "Моя самая большая мечта — когда-нибудь иметь собственный дом."},
+    {"hu": "Öt év múlva remélhetőleg már folyékonyan beszélek magyarul.", "ru": "Через пять лет, надеюсь, я уже буду свободно говорить по-венгерски."},
+    {"hu": "Szerintem fontos, hogy az embernek legyenek céljai.", "ru": "По-моему, важно, чтобы у человека были цели."},
+    {"hu": "Ha lenne rá lehetőségem, külföldön dolgoznék.", "ru": "Если бы у меня была возможность, я работал бы за границей."},
+    {"hu": "Szeretek előre tervezni, de a spontán dolgokat is szeretem.", "ru": "Я люблю планировать заранее, но спонтанные вещи мне тоже нравятся."},
+    {"hu": "A jövő bizonytalan, ezért rugalmasnak kell lenni.", "ru": "Будущее неопределённо, поэтому нужно быть гибким."},
+    {"hu": "Addig is spórolok, hogy megvalósítsam az álmomat.", "ru": "А пока я коплю, чтобы осуществить свою мечту."},
+    {"hu": "Nyáron elutazom a családomhoz, aztán nyelvtanfolyamra megyek.", "ru": "Летом я поеду к семье, а потом пойду на языковые курсы."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "A közeljövőben sok tervem van. A hétvégén a barátaimmal kirándulunk, és remélem, hogy jó idő lesz. Nyáron szeretnék elutazni a családomhoz, mert már régen nem láttam őket. Utána két hétig nyelvtanfolyamra megyek Magyarországon, hogy még jobban megtanuljak magyarul. Öt év múlva szeretnék Budapesten élni, és olyan munkát találni, amit szeretek. Később családot is szeretnék alapítani. Szeretnék egy kis lakást venni, de ehhez sokat kell spórolnom. Most minden hónapban félreteszek egy kis pénzt. A jövőben szeretnék megtanulni zongorázni is, mert gyerekkorom óta ez az álmom. Tudom, hogy nem lesz könnyű, de nagyon motivált vagyok.",
+      "ru": "В ближайшем будущем у меня много планов. На выходных мы с друзьями поедем на прогулку за город, и я надеюсь, что погода будет хорошей. Летом я хотел бы съездить к семье, потому что давно их не видел. Потом на две недели я поеду в Венгрию на языковые курсы, чтобы ещё лучше выучить венгерский. Через пять лет я хотел бы жить в Будапеште и найти работу, которая мне нравится. Позже я хотел бы создать и семью. Я хотел бы купить небольшую квартиру, но для этого нужно много копить. Сейчас каждый месяц я откладываю немного денег. В будущем я хотел бы ещё научиться играть на пианино, потому что это моя мечта с детства. Я знаю, что это будет нелегко, но я очень мотивирован.",
+      "outline": [
+        {"hu": "hétvége: kirándulás a barátokkal", "ru": "выходные: прогулка с друзьями"},
+        {"hu": "nyár: család, nyelvtanfolyam", "ru": "лето: семья, языковые курсы"},
+        {"hu": "öt év múlva: Budapest, munka", "ru": "через пять лет: Будапешт, работа"},
+        {"hu": "család alapítása", "ru": "создание семьи"},
+        {"hu": "lakás: spórolás", "ru": "квартира: копить"},
+        {"hu": "zongorázni megtanulni", "ru": "научиться играть на пианино"},
+        {"hu": "nem könnyű, de motivált vagyok", "ru": "нелегко, но я мотивирован"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Tíz év múlva szeretném, ha stabil és kiegyensúlyozott életem lenne. Remélem, hogy Magyarországon élek majd, olyan munkám lesz, amelyben fejlődhetek, és lesz egy saját lakásom is. Persze tudom, hogy a tervek gyakran megváltoznak, hiszen az élet bizonytalan. Mégis azt gondolom, hogy fontos tervezni, mert a célok irányt mutatnak. Aki tudja, mit szeretne, az könnyebben elér valamit. Ezért minden évben leírom, mit szeretnék elérni.\n\nUgyanakkor szerintem nem szabad mindent előre eltervezni. Néha a legjobb lehetőségek váratlanul jönnek, és ilyenkor jó, ha az ember rugalmas. Én igyekszem egyensúlyt találni: van egy nagy célom, de a részletekben spontán vagyok. Szerintem a rugalmasság legalább annyira fontos, mint a terv.\n\nHa egy külföldi cég munkát ajánlana nekem, alaposan átgondolnám a dolgot. Megnézném, milyen a fizetés, milyen a csapat, és hogy a családom mit szólna hozzá. Ha minden rendben lenne, valószínűleg elfogadnám, mert szerintem a külföldi tapasztalat nagyon sokat ad. Bár hiányozna a megszokott környezetem, ez nagy kihívás és izgalmas lehetőség lenne.\n\nHa nyernék a lottón, a pénz egy részét félretenném, egy másik részéből lakást vennék, a többiből pedig utaznék, és segítenék a családomnak.",
+      "ru": "Через десять лет я хотел бы, чтобы у меня была стабильная и уравновешенная жизнь. Надеюсь, что я буду жить в Венгрии, у меня будет работа, на которой можно развиваться, и собственная квартира. Конечно, я знаю, что планы часто меняются, ведь жизнь неопределённа. И всё же я считаю, что планировать важно, потому что цели показывают направление. Кто знает, чего хочет, тому легче чего-то добиться. Поэтому каждый год я записываю, чего хочу достичь.\n\nВместе с тем, по-моему, не нужно планировать всё заранее. Иногда лучшие возможности появляются неожиданно, и тогда хорошо быть гибким. Я стараюсь найти баланс: у меня есть одна большая цель, а в деталях я спонтанен. По-моему, гибкость не менее важна, чем план.\n\nЕсли бы иностранная компания предложила мне работу, я бы тщательно всё обдумал. Я посмотрел бы, какая зарплата, какая команда и что скажет семья. Если бы всё было в порядке, я, вероятно, согласился бы, потому что, по-моему, опыт за границей даёт очень много. Хотя мне не хватало бы привычного окружения, это был бы серьёзный вызов и интересная возможность.\n\nЕсли бы я выиграл в лотерею, часть денег я бы отложил, на другую часть купил бы квартиру, а на остальные путешествовал бы и помогал семье.",
+      "outline": [
+        {"hu": "tíz év múlva: stabil élet", "ru": "через десять лет: стабильная жизнь"},
+        {"hu": "Magyarország, munka, saját lakás", "ru": "Венгрия, работа, своя квартира"},
+        {"hu": "miért fontos tervezni: célok, irány", "ru": "зачем планировать: цели, направление"},
+        {"hu": "de: váratlan lehetőségek, rugalmasság", "ru": "но: неожиданные возможности, гибкость"},
+        {"hu": "ha külföldi cég munkát ajánlana", "ru": "если бы иностранная компания предложила работу"},
+        {"hu": "fizetés, csapat, család; tapasztalat", "ru": "зарплата, команда, семья; опыт"},
+        {"hu": "lottónyeremény: félretenni, lakás, utazás", "ru": "выигрыш в лотерею: отложить, квартира, путешествия"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Различайте ближайшие планы (будущее время, «fogok», настоящее с «majd») и мечты (условное: «szeretnék», «lenne»).",
+      "Называйте сроки: «jövőre», «öt év múlva», «nyáron» — это делает ответ конкретным.",
+      "На вопросы «что бы вы сделали, если…» отвечайте условным наклонением и объясняйте причины."
+    ],
+    "en": [
+      "Separate near plans (future with \"fogok\" or present with \"majd\") from dreams (conditional: \"szeretnék\", \"lenne\").",
+      "Give time markers: \"jövőre\", \"öt év múlva\", \"nyáron\" make the answer concrete.",
+      "For \"what would you do if…\" questions use the conditional and explain your reasons."
+    ]
+  }
+}

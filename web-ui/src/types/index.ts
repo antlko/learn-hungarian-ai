@@ -332,6 +332,8 @@ export interface QueueItem {
   memory?: Memory
   hu: string
   targetForm: string
+  /** `vocab` is a plain word in dictionary form (ADR-095): no sentence, no cloze. */
+  kind?: 'sentence' | 'vocab' | 'drill'
   /** Absent when the note has no located target span. */
   target?: TargetSplit
   targetFeats: string[]
@@ -407,7 +409,11 @@ export interface QueueCounts {
 }
 
 /** Which pile of the deck a session is drawn from. */
-export type ReviewScope = 'all' | 'course' | 'reader'
+/**
+ * `words` is the plain-word pile (ADR-095): one word in dictionary form per card,
+ * outside the arithmetic — `all` is still course + reader.
+ */
+export type ReviewScope = 'all' | 'course' | 'reader' | 'words'
 
 /**
  * A queue request's scope: one of the three piles, the words mined from one
@@ -1771,6 +1777,8 @@ export interface AIEntry {
   meanings?: string[]
   morphemes?: string[]
   examples?: { hu: string; tr: string }[]
+  /** Other forms of the word, only in the full breakdown (`detail: 'full'`). */
+  forms?: { label: string; hu: string }[]
   /** The model's text when it did not come back in the expected shape. */
   raw?: string
   /** Hungarian in this entry that the pack's dictionary has never seen. */
@@ -2135,4 +2143,146 @@ export interface FeatureExamples {
 export interface TopicExamplesResponse {
   topic: string
   features: FeatureExamples[]
+}
+
+/** How many of the learner's words could become plain-word cards (ADR-095). */
+export interface VocabStatus {
+  eligible: number
+}
+
+/** The result of adding plain-word cards: one word (`already`) or many (`added`, `more`). */
+export interface AddVocabResult {
+  added: number
+  already?: boolean
+  more: number
+}
+
+// ── «Подготовка к экзамену» (ADR-096); mirrors backend/internal/api/dto.go ──
+
+export type ExamTrack = 'language' | 'culture'
+export type ExamLevel = 'B1' | 'B2'
+export type ExamState = 'new' | 'learning' | 'ready'
+
+export interface ExamText {
+  hu?: string
+  ru: string
+  en: string
+}
+export interface ExamLocalized {
+  ru: string
+  en: string
+}
+export interface ExamPair {
+  hu: string
+  ru: string
+}
+
+export interface ExamProgress {
+  state: ExamState
+  /** The memorising ladder, 0..4 (language track). */
+  step: number
+  quizBest: number | null
+  quizTotal: number | null
+  /** RFC 3339; empty when never rehearsed. */
+  rehearsedAt: string
+  /** Not ready, or not rehearsed for 7+ days — a suggestion, not a schedule. */
+  due: boolean
+}
+
+export interface ExamTopicSummary {
+  code: string
+  order: number
+  title: ExamText
+  progress: ExamProgress
+}
+
+export interface ExamTrackSummary {
+  topics: ExamTopicSummary[]
+  ready: number
+  total: number
+  /** Codes suggested for today, most overdue first. */
+  today: string[]
+}
+
+export interface ExamFormatPoint {
+  ru: string
+  en: string
+  verified: boolean
+}
+export interface ExamFormat {
+  title: ExamLocalized
+  points: ExamFormatPoint[]
+  note: ExamLocalized
+  links: { label: string; url: string }[]
+}
+
+export interface ExamOverview {
+  examDate: string
+  daysLeft: number | null
+  past: boolean
+  language: ExamTrackSummary
+  culture: ExamTrackSummary
+  formats: { language: ExamFormat; culture: ExamFormat }
+}
+
+export interface ExamQuestion {
+  level: ExamLevel
+  hu: string
+  ru: string
+}
+export interface ExamVocab {
+  hu: string
+  ru: string
+  en: string
+  ex: string
+  exRu: string
+  level: ExamLevel
+}
+export interface ExamAnswer {
+  level: ExamLevel
+  hu: string
+  ru: string
+  outline: ExamPair[]
+}
+export interface ExamLanguageTopic {
+  code: string
+  order: number
+  title: ExamText
+  hint: ExamLocalized
+  questions: ExamQuestion[]
+  vocab: ExamVocab[]
+  phrases: ExamPair[]
+  answers: ExamAnswer[]
+  tips: { ru: string[]; en: string[] }
+}
+
+export interface ExamQuizQuestion {
+  q: ExamPair
+  options: ExamPair[]
+  answer: number
+  explain: ExamLocalized
+}
+export interface ExamCultureTopic {
+  code: string
+  order: number
+  title: ExamText
+  summary: ExamLocalized
+  facts: ExamPair[]
+  terms: ExamPair[]
+  timeline: { year: string; hu: string; ru: string }[]
+  quiz: ExamQuizQuestion[]
+  mnemonics: string[]
+}
+
+export interface ExamProgressPatch {
+  state?: 'learning' | 'ready'
+  step?: number
+  quizBest?: number
+  quizTotal?: number
+  rehearsed?: boolean
+}
+
+export interface ExamMockQuestion {
+  topic: string
+  quiz: ExamQuizQuestion
 }

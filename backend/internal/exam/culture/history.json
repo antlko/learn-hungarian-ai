@@ -1,0 +1,868 @@
+{
+  "code": "history",
+  "order": 2,
+  "title": {
+    "hu": "Magyarország történelme",
+    "ru": "История Венгрии",
+    "en": "History of Hungary"
+  },
+  "summary": {
+    "ru": "Тема идёт от обретения родины и св. Иштвана через Средневековье, турецкое владычество и Габсбургов к реформам, революции 1848–49, компромиссу 1867, двум мировым войнам, 1956 году и смене строя 1989–90. Запоминайте даты, имена правителей и события.",
+    "en": "The topic runs from the Conquest and St Stephen through the Middle Ages, Ottoman rule and the Habsburgs to the reform era, the 1848–49 revolution, the 1867 Compromise, the world wars, 1956 and the 1989–90 change of regime. Learn dates, rulers and events."
+  },
+  "facts": [
+    {
+      "hu": "Árpád vezetésével a 7 magyar törzs a IX. század végén foglalta el a Kárpát-medencét.",
+      "ru": "Под предводительством Арпада 7 венгерских племён в конце IX века заняли Карпатский бассейн."
+    },
+    {
+      "hu": "A honfoglalás ideje: 895–896.",
+      "ru": "Обретение родины (honfoglalás): 895–896 гг."
+    },
+    {
+      "hu": "Szent Istvánt 1001. január 1-jén koronázták meg; az első keresztény magyar király.",
+      "ru": "Иштвана короновали 1 января 1001 г.; первый христианский король Венгрии."
+    },
+    {
+      "hu": "Szent István uralkodása alatt az ország a nyugati keresztény kultúra felvétele mellett kötelezte el magát.",
+      "ru": "При Иштване страна окончательно выбрала западную христианскую культуру."
+    },
+    {
+      "hu": "Az ország felvette a római katolikus vallást, a pogány rítussal és életmóddal felhagyott.",
+      "ru": "Страна приняла католичество и оставила языческие обряды и образ жизни."
+    },
+    {
+      "hu": "Szent István megszervezte a vármegyerendszert, tíz egyházmegyét, püspökségeket és érsekségeket alapított.",
+      "ru": "Иштван организовал систему комитатов, основал десять епархий, епископства и архиепископства."
+    },
+    {
+      "hu": "Szent István halálával trónviszályok időszaka következett.",
+      "ru": "После смерти Иштвана настал период борьбы за трон."
+    },
+    {
+      "hu": "Az Árpád-házi uralkodók közül Szent László és Könyves Kálmán volt a két legjelentősebb.",
+      "ru": "Самые значительные правители династии Арпадов после смуты — св. Ласло и Кальман Книжник."
+    },
+    {
+      "hu": "1222-ben II. András kiadta az Aranybullát, amely a nemesek jogait összegezte.",
+      "ru": "В 1222 г. Андраш II издал Золотую буллу, свод прав дворян."
+    },
+    {
+      "hu": "Az 1241–42-es tatárjárás miatt a Kárpát-medence nagy térségei elnéptelenedtek.",
+      "ru": "Из-за татарского нашествия 1241–42 гг. обширные районы Карпатского бассейна обезлюдели."
+    },
+    {
+      "hu": "IV. Béla, „a második honalapító” tevékenysége nyomán állt talpra az ország.",
+      "ru": "Страна оправилась благодаря деятельности Белы IV, «второго основателя родины»."
+    },
+    {
+      "hu": "1301-ben III. András halálával kihalt az Árpád-ház.",
+      "ru": "В 1301 г. со смертью Андраша III пресёкся род Арпадов."
+    },
+    {
+      "hu": "Az Árpád-ház után Anjou és Luxemburgi-házból származó királyok uralkodtak.",
+      "ru": "После Арпадов правили короли из домов Анжу и Люксембургов."
+    },
+    {
+      "hu": "A XV. századtól a Magyar Királyság az Oszmán Birodalommal harcolt a Balkánon és a déli határokon.",
+      "ru": "С XV века Венгрия вела всё более упорные бои с Османской империей на Балканах и на южных границах."
+    },
+    {
+      "hu": "1456-ban Hunyadi János vezetésével Nándorfehérvárnál győzelmet arattak az oszmánok felett.",
+      "ru": "В 1456 г. под предводительством Яноша Хуньяди у Нандорфехервара (ныне Белград) одержана победа над османами."
+    },
+    {
+      "hu": "A nándorfehérvári győzelem 70 évre feltartóztatta a törökök európai terjeszkedését; a déli harangszó erre emlékeztet.",
+      "ru": "Победа на 70 лет остановила продвижение турок в Европу; полуденный звон колоколов напоминает о ней."
+    },
+    {
+      "hu": "Hunyadi Mátyás uralkodása 1458–1490; a reneszánsz kori Magyarország fénykora.",
+      "ru": "Матьяш Хуньяди правил в 1458–1490 гг.; расцвет Венгрии эпохи Ренессанса."
+    },
+    {
+      "hu": "1526. augusztus 29-én Mohácsnál súlyos vereséget szenvedtek a magyar seregek az oszmánoktól.",
+      "ru": "29 августа 1526 г. под Мохачем венгерская армия потерпела тяжёлое поражение от османов."
+    },
+    {
+      "hu": "1541-ben a törökök elfoglalták Budát; az ország közel 150 évre 3 részre szakadt.",
+      "ru": "В 1541 г. турки взяли Буду; страна почти на 150 лет раскололась на 3 части."
+    },
+    {
+      "hu": "A XVI. századi háborúk közül kiemelkedik Eger ostroma (1552).",
+      "ru": "Среди войн XVI века выделяется осада Эгера (1552)."
+    },
+    {
+      "hu": "1686. szeptember 2-án a Habsburgok vezetésével az európai keresztény sereg visszafoglalta Budát.",
+      "ru": "2 сентября 1686 г. европейское христианское войско под началом Габсбургов отвоевало Буду."
+    },
+    {
+      "hu": "A Habsburg-uralom alatt az ország soknemzetiségűvé vált.",
+      "ru": "При Габсбургах страна стала многонациональной."
+    },
+    {
+      "hu": "1703–1711 között II. Rákóczi Ferenc vezetésével nemzeti felkelés tört ki a Habsburg elnyomás ellen.",
+      "ru": "В 1703–1711 гг. против гнёта Габсбургов вспыхнуло национальное восстание под руководством Ференца Ракоци II."
+    },
+    {
+      "hu": "A reformkor 1825–1848; a magyar nyelv hivatalossá tétele volt az egyik fő cél.",
+      "ru": "Эпоха реформ: 1825–1848; одна из главных целей — сделать венгерский язык официальным."
+    },
+    {
+      "hu": "Széchenyi István (1791–1860) a Magyar Tudományos Akadémia alapítója.",
+      "ru": "Иштван Сеченьи (1791–1860) — основатель Венгерской академии наук."
+    },
+    {
+      "hu": "Széchenyi nevéhez fűződik a Lánchíd, a Budát és Pestet összekötő első kőhíd.",
+      "ru": "С именем Сеченьи связан Цепной мост — первый каменный мост между Будой и Пештом."
+    },
+    {
+      "hu": "Széchenyi Istvánt „a legnagyobb magyarnak” nevezik.",
+      "ru": "Сеченьи называют «величайшим венгром»."
+    },
+    {
+      "hu": "1848. március 15-én kitört a magyar forradalom; a márciusi ifjak a Pilvax kávéházban gyűltek össze.",
+      "ru": "15 марта 1848 г. началась революция; «мартовская молодёжь» собралась в кафе «Пилваш»."
+    },
+    {
+      "hu": "A márciusi ifjak Landerer nyomdájában kinyomtatták követeléseiket (12 pont).",
+      "ru": "Мартовская молодёжь напечатала свои требования (12 пунктов) в типографии Ландерера."
+    },
+    {
+      "hu": "1848. április 11-én megalakult az első felelős magyar kormány; miniszterelnöke Batthyány Lajos.",
+      "ru": "11 апреля 1848 г. образовано первое ответственное венгерское правительство; премьер — Лайош Баттяни."
+    },
+    {
+      "hu": "Az 1848–49-es forradalom legfőbb szimbóluma a piros-fehér-zöld kokárda.",
+      "ru": "Главный символ революции 1848–49 — красно-бело-зелёная кокарда."
+    },
+    {
+      "hu": "1849. augusztus 13-án Világosnál Görgei Artúr letette a fegyvert az orosz cári hadsereg előtt.",
+      "ru": "13 августа 1849 г. под Вилагошем Артур Гёргей сложил оружие перед русской царской армией."
+    },
+    {
+      "hu": "1849. október 6-án Aradon 13 honvédtisztet, Pesten Batthyány Lajost kivégezték.",
+      "ru": "6 октября 1849 г. в Араде казнили 13 офицеров-гонведов, в Пеште — Баттяни."
+    },
+    {
+      "hu": "Deák Ferenc (1803–1876), „a haza bölcse”, kulcsszerepet játszott az 1867-es kiegyezésben.",
+      "ru": "Ференц Деак (1803–1876), «мудрец родины», сыграл ключевую роль в компромиссе 1867 г."
+    },
+    {
+      "hu": "A kiegyezéssel létrejött az Osztrák–Magyar Monarchia.",
+      "ru": "Компромиссом была создана Австро-Венгерская монархия."
+    },
+    {
+      "hu": "1867-től 1914-ig tartott Magyarország egyik aranykora.",
+      "ru": "Период с 1867 по 1914 г. — один из золотых веков Венгрии."
+    },
+    {
+      "hu": "1914. június 28-án Szarajevóban meggyilkolták Ferenc Ferdinándot; július 28-án kitört az első világháború.",
+      "ru": "28 июня 1914 г. в Сараеве убит Франц Фердинанд; 28 июля Австро-Венгрия объявила войну Сербии — началась Первая мировая."
+    },
+    {
+      "hu": "A trianoni békeszerződést 1920. június 4-én íratták alá; Magyarország területének mintegy kétharmadát elvesztette.",
+      "ru": "Трианонский договор подписан 4 июня 1920 г.; Венгрия потеряла около двух третей территории."
+    },
+    {
+      "hu": "Népessége 18,2 millióról 7,6 millióra csökkent; 3,3 millió magyar rekedt határon kívül.",
+      "ru": "Население сократилось с 18,2 до 7,6 млн; 3,3 млн венгров остались за границей."
+    },
+    {
+      "hu": "1939. szeptember 1-én kitört a második világháború; Magyarország 1941-ben lépett hadba a Tengelyhatalmak oldalán.",
+      "ru": "1 сентября 1939 г. началась Вторая мировая; Венгрия вступила в войну в 1941 г. на стороне стран Оси."
+    }
+  ],
+  "terms": [
+    {
+      "hu": "Árpád",
+      "ru": "Арпад — вождь семи племён при обретении родины (895–896)"
+    },
+    {
+      "hu": "honfoglalás",
+      "ru": "обретение родины, заселение Карпатского бассейна (895–896)"
+    },
+    {
+      "hu": "I. Szent István",
+      "ru": "Св. Иштван I — первый христианский король, коронован 1001, основатель государства"
+    },
+    {
+      "hu": "Aranybulla",
+      "ru": "Золотая булла (1222, Андраш II) — права дворян"
+    },
+    {
+      "hu": "tatárjárás",
+      "ru": "татарское нашествие 1241–42 гг."
+    },
+    {
+      "hu": "IV. Béla",
+      "ru": "Бела IV — «второй основатель родины» после татар"
+    },
+    {
+      "hu": "Hunyadi János",
+      "ru": "Янош Хуньяди — победитель под Нандорфехерваром (1456)"
+    },
+    {
+      "hu": "Hunyadi Mátyás",
+      "ru": "Матьяш Хуньяди (1458–1490) — расцвет Ренессанса"
+    },
+    {
+      "hu": "Mohács",
+      "ru": "Мохач — поражение от османов 29 августа 1526"
+    },
+    {
+      "hu": "török hódoltság",
+      "ru": "период османского владычества (1526–1686)"
+    },
+    {
+      "hu": "II. Rákóczi Ferenc",
+      "ru": "Ференц Ракоци II — вождь восстания 1703–1711"
+    },
+    {
+      "hu": "reformkor",
+      "ru": "эпоха реформ (1825–1848)"
+    },
+    {
+      "hu": "Széchenyi István",
+      "ru": "Иштван Сеченьи — основатель Академии наук, Цепной мост, «величайший венгр»"
+    },
+    {
+      "hu": "Kossuth Lajos",
+      "ru": "Лайош Кошут — деятель реформ; министр финансов в первом правительстве"
+    },
+    {
+      "hu": "Batthyány Lajos",
+      "ru": "Лайош Баттяни — первый премьер-министр (1848), казнён в Пеште"
+    },
+    {
+      "hu": "Petőfi Sándor",
+      "ru": "Шандор Петёфи — участник мартовских событий"
+    },
+    {
+      "hu": "kokárda",
+      "ru": "кокарда — красно-бело-зелёный символ 1848–49"
+    },
+    {
+      "hu": "Görgei Artúr",
+      "ru": "Артур Гёргей — генерал, сложил оружие под Вилагошем (1849)"
+    },
+    {
+      "hu": "aradi vértanúk",
+      "ru": "13 арадских мучеников — офицеры, казнённые 6 октября 1849"
+    },
+    {
+      "hu": "Deák Ferenc",
+      "ru": "Ференц Деак — «мудрец родины», автор компромисса 1867"
+    },
+    {
+      "hu": "kiegyezés",
+      "ru": "компромисс 1867 г. — Австро-Венгерская монархия"
+    },
+    {
+      "hu": "Trianon",
+      "ru": "Трианонский договор 4 июня 1920 — потеря 2/3 территории"
+    },
+    {
+      "hu": "Horthy Miklós",
+      "ru": "Миклош Хорти — регент (kormányzó) в 1920–30-е годы"
+    },
+    {
+      "hu": "Nagy Imre",
+      "ru": "Имре Надь — глава революционного правительства 1956, казнён"
+    },
+    {
+      "hu": "rendszerváltás",
+      "ru": "смена строя 1989–1990 — мирный переход к многопартийной демократии"
+    }
+  ],
+  "timeline": [
+    {
+      "year": "895–896",
+      "hu": "Honfoglalás Árpád vezetésével",
+      "ru": "Обретение родины под предводительством Арпада"
+    },
+    {
+      "year": "1001",
+      "hu": "Szent István megkoronázása (január 1.)",
+      "ru": "Коронация св. Иштвана (1 января)"
+    },
+    {
+      "year": "1222",
+      "hu": "II. András kiadja az Aranybullát",
+      "ru": "Андраш II издаёт Золотую буллу"
+    },
+    {
+      "year": "1241–1242",
+      "hu": "Tatárjárás",
+      "ru": "Татарское нашествие"
+    },
+    {
+      "year": "1301",
+      "hu": "Kihal az Árpád-ház (III. András halála)",
+      "ru": "Пресекается династия Арпадов (смерть Андраша III)"
+    },
+    {
+      "year": "1456",
+      "hu": "Nándorfehérvári győzelem (Hunyadi János)",
+      "ru": "Победа под Нандорфехерваром (Янош Хуньяди)"
+    },
+    {
+      "year": "1458–1490",
+      "hu": "Hunyadi Mátyás uralkodása",
+      "ru": "Правление Матьяша Хуньяди"
+    },
+    {
+      "year": "1526",
+      "hu": "Mohácsi vereség (augusztus 29.)",
+      "ru": "Поражение при Мохаче (29 августа)"
+    },
+    {
+      "year": "1541",
+      "hu": "A törökök elfoglalják Budát",
+      "ru": "Турки берут Буду"
+    },
+    {
+      "year": "1552",
+      "hu": "Eger ostroma",
+      "ru": "Осада Эгера"
+    },
+    {
+      "year": "1686",
+      "hu": "Buda visszafoglalása (szeptember 2.)",
+      "ru": "Отвоевание Буды (2 сентября)"
+    },
+    {
+      "year": "1703–1711",
+      "hu": "II. Rákóczi Ferenc szabadságharca",
+      "ru": "Освободительная война Ференца Ракоци II"
+    },
+    {
+      "year": "1825–1848",
+      "hu": "Reformkor",
+      "ru": "Эпоха реформ"
+    },
+    {
+      "year": "1848",
+      "hu": "Március 15.: kitör a magyar forradalom",
+      "ru": "15 марта: начало венгерской революции"
+    },
+    {
+      "year": "1848",
+      "hu": "Április 11.: megalakul az első felelős magyar kormány",
+      "ru": "11 апреля: образовано первое ответственное правительство"
+    },
+    {
+      "year": "1849",
+      "hu": "Augusztus 13.: Világos, Görgei Artúr leteszi a fegyvert",
+      "ru": "13 августа: Вилагош, Гёргей слагает оружие"
+    },
+    {
+      "year": "1849",
+      "hu": "Október 6.: az aradi vértanúk és Batthyány Lajos kivégzése",
+      "ru": "6 октября: казнь арадских мучеников и Баттяни"
+    },
+    {
+      "year": "1867",
+      "hu": "Kiegyezés, Osztrák–Magyar Monarchia",
+      "ru": "Компромисс, Австро-Венгерская монархия"
+    },
+    {
+      "year": "1914",
+      "hu": "Június 28.: szarajevói merénylet; július 28.: kitör az első világháború",
+      "ru": "28 июня: убийство в Сараеве; 28 июля: начало Первой мировой"
+    },
+    {
+      "year": "1920",
+      "hu": "Június 4.: trianoni békeszerződés",
+      "ru": "4 июня: Трианонский договор"
+    },
+    {
+      "year": "1939",
+      "hu": "Szeptember 1.: kitör a második világháború",
+      "ru": "1 сентября: начало Второй мировой войны"
+    },
+    {
+      "year": "1941",
+      "hu": "Magyarország belép a háborúba a Tengelyhatalmak oldalán",
+      "ru": "Венгрия вступает в войну на стороне стран Оси"
+    },
+    {
+      "year": "1944",
+      "hu": "Március 19.: német megszállás",
+      "ru": "19 марта: немецкая оккупация"
+    },
+    {
+      "year": "1956",
+      "hu": "Október 23.: kitör a forradalom; november 4.: szovjet beavatkozás",
+      "ru": "23 октября: начало революции; 4 ноября: вторжение советских войск"
+    },
+    {
+      "year": "1989",
+      "hu": "Június 16.: Nagy Imre újratemetése",
+      "ru": "16 июня: перезахоронение Имре Надя"
+    },
+    {
+      "year": "1990",
+      "hu": "Tavasszal szabad parlamenti választások",
+      "ru": "Весной — свободные парламентские выборы"
+    },
+    {
+      "year": "1991",
+      "hu": "A szovjet csapatok végleg elhagyják az országot",
+      "ru": "Советские войска окончательно покидают страну"
+    }
+  ],
+  "quiz": [
+    {
+      "q": {
+        "hu": "Mikor koronázták meg Szent István királyt?",
+        "ru": "Когда короновали короля св. Иштвана?"
+      },
+      "options": [
+        {
+          "hu": "1000. december 25-én",
+          "ru": "1000. december 25-én"
+        },
+        {
+          "hu": "896. augusztus 20-án",
+          "ru": "896. augusztus 20-án"
+        },
+        {
+          "hu": "1001. január 1-jén",
+          "ru": "1001. január 1-jén"
+        },
+        {
+          "hu": "1222. március 15-én",
+          "ru": "1222. március 15-én"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Иштван коронован 1 января 1001 г."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki vezette a 7 magyar törzset a honfoglaláskor?",
+        "ru": "Кто вёл 7 венгерских племён при обретении родины?"
+      },
+      "options": [
+        {
+          "hu": "Árpád",
+          "ru": "Árpád"
+        },
+        {
+          "hu": "Szent István",
+          "ru": "Szent István"
+        },
+        {
+          "hu": "Hunyadi János",
+          "ru": "Hunyadi János"
+        },
+        {
+          "hu": "Könyves Kálmán",
+          "ru": "Könyves Kálmán"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Племена вёл Арпад; Иштван — первый король."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mikor adta ki II. András az Aranybullát?",
+        "ru": "Когда Андраш II издал Золотую буллу?"
+      },
+      "options": [
+        {
+          "hu": "1241-ben",
+          "ru": "1241-ben"
+        },
+        {
+          "hu": "1301-ben",
+          "ru": "1301-ben"
+        },
+        {
+          "hu": "1456-ban",
+          "ru": "1456-ban"
+        },
+        {
+          "hu": "1222-ben",
+          "ru": "1222-ben"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Золотая булла — 1222; 1241–42 — татарское нашествие."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik uralkodót nevezik „a második honalapítónak”?",
+        "ru": "Какого правителя называют «вторым основателем родины»?"
+      },
+      "options": [
+        {
+          "hu": "II. Andrást",
+          "ru": "II. Andrást"
+        },
+        {
+          "hu": "IV. Bélát",
+          "ru": "IV. Bélát"
+        },
+        {
+          "hu": "Hunyadi Mátyást",
+          "ru": "Hunyadi Mátyást"
+        },
+        {
+          "hu": "Szent Lászlót",
+          "ru": "Szent Lászlót"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Бела IV восстановил страну после татар."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik évben halt ki az Árpád-ház?",
+        "ru": "В каком году пресёкся род Арпадов?"
+      },
+      "options": [
+        {
+          "hu": "1222-ben",
+          "ru": "1222-ben"
+        },
+        {
+          "hu": "1301-ben",
+          "ru": "1301-ben"
+        },
+        {
+          "hu": "1458-ban",
+          "ru": "1458-ban"
+        },
+        {
+          "hu": "1526-ban",
+          "ru": "1526-ban"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "1301 — смерть Андраша III."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hol arattak győzelmet az oszmánok felett 1456-ban Hunyadi János vezetésével?",
+        "ru": "Где в 1456 г. под началом Хуньяди победили османов?"
+      },
+      "options": [
+        {
+          "hu": "Mohácsnál",
+          "ru": "Mohácsnál"
+        },
+        {
+          "hu": "Egernél",
+          "ru": "Egernél"
+        },
+        {
+          "hu": "Világosnál",
+          "ru": "Világosnál"
+        },
+        {
+          "hu": "Nándorfehérvárnál",
+          "ru": "Nándorfehérvárnál"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Нандорфехервар (ныне Белград); полуденный звон напоминает о победе."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mikor szenvedtek vereséget a magyar seregek Mohácsnál?",
+        "ru": "Когда венгры были разбиты при Мохаче?"
+      },
+      "options": [
+        {
+          "hu": "1526. augusztus 29-én",
+          "ru": "1526. augusztus 29-én"
+        },
+        {
+          "hu": "1456. július 22-én",
+          "ru": "1456. július 22-én"
+        },
+        {
+          "hu": "1541. augusztus 29-én",
+          "ru": "1541. augusztus 29-én"
+        },
+        {
+          "hu": "1686. szeptember 2-án",
+          "ru": "1686. szeptember 2-án"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Мохач — 29 августа 1526; 1541 — взятие Буды турками."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik évben foglalták el a törökök Budát?",
+        "ru": "В каком году турки заняли Буду?"
+      },
+      "options": [
+        {
+          "hu": "1526-ban",
+          "ru": "1526-ban"
+        },
+        {
+          "hu": "1552-ben",
+          "ru": "1552-ben"
+        },
+        {
+          "hu": "1541-ben",
+          "ru": "1541-ben"
+        },
+        {
+          "hu": "1686-ban",
+          "ru": "1686-ban"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "1541 — взятие Буды, раскол страны на 3 части."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki vezette az 1703–1711 közötti nemzeti felkelést?",
+        "ru": "Кто возглавил восстание 1703–1711 гг.?"
+      },
+      "options": [
+        {
+          "hu": "Kossuth Lajos",
+          "ru": "Kossuth Lajos"
+        },
+        {
+          "hu": "Széchenyi István",
+          "ru": "Széchenyi István"
+        },
+        {
+          "hu": "Hunyadi János",
+          "ru": "Hunyadi János"
+        },
+        {
+          "hu": "II. Rákóczi Ferenc",
+          "ru": "II. Rákóczi Ferenc"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Восстание против Габсбургов вёл Ференц Ракоци II."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik építmény megépítése fűződik Széchenyi István nevéhez?",
+        "ru": "Строительство какого сооружения связано с именем Сеченьи?"
+      },
+      "options": [
+        {
+          "hu": "az Országház",
+          "ru": "az Országház"
+        },
+        {
+          "hu": "a Lánchíd",
+          "ru": "a Lánchíd"
+        },
+        {
+          "hu": "a Vajdahunyad vára",
+          "ru": "a Vajdahunyad vára"
+        },
+        {
+          "hu": "a Halászbástya",
+          "ru": "a Halászbástya"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Цепной мост — первый каменный мост между Будой и Пештом."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik kávéházban gyűltek össze a márciusi ifjak 1848-ban?",
+        "ru": "В каком кафе собралась мартовская молодёжь в 1848 г.?"
+      },
+      "options": [
+        {
+          "hu": "a Landererben",
+          "ru": "a Landererben"
+        },
+        {
+          "hu": "a Nemzeti Múzeumban",
+          "ru": "a Nemzeti Múzeumban"
+        },
+        {
+          "hu": "a Pilvaxban",
+          "ru": "a Pilvaxban"
+        },
+        {
+          "hu": "a Corvin közben",
+          "ru": "a Corvin közben"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Кафе «Пилваш»; типография Ландерера — место печати 12 пунктов."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki lett az első felelős magyar kormány miniszterelnöke?",
+        "ru": "Кто стал премьер-министром первого ответственного правительства?"
+      },
+      "options": [
+        {
+          "hu": "Batthyány Lajos",
+          "ru": "Batthyány Lajos"
+        },
+        {
+          "hu": "Kossuth Lajos",
+          "ru": "Kossuth Lajos"
+        },
+        {
+          "hu": "Deák Ferenc",
+          "ru": "Deák Ferenc"
+        },
+        {
+          "hu": "Széchenyi István",
+          "ru": "Széchenyi István"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Премьер — Баттяни; Кошут — министр финансов."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hol tette le a fegyvert Görgei Artúr 1849. augusztus 13-án?",
+        "ru": "Где Гёргей сложил оружие 13 августа 1849 г.?"
+      },
+      "options": [
+        {
+          "hu": "Világosnál",
+          "ru": "Világosnál"
+        },
+        {
+          "hu": "Aradon",
+          "ru": "Aradon"
+        },
+        {
+          "hu": "Mohácsnál",
+          "ru": "Mohácsnál"
+        },
+        {
+          "hu": "Nándorfehérvárnál",
+          "ru": "Nándorfehérvárnál"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Вилагош; в Араде позже казнили 13 офицеров."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik évben jött létre a kiegyezés és az Osztrák–Magyar Monarchia?",
+        "ru": "В каком году заключён компромисс и создана Австро-Венгерская монархия?"
+      },
+      "options": [
+        {
+          "hu": "1848-ban",
+          "ru": "1848-ban"
+        },
+        {
+          "hu": "1849-ben",
+          "ru": "1849-ben"
+        },
+        {
+          "hu": "1867-ben",
+          "ru": "1867-ben"
+        },
+        {
+          "hu": "1914-ben",
+          "ru": "1914-ben"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Компромисс — 1867, ключевая фигура — Деак."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mikor írták alá Magyarországgal a trianoni békeszerződést?",
+        "ru": "Когда Венгрия подписала Трианонский договор?"
+      },
+      "options": [
+        {
+          "hu": "1918. november 11-én",
+          "ru": "1918. november 11-én"
+        },
+        {
+          "hu": "1920. június 4-én",
+          "ru": "1920. június 4-én"
+        },
+        {
+          "hu": "1914. június 28-án",
+          "ru": "1914. június 28-án"
+        },
+        {
+          "hu": "1944. március 19-én",
+          "ru": "1944. március 19-én"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Трианон — 4 июня 1920; потеряно примерно 2/3 территории."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mikor kezdődött az 1956-os forradalom?",
+        "ru": "Когда началась революция 1956 г.?"
+      },
+      "options": [
+        {
+          "hu": "november 4-én",
+          "ru": "november 4-én"
+        },
+        {
+          "hu": "március 15-én",
+          "ru": "március 15-én"
+        },
+        {
+          "hu": "június 16-án",
+          "ru": "június 16-án"
+        },
+        {
+          "hu": "október 23-án",
+          "ru": "október 23-án"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "23 октября — демонстрация студентов; 4 ноября — вторжение советских войск."
+      }
+    }
+  ],
+  "mnemonics": [
+    "Даты-вехи: 1001 — корона, 1222 — булла, 1526 — Мохач, 1686 — Буда, 1848 — революция, 1867 — компромисс, 1920 — Трианон, 1956 — революция, 1990 — выборы.",
+    "Ключевые поражения: Мохач 1526 (турки), Вилагош 1849 (русские), Трианон 1920 (мир)."
+  ]
+}

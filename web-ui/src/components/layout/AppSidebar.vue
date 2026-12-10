@@ -9,6 +9,7 @@ import {
   House,
   PanelLeftClose,
   PanelLeftOpen,
+  ClipboardCheck,
   PenLine,
   Settings,
   Table2,
@@ -82,6 +83,7 @@ const items = computed(
       { to: '/library', icon: BookOpen, label: t('nav.read'), dot: minutesOwed.value },
       { to: '/grammar', icon: Table2, label: t('nav.grammar') },
       { to: '/write', icon: PenLine, label: t('nav.write') },
+      { to: '/exam', icon: ClipboardCheck, label: t('nav.exam') },
       ...(llmMissing.value ? [] : [{ to: '/tutor', icon: GraduationCap, label: t('nav.tutor') }]),
     ] as { to: string; icon: Component; label: string; badge?: number; dot?: boolean }[],
 )

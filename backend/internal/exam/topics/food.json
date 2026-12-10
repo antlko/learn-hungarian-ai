@@ -1,0 +1,101 @@
+{
+  "code": "food",
+  "order": 6,
+  "title": {"hu": "Étkezés, főzés", "ru": "Еда и готовка", "en": "Food and cooking"},
+  "hint": {
+    "ru": "Расскажите, что вы едите в течение дня, любите ли готовить, какое у вас любимое блюдо. На B2 обсуждают здоровое питание, фастфуд, вегетарианство и угощение гостей.",
+    "en": "Tell what you eat during the day, whether you like cooking, your favourite dish. At B2 discuss healthy eating, fast food, vegetarianism and hosting guests."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Mit szoktál reggelizni?", "ru": "Что ты обычно ешь на завтрак?"},
+    {"level": "B1", "hu": "Szeretsz főzni? Mit főzöl a legszívesebben?", "ru": "Ты любишь готовить? Что ты готовишь охотнее всего?"},
+    {"level": "B1", "hu": "Mi a kedvenc ételed?", "ru": "Какое у тебя любимое блюдо?"},
+    {"level": "B1", "hu": "Szoktál étterembe járni? Mit rendelsz általában?", "ru": "Ты ходишь в рестораны? Что обычно заказываешь?"},
+    {"level": "B2", "hu": "Szerinted mennyire egészségesen étkeznek az emberek manapság?", "ru": "Как ты думаешь, насколько здорово люди питаются сегодня?"},
+    {"level": "B2", "hu": "Mit gondolsz a gyorséttermekről?", "ru": "Что ты думаешь о фастфуде?"},
+    {"level": "B2", "hu": "Ha egy külföldi vendéget hívnál vacsorára, mit főznél neki, és miért?", "ru": "Если бы ты пригласил(а) иностранного гостя на ужин, что бы ты приготовил(а) и почему?"},
+    {"level": "B2", "hu": "Szerinted érdemes vegetáriánusnak lenni?", "ru": "Как ты считаешь, стоит ли быть вегетарианцем?"}
+  ],
+  "vocab": [
+    {"hu": "reggeli", "ru": "завтрак", "en": "breakfast", "ex": "A reggeli a nap fontos étkezése.", "exRu": "Завтрак — важный приём пищи в течение дня.", "level": "B1"},
+    {"hu": "ebéd", "ru": "обед", "en": "lunch", "ex": "Ebédre gyakran levest eszem.", "exRu": "На обед я часто ем суп.", "level": "B1"},
+    {"hu": "vacsora", "ru": "ужин", "en": "dinner", "ex": "A vacsora általában könnyű.", "exRu": "Ужин обычно лёгкий.", "level": "B1"},
+    {"hu": "leves", "ru": "суп", "en": "soup", "ex": "A gulyásleves a kedvenc levesem.", "exRu": "Гуляш-суп — мой любимый суп.", "level": "B1"},
+    {"hu": "főétel", "ru": "основное блюдо", "en": "main course", "ex": "Főételnek rántott csirkét kérek.", "exRu": "В качестве основного блюда я возьму курицу в панировке.", "level": "B1"},
+    {"hu": "desszert", "ru": "десерт", "en": "dessert", "ex": "Desszertnek palacsintát rendeltem.", "exRu": "На десерт я заказал(а) блинчики.", "level": "B1"},
+    {"hu": "hús", "ru": "мясо", "en": "meat", "ex": "Nem eszem sok húst.", "exRu": "Я ем не много мяса.", "level": "B1"},
+    {"hu": "zöldség", "ru": "овощи", "en": "vegetable(s)", "ex": "Minden nap eszem friss zöldséget.", "exRu": "Каждый день я ем свежие овощи.", "level": "B1"},
+    {"hu": "recept", "ru": "рецепт", "en": "recipe", "ex": "Megkérdezem anyukámtól a receptet.", "exRu": "Спрошу у мамы рецепт.", "level": "B1"},
+    {"hu": "hozzávaló", "ru": "ингредиент", "en": "ingredient", "ex": "A hozzávalókat előző nap megvettem.", "exRu": "Ингредиенты я купил(а) накануне.", "level": "B1"},
+    {"hu": "étlap", "ru": "меню (в ресторане)", "en": "menu", "ex": "Kérhetnék egy étlapot?", "exRu": "Можно мне меню?", "level": "B1"},
+    {"hu": "borravaló", "ru": "чаевые", "en": "tip (gratuity)", "ex": "Az étteremben tíz százalék borravalót szoktam adni.", "exRu": "В ресторане я обычно оставляю десять процентов чаевых.", "level": "B1"},
+    {"hu": "vegetáriánus", "ru": "вегетарианец", "en": "vegetarian", "ex": "A húgom vegetáriánus.", "exRu": "Моя младшая сестра — вегетарианка.", "level": "B1"},
+    {"hu": "főzni", "ru": "готовить (варить)", "en": "to cook", "ex": "Hétvégén szívesen főzök.", "exRu": "По выходным я с удовольствием готовлю.", "level": "B1"},
+    {"hu": "sütni", "ru": "печь, жарить", "en": "to bake, to fry", "ex": "Karácsony előtt mindig süteményt sütök.", "exRu": "Перед Рождеством я всегда пеку пирожные.", "level": "B1"},
+    {"hu": "vágni", "ru": "резать", "en": "to cut", "ex": "A hagymát apróra vágom.", "exRu": "Лук я мелко режу.", "level": "B1"},
+    {"hu": "megkóstolni", "ru": "попробовать (на вкус)", "en": "to taste, to try", "ex": "Szeretném megkóstolni a lángost.", "exRu": "Я хотел(а) бы попробовать лангош.", "level": "B1"},
+    {"hu": "rendelni", "ru": "заказывать", "en": "to order", "ex": "Mit szeretnél rendelni?", "exRu": "Что ты хочешь заказать?", "level": "B1"},
+    {"hu": "ízletes", "ru": "вкусный", "en": "tasty, delicious", "ex": "A leves nagyon ízletes volt.", "exRu": "Суп был очень вкусным.", "level": "B1"},
+    {"hu": "sós", "ru": "солёный", "en": "salty", "ex": "Ez a leves kicsit sós.", "exRu": "Этот суп немного солоноват.", "level": "B1"},
+    {"hu": "édes", "ru": "сладкий", "en": "sweet", "ex": "Nem szeretem a túl édes süteményeket.", "exRu": "Я не люблю слишком сладкие пирожные.", "level": "B1"},
+    {"hu": "fűszeres", "ru": "пряный, острый от специй", "en": "spicy, seasoned", "ex": "Szeretem a fűszeres ételeket.", "exRu": "Я люблю пряные блюда.", "level": "B1"},
+    {"hu": "egészséges", "ru": "здоровый, полезный", "en": "healthy", "ex": "A saláta egészséges és finom.", "exRu": "Салат полезный и вкусный.", "level": "B1"},
+    {"hu": "éhes", "ru": "голодный", "en": "hungry", "ex": "Nagyon éhes vagyok, mert nem reggeliztem.", "exRu": "Я очень голоден, потому что не завтракал(а).", "level": "B1"}
+  ],
+  "phrases": [
+    {"hu": "Reggelire általában kávét iszom, és megeszek egy szelet kenyeret.", "ru": "На завтрак я обычно пью кофе и съедаю ломтик хлеба."},
+    {"hu": "A kedvenc ételem a gulyásleves.", "ru": "Моё любимое блюдо — гуляш-суп."},
+    {"hu": "Szívesen főzök, főleg hétvégén.", "ru": "Я люблю готовить, особенно по выходным."},
+    {"hu": "Nagyon ízlett, köszönöm a vacsorát!", "ru": "Очень вкусно, спасибо за ужин!"},
+    {"hu": "Egy asztalt szeretnék foglalni két főre.", "ru": "Я хотел(а) бы забронировать столик на двоих."},
+    {"hu": "Kérhetném az étlapot?", "ru": "Можно меню, пожалуйста?"},
+    {"hu": "A halászlét kérem, utána pedig palacsintát.", "ru": "Мне уху, а потом блинчики."},
+    {"hu": "Kérem a számlát!", "ru": "Счёт, пожалуйста!"},
+    {"hu": "Próbálok egészségesen enni, ezért kevés cukrot fogyasztok.", "ru": "Я стараюсь питаться здорово, поэтому ем мало сахара."},
+    {"hu": "Ha vendégeket várok, mindig sokat főzök.", "ru": "Когда я жду гостей, я всегда готовлю много."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Reggelire általában kávét iszom, és megeszek egy szendvicset vagy egy kis müzlit. A munkahelyemen ebédelek, de hétvégén szívesen főzök otthon. A kedvenc ételem a gulyásleves, amit az anyukám receptje szerint készítek. Ehhez hús, hagyma, paprika és krumpli kell. Nem nehéz elkészíteni, de sokáig kell főzni.\n\nDesszertnek legszívesebben palacsintát eszem lekvárral. Néha étterembe is járunk a barátaimmal, ilyenkor általában valami helyi ételt rendelek.\n\nNem eszem sok húst, mert igyekszem egészségesen élni, ezért gyakran eszem zöldséget és gyümölcsöt. Édességet is szeretek, de próbálok nem túl sokat enni. Szerintem a közös étkezés fontos, mert ilyenkor beszélgetni tudunk.",
+      "ru": "На завтрак я обычно пью кофе и ем бутерброд или немного мюсли. Обедаю я на работе, а по выходным с удовольствием готовлю дома. Моё любимое блюдо — гуляш-суп, который я готовлю по маминому рецепту. Для него нужны мясо, лук, паприка и картофель. Приготовить несложно, но варить нужно долго.\n\nНа десерт я охотнее всего ем блинчики с вареньем. Иногда мы с друзьями ходим в ресторан, и тогда я обычно заказываю какое-нибудь местное блюдо.\n\nМяса я ем немного, потому что стараюсь жить здоровой жизнью, поэтому часто ем овощи и фрукты. Сладкое я тоже люблю, но стараюсь не есть слишком много. По-моему, совместные трапезы важны, потому что за столом можно поговорить.",
+      "outline": [
+        {"hu": "reggeli: kávé, szendvics", "ru": "завтрак: кофе, бутерброд"},
+        {"hu": "ebéd a munkahelyen", "ru": "обед на работе"},
+        {"hu": "hétvégén főzök", "ru": "по выходным готовлю"},
+        {"hu": "kedvenc étel: gulyásleves", "ru": "любимое блюдо: гуляш-суп"},
+        {"hu": "hozzávalók", "ru": "ингредиенты"},
+        {"hu": "desszert: palacsinta", "ru": "десерт: блинчики"},
+        {"hu": "étterem a barátokkal", "ru": "ресторан с друзьями"},
+        {"hu": "egészséges étkezés, közös étkezés", "ru": "здоровое питание, совместные трапезы"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Úgy gondolom, hogy ma sokan nem eszünk elég egészségesen. Az emberek gyakran sietnek, ezért gyorsételt vagy félkész ételt vásárolnak, amelyekben sok a cukor és a só. Bár a gyorséttermek kényelmesek és olcsók, hosszú távon ez árthat az egészségnek. Ugyanakkor szerintem nem kell teljesen lemondani róluk; a mértékletesség a fontos. Én is eszem néha hamburgert, de igyekszem a hétköznapokban otthon főzni.\n\nHa egy külföldi vendéget hívnék vacsorára, valamilyen tipikus magyar ételt főznék neki, például gulyáslevest vagy paprikás csirkét nokedlivel. Szerintem az étel a kultúra fontos része, és jó módja annak, hogy megismerjünk egy országot. Desszertnek palacsintát készítenék, mert azt szinte mindenki szereti. Előre megkérdezném, hogy van-e valamilyen ételallergiája, vagy nem eszik-e húst.\n\nA vegetáriánus étkezésről az a véleményem, hogy sok szempontból előnyös: kevesebb húst enni egészségesebb, és a környezetnek is jót tesz. Ugyanakkor fontos, hogy az ember megfelelően tervezze meg az étrendjét, hogy ne hiányozzanak a szükséges tápanyagok. Én nem lennék vegetáriánus, de egyre gyakrabban választok húsmentes ételt. Összességében szerintem az étkezés nemcsak a táplálkozásról szól, hanem a közös élményekről is.",
+      "ru": "Я думаю, что сегодня многие из нас питаются недостаточно здорово. Люди часто спешат, поэтому покупают фастфуд или полуфабрикаты, в которых много сахара и соли. Хотя фастфуд удобен и дёшев, в долгосрочной перспективе это может навредить здоровью. Вместе с тем, по-моему, не нужно полностью от него отказываться: главное — умеренность. Я и сам(а) иногда ем гамбургер, но в будни стараюсь готовить дома.\n\nЕсли бы я пригласил(а) иностранного гостя на ужин, я приготовил(а) бы для него какое-нибудь типичное венгерское блюдо, например гуляш-суп или паприкаш из курицы с клёцками. Мне кажется, еда — важная часть культуры и хороший способ узнать страну. На десерт я приготовил(а) бы блинчики, потому что их любят почти все. Заранее я бы спросил(а), нет ли у него аллергии на какие-нибудь продукты и не ест ли он мясо.\n\nО вегетарианстве я думаю, что оно во многом полезно: есть меньше мяса здоровее, и это хорошо для окружающей среды. Вместе с тем важно правильно планировать рацион, чтобы не возникало нехватки необходимых питательных веществ. Сам(а) я не стал(а) бы вегетарианцем, но всё чаще выбираю блюда без мяса. В целом, по-моему, еда — это не только питание, но и общие впечатления.",
+      "outline": [
+        {"hu": "nem eszünk elég egészségesen", "ru": "мы питаемся недостаточно здорово"},
+        {"hu": "gyorsétel: kényelmes, de árthat", "ru": "фастфуд: удобен, но вреден"},
+        {"hu": "a mértékletesség fontos", "ru": "важна умеренность"},
+        {"hu": "vendég: gulyásleves, paprikás csirke", "ru": "гость: гуляш-суп, паприкаш"},
+        {"hu": "az étel a kultúra része", "ru": "еда — часть культуры"},
+        {"hu": "desszert, ételallergia", "ru": "десерт, аллергия"},
+        {"hu": "vegetáriánus étkezés: előnyei", "ru": "вегетарианство: плюсы"},
+        {"hu": "tervezett étrend, közös élmény", "ru": "продуманный рацион, общие впечатления"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Называйте блюда по-венгерски (gulyásleves, palacsinta, halászlé): это показывает знание реалий.",
+      "Различайте «szeretek főzni» (люблю готовить) и «szeretem a gulyást» (люблю гуляш): определённое и неопределённое спряжение.",
+      "На B2 дайте мнение и аргумент: «szerintem…, mert…», затем уступка: «bár…»."
+    ],
+    "en": [
+      "Use Hungarian dish names (gulyásleves, palacsinta, halászlé): it shows cultural knowledge.",
+      "Keep apart szeretek főzni (I like cooking) and szeretem a gulyást (I like goulash): indefinite versus definite conjugation.",
+      "At B2 give an opinion with a reason: szerintem..., mert..., then a concession: bár..."
+    ]
+  }
+}

@@ -54,7 +54,7 @@ Building the app is not studying. The app should say so, and it does.
 | Loop 4 attestation ignored by the streak | `daily_log.human`, `ComputeStreak` | [R14](../.claude/research/14-motivation.md), [R16](../.claude/research/16-debunked.md) |
 | Checkpoints: measured vs self-attested criteria labelled apart | `internal/stats/checkpoint.go`, `ProgressView.vue` | [R14](../.claude/research/14-motivation.md) |
 | Failed checkpoint locks levels; diagnostic = the three failure modes | `stats.BlockedLevels`, `stats.Diagnose` | [R14](../.claude/research/14-motivation.md) |
-| The booked exam as a first-class object with a countdown | `curriculum.examDate`, `TodayView.vue` | [R14](../.claude/research/14-motivation.md) |
+| The booked exam as a first-class object with a countdown | `curriculum.examDate`, `ExamView.vue` (countdown, tickets), `TodayView.vue` (one-line card) | [R14](../.claude/research/14-motivation.md) |
 | Morpheme breakdown names the feature and the allomorph rule | `internal/morph/segment.go`, `explain.go` | [R4](../.claude/research/04-explicit-instruction.md) |
 | No XP / leagues / gems | *absence* | [R14](../.claude/research/14-motivation.md), [R16](../.claude/research/16-debunked.md) |
 | Checkpoints block advance on failure | `internal/stats/checkpoint.go` | [R14](../.claude/research/14-motivation.md) |

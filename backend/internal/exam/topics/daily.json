@@ -1,0 +1,383 @@
+{
+  "code": "daily",
+  "order": 3,
+  "title": {
+    "hu": "Egy átlagos napom",
+    "ru": "Мой обычный день",
+    "en": "A typical day"
+  },
+  "hint": {
+    "ru": "Расскажите о дне по порядку: подъём, дорога, работа или учёба, вечер. На B2 добавляют рассуждения о режиме, балансе работы и отдыха.",
+    "en": "Tell your day in order: waking up, commute, work or study, evening. At B2 add reflections on routine and work-life balance."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Hánykor szoktál felkelni?",
+      "ru": "Во сколько ты обычно встаёшь?"
+    },
+    {
+      "level": "B1",
+      "hu": "Mesélj egy átlagos munkanapodról!",
+      "ru": "Расскажи о своём обычном рабочем дне."
+    },
+    {
+      "level": "B1",
+      "hu": "Mit csinálsz általában este?",
+      "ru": "Что ты обычно делаешь вечером?"
+    },
+    {
+      "level": "B1",
+      "hu": "Miben más a hétvégéd, mint a hétköznapjaid?",
+      "ru": "Чем твои выходные отличаются от будней?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted fontos, hogy az embernek legyen napirendje? Miért?",
+      "ru": "Как ты думаешь, важно ли иметь распорядок дня? Почему?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mit változtatnál a napi rutinodon, ha több időd lenne?",
+      "ru": "Что бы ты изменил(а) в своём распорядке, если бы у тебя было больше времени?"
+    },
+    {
+      "level": "B2",
+      "hu": "Hogyan lehet jól egyensúlyba hozni a munkát és a szabadidőt?",
+      "ru": "Как найти хороший баланс между работой и свободным временем?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted jobb reggeli vagy esti embernek lenni? Miért?",
+      "ru": "Как ты думаешь, лучше быть «жаворонком» или «совой»? Почему?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "napirend",
+      "ru": "распорядок дня",
+      "en": "daily routine, schedule",
+      "ex": "Fontos, hogy legyen egy jó napirendem.",
+      "exRu": "Мне важно иметь хороший распорядок дня.",
+      "level": "B1"
+    },
+    {
+      "hu": "hétköznap",
+      "ru": "будний день",
+      "en": "weekday",
+      "ex": "Hétköznap korán kelek.",
+      "exRu": "В будни я рано встаю.",
+      "level": "B1"
+    },
+    {
+      "hu": "hétvége",
+      "ru": "выходные",
+      "en": "weekend",
+      "ex": "A hétvégén sokáig alszom.",
+      "exRu": "На выходных я долго сплю.",
+      "level": "B1"
+    },
+    {
+      "hu": "szabadidő",
+      "ru": "свободное время",
+      "en": "free time",
+      "ex": "Kevés a szabadidőm.",
+      "exRu": "У меня мало свободного времени.",
+      "level": "B1"
+    },
+    {
+      "hu": "szokás",
+      "ru": "привычка, обычай",
+      "en": "habit, custom",
+      "ex": "A reggeli kávé a napi szokásom.",
+      "exRu": "Утренний кофе — моя ежедневная привычка.",
+      "level": "B1"
+    },
+    {
+      "hu": "ébresztőóra",
+      "ru": "будильник",
+      "en": "alarm clock",
+      "ex": "Az ébresztőóra hat órakor csörög.",
+      "exRu": "Будильник звонит в шесть часов.",
+      "level": "B1"
+    },
+    {
+      "hu": "tennivaló",
+      "ru": "дело, то, что нужно сделать",
+      "en": "task, thing to do",
+      "ex": "Ma sok tennivalóm van.",
+      "exRu": "Сегодня у меня много дел.",
+      "level": "B1"
+    },
+    {
+      "hu": "felkelni",
+      "ru": "вставать",
+      "en": "to get up",
+      "ex": "Hétköznap hatkor kelek fel.",
+      "exRu": "В будни я встаю в шесть.",
+      "level": "B1"
+    },
+    {
+      "hu": "reggelizni",
+      "ru": "завтракать",
+      "en": "to have breakfast",
+      "ex": "Munka előtt gyorsan reggelizem.",
+      "exRu": "Перед работой я быстро завтракаю.",
+      "level": "B1"
+    },
+    {
+      "hu": "zuhanyozni",
+      "ru": "принимать душ",
+      "en": "to take a shower",
+      "ex": "Reggel mindig zuhanyozom.",
+      "exRu": "Утром я всегда принимаю душ.",
+      "level": "B1"
+    },
+    {
+      "hu": "öltözködni",
+      "ru": "одеваться",
+      "en": "to get dressed",
+      "ex": "Gyorsan öltözködöm, mert sietek.",
+      "exRu": "Я быстро одеваюсь, потому что спешу.",
+      "level": "B1"
+    },
+    {
+      "hu": "indulni",
+      "ru": "отправляться, выходить из дома",
+      "en": "to set off, to leave",
+      "ex": "Háromnegyed nyolckor indulok otthonról.",
+      "exRu": "Я выхожу из дома без пятнадцати восемь.",
+      "level": "B1"
+    },
+    {
+      "hu": "ingázni",
+      "ru": "ездить на работу из другого места (каждый день)",
+      "en": "to commute",
+      "ex": "Naponta negyven percet ingázom.",
+      "exRu": "Каждый день я трачу сорок минут на дорогу до работы.",
+      "level": "B2"
+    },
+    {
+      "hu": "ebédelni",
+      "ru": "обедать",
+      "en": "to have lunch",
+      "ex": "Általában a kollégáimmal ebédelek.",
+      "exRu": "Обычно я обедаю с коллегами.",
+      "level": "B1"
+    },
+    {
+      "hu": "hazaérni",
+      "ru": "добраться домой",
+      "en": "to get home",
+      "ex": "Hat óra körül érek haza.",
+      "exRu": "Я прихожу домой около шести.",
+      "level": "B1"
+    },
+    {
+      "hu": "vacsorázni",
+      "ru": "ужинать",
+      "en": "to have dinner",
+      "ex": "Este együtt vacsorázunk.",
+      "exRu": "Вечером мы ужинаем вместе.",
+      "level": "B1"
+    },
+    {
+      "hu": "pihenni",
+      "ru": "отдыхать",
+      "en": "to rest",
+      "ex": "Munka után szeretek pihenni.",
+      "exRu": "После работы я люблю отдыхать.",
+      "level": "B1"
+    },
+    {
+      "hu": "lefeküdni",
+      "ru": "ложиться (спать)",
+      "en": "to go to bed",
+      "ex": "Tizenegykor szoktam lefeküdni.",
+      "exRu": "Я обычно ложусь в одиннадцать.",
+      "level": "B1"
+    },
+    {
+      "hu": "elaludni",
+      "ru": "засыпать",
+      "en": "to fall asleep",
+      "ex": "Általában gyorsan elalszom.",
+      "exRu": "Обычно я быстро засыпаю.",
+      "level": "B1"
+    },
+    {
+      "hu": "késni",
+      "ru": "опаздывать",
+      "en": "to be late",
+      "ex": "Nem szeretek késni.",
+      "exRu": "Я не люблю опаздывать.",
+      "level": "B1"
+    },
+    {
+      "hu": "sietni",
+      "ru": "спешить",
+      "en": "to hurry",
+      "ex": "Reggelente mindig sietek.",
+      "exRu": "По утрам я всегда спешу.",
+      "level": "B1"
+    },
+    {
+      "hu": "korán",
+      "ru": "рано",
+      "en": "early",
+      "ex": "Szeretek korán felkelni.",
+      "exRu": "Я люблю рано вставать.",
+      "level": "B1"
+    },
+    {
+      "hu": "későn",
+      "ru": "поздно",
+      "en": "late",
+      "ex": "Tegnap későn feküdtem le.",
+      "exRu": "Вчера я поздно лёг/легла.",
+      "level": "B1"
+    },
+    {
+      "hu": "általában",
+      "ru": "обычно, как правило",
+      "en": "usually, generally",
+      "ex": "Általában otthon vacsorázom.",
+      "exRu": "Обычно я ужинаю дома.",
+      "level": "B1"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "Hétköznap általában hatkor kelek fel.",
+      "ru": "В будни я обычно встаю в шесть."
+    },
+    {
+      "hu": "Reggel gyorsan reggelizem, aztán indulok a munkába.",
+      "ru": "Утром я быстро завтракаю, потом выхожу на работу."
+    },
+    {
+      "hu": "A munkahelyemre metróval járok.",
+      "ru": "На работу я езжу на метро."
+    },
+    {
+      "hu": "Délben a kollégáimmal ebédelek.",
+      "ru": "В обед я ем с коллегами."
+    },
+    {
+      "hu": "Munka után bevásárolok, vagy edzeni megyek.",
+      "ru": "После работы я делаю покупки или иду на тренировку."
+    },
+    {
+      "hu": "Este szeretek egy jó filmet nézni.",
+      "ru": "Вечером я люблю смотреть хороший фильм."
+    },
+    {
+      "hu": "Általában tizenegy óra körül fekszem le.",
+      "ru": "Обычно я ложусь около одиннадцати."
+    },
+    {
+      "hu": "Hétvégén nincs szigorú napirendem.",
+      "ru": "На выходных у меня нет строгого распорядка."
+    },
+    {
+      "hu": "Nekem a nap legjobb része az este.",
+      "ru": "Для меня лучшая часть дня — вечер."
+    },
+    {
+      "hu": "Ha több időm lenne, többet sportolnék.",
+      "ru": "Если бы у меня было больше времени, я бы больше занимался(ась) спортом."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Hétköznap általában hatkor kelek fel. Először megiszom egy kávét, aztán zuhanyozom és reggelizem. Háromnegyed nyolckor indulok otthonról, és metróval megyek a munkahelyemre. Az út körülbelül negyven percig tart. Nyolc órakor kezdek dolgozni, délben pedig a kollégáimmal ebédelek.\n\nÖt órakor végzek, és hat óra körül érek haza. Munka után néha bevásárolok, vagy elmegyek edzeni. Este főzök valamit, vacsorázom, aztán megnézek egy filmet, vagy olvasok. Tizenegy óra körül fekszem le.\n\nHétvégén nem kelek fel korán, hanem sokáig alszom. Szombaton találkozom a barátaimmal, vasárnap pedig otthon pihenek. Nekem fontos a jó napirend, mert így nyugodtabb vagyok.",
+      "ru": "В будни я обычно встаю в шесть. Сначала выпиваю чашку кофе, потом принимаю душ и завтракаю. Без пятнадцати восемь я выхожу из дома и еду на работу на метро. Дорога занимает около сорока минут. В восемь я начинаю работать, а в обед ем вместе с коллегами.\n\nВ пять я заканчиваю и около шести прихожу домой. После работы иногда захожу в магазин или иду на тренировку. Вечером я готовлю что-нибудь, ужинаю, потом смотрю фильм или читаю. Около одиннадцати я ложусь спать.\n\nВ выходные я не встаю рано, а долго сплю. В субботу встречаюсь с друзьями, а в воскресенье отдыхаю дома. Мне важен хороший распорядок дня, потому что так я спокойнее.",
+      "outline": [
+        {
+          "hu": "felkelés, kávé, reggeli",
+          "ru": "подъём, кофе, завтрак"
+        },
+        {
+          "hu": "indulás, metró",
+          "ru": "выход из дома, метро"
+        },
+        {
+          "hu": "munkakezdés, ebéd",
+          "ru": "начало работы, обед"
+        },
+        {
+          "hu": "hazaérkezés",
+          "ru": "возвращение домой"
+        },
+        {
+          "hu": "bevásárlás vagy edzés",
+          "ru": "магазин или тренировка"
+        },
+        {
+          "hu": "este: vacsora, film, olvasás",
+          "ru": "вечер: ужин, фильм, чтение"
+        },
+        {
+          "hu": "lefekvés",
+          "ru": "отход ко сну"
+        },
+        {
+          "hu": "hétvége, napirend fontossága",
+          "ru": "выходные, важность режима"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a napirend nagyon fontos, mert segít elkerülni a kapkodást. Nekem is van egy elég stabil rutinom: hétköznap korán kelek, dolgozom, este pedig igyekszem sportolni vagy olvasni. Bár néha unalmasnak tűnik, ugyanakkor biztonságot ad, és nem kell minden nap újra eldönteni, mit csináljak. Úgy érzem, hogy aki rendszeresen alszik és étkezik, az hatékonyabban dolgozik.\n\nAmi a reggeli és az esti embereket illeti, szerintem nem lehet egyértelműen megmondani, melyik a sikeresebb. A reggeli emberek előnye, hogy a világ az ő ritmusukhoz igazodik: a legtöbb munka korán kezdődik. Az esti emberek viszont gyakran kreatívabbak, és késő este is képesek koncentrálni. Én inkább reggeli típus vagyok, de nem mindig sikerül időben lefeküdni. Ilyenkor másnap fáradtabb vagyok, és kevésbé tudok koncentrálni.\n\nHa több szabadidőm lenne, szívesebben tanulnék nyelveket, és gyakrabban találkoznék barátokkal. A munka és a magánélet egyensúlyát nehéz megtartani, különösen akkor, ha valaki sokat ingázik. Szerintem tudatosan be kell osztani az időt, és néha nemet kell mondani a plusz feladatokra. Ezért igyekszem hétvégén tényleg kikapcsolni, mert ha nem pihenek eleget, a következő héten kevésbé vagyok hatékony.",
+      "ru": "По-моему, распорядок дня очень важен, потому что помогает избежать суеты. У меня тоже довольно стабильная рутина: в будни я рано встаю, работаю, а вечером стараюсь заняться спортом или почитать. Хотя иногда это кажется скучным, зато даёт чувство надёжности, и не нужно каждый день заново решать, что делать. Мне кажется, что тот, кто регулярно спит и питается, работает эффективнее.\n\nЧто касается «жаворонков» и «сов», то, по-моему, нельзя однозначно сказать, кто успешнее. Преимущество «жаворонков» в том, что мир подстроен под их ритм: большинство работ начинается рано. «Совы» же часто креативнее и могут сосредоточиться даже поздно вечером. Я скорее «жаворонок», но не всегда получается вовремя лечь. Тогда на следующий день я более уставший(ая) и хуже концентрируюсь.\n\nЕсли бы у меня было больше свободного времени, я с удовольствием учил(а) бы языки и чаще встречал(ась) с друзьями. Баланс между работой и личной жизнью удержать трудно, особенно если много времени уходит на дорогу. Я считаю, что время нужно распределять осознанно и иногда говорить «нет» дополнительным задачам. Поэтому я стараюсь в выходные по-настоящему отключаться: если я не отдыхаю достаточно, на следующей неделе я менее эффективен(на).",
+      "outline": [
+        {
+          "hu": "a napirend segít",
+          "ru": "распорядок помогает"
+        },
+        {
+          "hu": "az én rutinom",
+          "ru": "моя рутина"
+        },
+        {
+          "hu": "előnyei: biztonság, hatékonyság",
+          "ru": "плюсы: надёжность, эффективность"
+        },
+        {
+          "hu": "reggeli és esti emberek",
+          "ru": "жаворонки и совы"
+        },
+        {
+          "hu": "én reggeli típus vagyok",
+          "ru": "я скорее жаворонок"
+        },
+        {
+          "hu": "ha több szabadidőm lenne",
+          "ru": "если бы было больше свободного времени"
+        },
+        {
+          "hu": "munka és magánélet egyensúlya",
+          "ru": "баланс работы и личной жизни"
+        },
+        {
+          "hu": "hétvégén kikapcsolni",
+          "ru": "отключаться на выходных"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Называйте время правильно: «hatkor», «háromnegyed nyolckor» (без пятнадцати восемь), «tizenegy óra körül».",
+      "Связывайте события словами «aztán», «utána», «közben», чтобы рассказ звучал плавно.",
+      "Не перечисляйте всё подряд: выберите 6–8 пунктов и добавьте по одной детали к каждому."
+    ],
+    "en": [
+      "Get the times right: hatkor, háromnegyed nyolckor (a quarter to eight), tizenegy óra körül.",
+      "Link events with aztán, utána, közben so the story flows.",
+      "Do not list everything: choose 6-8 points and add one detail to each."
+    ]
+  }
+}

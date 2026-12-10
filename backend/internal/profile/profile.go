@@ -173,6 +173,8 @@ var manifest = []table{
 		Name: "writing_check", UserColumn: "user_id", Scope: "user_id = ?",
 		Refs: map[string]string{"piece_id": "writing_piece"},
 	},
+	// «Подготовка к экзамену» (ADR-096): the learner's marks on exam tickets.
+	{Name: "exam_progress", UserColumn: "user_id", Scope: "user_id = ?"},
 }
 
 // excluded names the tables a profile deliberately does not carry, with the

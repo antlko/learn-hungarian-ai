@@ -1,0 +1,375 @@
+{
+  "code": "work",
+  "order": 9,
+  "title": {
+    "hu": "Munka, foglalkozás",
+    "ru": "Работа и профессия",
+    "en": "Work and occupation"
+  },
+  "hint": {
+    "ru": "Расскажите, кем и где вы работаете, как проходит ваш день и что вам нравится в работе. На уровне B2 ждут мнения о зарплате, удалённой работе и будущем профессий.",
+    "en": "Say what you do and where, what your day looks like and what you like about it. At B2 expect opinions on pay, remote work and the future of jobs."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Mivel foglalkozol?",
+      "ru": "Чем ты занимаешься?"
+    },
+    {
+      "level": "B1",
+      "hu": "Hol dolgozol, és milyen a munkahelyed?",
+      "ru": "Где ты работаешь и какое у тебя место работы?"
+    },
+    {
+      "level": "B1",
+      "hu": "Hogyan telik egy munkanapod?",
+      "ru": "Как проходит твой рабочий день?"
+    },
+    {
+      "level": "B1",
+      "hu": "Mit dolgoztál korábban?",
+      "ru": "Кем ты работал(а) раньше?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted mi fontosabb a munkában: a fizetés vagy az, hogy élvezzük, amit csinálunk?",
+      "ru": "Как ты думаешь, что важнее в работе: зарплата или удовольствие от того, чем занимаешься?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mi a véleményed a távmunkáról?",
+      "ru": "Что ты думаешь об удалённой работе?"
+    },
+    {
+      "level": "B2",
+      "hu": "Milyen munkát választanál, ha nem kellene a pénzre gondolnod?",
+      "ru": "Какую работу ты бы выбрал(а), если бы не надо было думать о деньгах?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted hogyan fogja megváltoztatni a munka világát a mesterséges intelligencia?",
+      "ru": "Как, по-твоему, искусственный интеллект изменит мир труда?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "munka",
+      "ru": "работа, труд",
+      "en": "work, job",
+      "ex": "Szeretem a munkámat.",
+      "exRu": "Мне нравится моя работа.",
+      "level": "B1"
+    },
+    {
+      "hu": "munkahely",
+      "ru": "место работы",
+      "en": "workplace",
+      "ex": "A munkahelyem a belvárosban van.",
+      "exRu": "Моё место работы находится в центре города.",
+      "level": "B1"
+    },
+    {
+      "hu": "főnök",
+      "ru": "начальник, босс",
+      "en": "boss",
+      "ex": "A főnököm nagyon korrekt.",
+      "exRu": "Мой начальник очень порядочный.",
+      "level": "B1"
+    },
+    {
+      "hu": "kolléga",
+      "ru": "коллега",
+      "en": "colleague",
+      "ex": "Jó viszonyban vagyok a kollégáimmal.",
+      "exRu": "У меня хорошие отношения с коллегами.",
+      "level": "B1"
+    },
+    {
+      "hu": "fizetés",
+      "ru": "зарплата",
+      "en": "salary, pay",
+      "ex": "A fizetésem nem túl magas, de elég.",
+      "exRu": "Моя зарплата не очень высокая, но мне хватает.",
+      "level": "B1"
+    },
+    {
+      "hu": "állás",
+      "ru": "должность, место работы",
+      "en": "job, position",
+      "ex": "Új állást keresek.",
+      "exRu": "Я ищу новую работу.",
+      "level": "B1"
+    },
+    {
+      "hu": "önéletrajz",
+      "ru": "резюме",
+      "en": "CV, résumé",
+      "ex": "Elküldtem az önéletrajzomat.",
+      "exRu": "Я отправил(а) своё резюме.",
+      "level": "B1"
+    },
+    {
+      "hu": "állásinterjú",
+      "ru": "собеседование",
+      "en": "job interview",
+      "ex": "Holnap állásinterjúm van.",
+      "exRu": "Завтра у меня собеседование.",
+      "level": "B1"
+    },
+    {
+      "hu": "szabadság",
+      "ru": "отпуск",
+      "en": "leave, holiday",
+      "ex": "Augusztusban két hét szabadságot veszek ki.",
+      "exRu": "В августе я беру две недели отпуска.",
+      "level": "B1"
+    },
+    {
+      "hu": "túlóra",
+      "ru": "сверхурочная работа",
+      "en": "overtime",
+      "ex": "Ebben a hónapban sok túlórám volt.",
+      "exRu": "В этом месяце у меня было много сверхурочных.",
+      "level": "B1"
+    },
+    {
+      "hu": "szerződés",
+      "ru": "договор, контракт",
+      "en": "contract",
+      "ex": "Aláírtam a szerződést.",
+      "exRu": "Я подписал(а) договор.",
+      "level": "B1"
+    },
+    {
+      "hu": "cég",
+      "ru": "фирма, компания",
+      "en": "company",
+      "ex": "Egy kis cégnél dolgozom.",
+      "exRu": "Я работаю в небольшой фирме.",
+      "level": "B1"
+    },
+    {
+      "hu": "feladat",
+      "ru": "задача, обязанность",
+      "en": "task, duty",
+      "ex": "A feladataim elég változatosak.",
+      "exRu": "Мои обязанности довольно разнообразны.",
+      "level": "B1"
+    },
+    {
+      "hu": "értekezlet",
+      "ru": "совещание",
+      "en": "meeting",
+      "ex": "Tízkor értekezletünk van.",
+      "exRu": "В десять у нас совещание.",
+      "level": "B1"
+    },
+    {
+      "hu": "határidő",
+      "ru": "срок, дедлайн",
+      "en": "deadline",
+      "ex": "A határidő péntek.",
+      "exRu": "Крайний срок — пятница.",
+      "level": "B1"
+    },
+    {
+      "hu": "tapasztalat",
+      "ru": "опыт",
+      "en": "experience",
+      "ex": "Két év tapasztalatom van ezen a területen.",
+      "exRu": "У меня два года опыта в этой области.",
+      "level": "B1"
+    },
+    {
+      "hu": "dolgozni",
+      "ru": "работать",
+      "en": "to work",
+      "ex": "Irodában dolgozom.",
+      "exRu": "Я работаю в офисе.",
+      "level": "B1"
+    },
+    {
+      "hu": "jelentkezni",
+      "ru": "подавать заявку, записываться",
+      "en": "to apply, to sign up",
+      "ex": "Erre az állásra szeretnék jelentkezni.",
+      "exRu": "Я хотел(а) бы подать заявку на эту должность.",
+      "level": "B1"
+    },
+    {
+      "hu": "felmondani",
+      "ru": "уволиться, расторгнуть договор",
+      "en": "to resign, to quit",
+      "ex": "Úgy döntöttem, hogy felmondok.",
+      "exRu": "Я решил(а) уволиться.",
+      "level": "B2"
+    },
+    {
+      "hu": "elfoglalt",
+      "ru": "занятой",
+      "en": "busy",
+      "ex": "Most nagyon elfoglalt vagyok.",
+      "exRu": "Сейчас я очень занят(а).",
+      "level": "B1"
+    },
+    {
+      "hu": "távmunka",
+      "ru": "удалённая работа",
+      "en": "remote work",
+      "ex": "Hetente kétszer távmunkában dolgozom.",
+      "exRu": "Два раза в неделю я работаю удалённо.",
+      "level": "B2"
+    },
+    {
+      "hu": "munkanélküli",
+      "ru": "безработный",
+      "en": "unemployed",
+      "ex": "Fél évig munkanélküli voltam.",
+      "exRu": "Полгода я был(а) безработным (безработной).",
+      "level": "B2"
+    },
+    {
+      "hu": "előléptetés",
+      "ru": "повышение по службе",
+      "en": "promotion",
+      "ex": "Az előléptetésnek nagyon örültem.",
+      "exRu": "Я очень обрадовался (обрадовалась) повышению.",
+      "level": "B2"
+    },
+    {
+      "hu": "vállalkozó",
+      "ru": "предприниматель",
+      "en": "entrepreneur, self-employed person",
+      "ex": "A bátyám vállalkozó.",
+      "exRu": "Мой старший брат предприниматель.",
+      "level": "B2"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "Egy kis cégnél dolgozom irodai munkatársként.",
+      "ru": "Я работаю в небольшой фирме сотрудником офиса."
+    },
+    {
+      "hu": "Reggel nyolckor kezdek, és négykor végzek.",
+      "ru": "Я начинаю в восемь утра, а заканчиваю в четыре."
+    },
+    {
+      "hu": "A munkám érdekes, de néha fárasztó.",
+      "ru": "Моя работа интересная, но иногда утомительная."
+    },
+    {
+      "hu": "Szeretnék jelentkezni a meghirdetett állásra.",
+      "ru": "Я хотел(а) бы подать заявку на объявленную вакансию."
+    },
+    {
+      "hu": "Két éves tapasztalatom van ezen a területen.",
+      "ru": "У меня два года опыта в этой области."
+    },
+    {
+      "hu": "Fontos számomra a jó munkahelyi légkör.",
+      "ru": "Для меня важна хорошая атмосфера на работе."
+    },
+    {
+      "hu": "Szerintem a munka és a magánélet egyensúlya a legfontosabb.",
+      "ru": "По-моему, самое важное — баланс между работой и личной жизнью."
+    },
+    {
+      "hu": "A távmunka rugalmasságot ad, de el is szigetelhet.",
+      "ru": "Удалённая работа даёт гибкость, но может и изолировать."
+    },
+    {
+      "hu": "Ha több időm lenne, többet foglalkoznék a családommal.",
+      "ru": "Если бы у меня было больше времени, я больше занимался (занималась) бы семьёй."
+    },
+    {
+      "hu": "Nemcsak a fizetés számít, hanem az is, hogy szeretem-e a munkámat.",
+      "ru": "Важна не только зарплата, но и то, люблю ли я свою работу."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Egy kis cégnél dolgozom Budapesten, irodai munkatársként. A munkám elég változatos: levelekre válaszolok, értekezleteken veszek részt, és segítek az ügyfeleknek. Reggel nyolckor kezdek, és négykor végzek, de néha túlórázom. A főnököm nagyon korrekt, a kollégáimmal pedig jó a viszonyom. Együtt ebédelünk, és a szünetben gyakran beszélgetünk. Korábban egy boltban dolgoztam eladóként, de ott kevesebbet kerestem, és hétvégén is dolgoznom kellett. Ezt a munkát jobban szeretem, mert több a szabadidőm. A fizetésem nem túl magas, de elég a megélhetéshez. A jövőben szeretnék előrelépni, és talán egyszer vezető lenni. Szeretem, hogy a munkahelyem közel van a lakásomhoz, így nem kell sokat utaznom. Hétvégén nem dolgozom, ezért van időm pihenni és a barátaimmal találkozni.",
+      "ru": "Я работаю в небольшой фирме в Будапеште, сотрудником офиса. Моя работа довольно разнообразная: я отвечаю на письма, хожу на совещания и помогаю клиентам. Я начинаю в восемь утра и заканчиваю в четыре, но иногда задерживаюсь сверхурочно. Начальник у меня очень порядочный, а с коллегами у меня хорошие отношения. Мы вместе обедаем и часто разговариваем в перерыве. Раньше я работал(а) в магазине продавцом, но там я зарабатывал(а) меньше, и мне приходилось работать и по выходным. Эта работа мне нравится больше, потому что у меня больше свободного времени. Зарплата у меня не очень высокая, но на жизнь хватает. В будущем я хотел(а) бы продвинуться по службе и, может быть, когда-нибудь стать руководителем. Мне нравится, что работа находится недалеко от дома, поэтому мне не нужно долго ехать. По выходным я не работаю, поэтому у меня есть время отдохнуть и встретиться с друзьями.",
+      "outline": [
+        {
+          "hu": "kis cég, iroda, Budapest",
+          "ru": "небольшая фирма, офис, Будапешт"
+        },
+        {
+          "hu": "a feladataim",
+          "ru": "мои обязанности"
+        },
+        {
+          "hu": "munkaidő: nyolctól négyig",
+          "ru": "рабочее время: с восьми до четырёх"
+        },
+        {
+          "hu": "főnök és kollégák",
+          "ru": "начальник и коллеги"
+        },
+        {
+          "hu": "korábbi munka: bolt",
+          "ru": "прежняя работа: магазин"
+        },
+        {
+          "hu": "miért jobb a mostani",
+          "ru": "почему нынешняя лучше"
+        },
+        {
+          "hu": "fizetés és jövő",
+          "ru": "зарплата и будущее"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a jó munka nemcsak a fizetésről szól. Természetesen fontos, hogy az ember meg tudjon élni a keresetéből, ugyanakkor ha valaki egész életében olyan munkát végez, amit nem szeret, az hosszú távon megbetegítheti. Ezért én inkább kevesebb pénzt választanék egy érdekes és értelmes munkáért cserébe, bár ez persze csak addig igaz, amíg ki tudom fizetni a számláimat. Persze mindenkinek mást jelent az értelmes munka: nekem az, hogy másoknak is hasznos lehetek.\n\nA távmunkáról megoszlik a véleményem. Egyrészt időt és pénzt takarít meg az ember, hiszen nem kell ingáznia, és rugalmasabban oszthatja be a napját. Másrészt hiányzik a személyes kapcsolat a kollégákkal, és az otthoni munkát nehéz elválasztani a magánélettől. Úgy gondolom, hogy a legjobb megoldás a vegyes rendszer, amikor az ember hetente néhány napot az irodában tölt. Ezért szerintem a cégeknek is rugalmasabbnak kell lenniük, és meg kell bízniuk a dolgozóikban.\n\nA mesterséges intelligencia szerintem sok munkát meg fog változtatni. Egyes feladatokat, például az ismétlődő adminisztrációt, valószínűleg átveszik a gépek, de újfajta munkák is létrejönnek. Ha a cégek és az állam időben gondoskodnának az átképzésről, kevesebben maradnának munka nélkül. Én ezért igyekszem folyamatosan tanulni, hogy a jövőben is versenyképes maradjak.",
+      "ru": "По-моему, хорошая работа — это не только зарплата. Конечно, важно, чтобы человек мог прожить на свой заработок, но если кто-то всю жизнь занимается делом, которое не любит, это в долгосрочной перспективе может сказаться на здоровье. Поэтому я бы скорее выбрал(а) меньше денег ради интересной и осмысленной работы, хотя, конечно, это верно лишь до тех пор, пока я могу оплачивать свои счета. Конечно, для каждого осмысленная работа значит своё: для меня это возможность быть полезным (полезной) и другим.\n\nОб удалённой работе у меня неоднозначное мнение. С одной стороны, человек экономит время и деньги, потому что не нужно ездить на работу, и может гибче распределять день. С другой стороны, не хватает личного общения с коллегами, а работу дома трудно отделить от личной жизни. Я думаю, что лучшее решение — смешанный формат, когда несколько дней в неделю человек проводит в офисе. Поэтому, по-моему, и компаниям нужно быть гибче и доверять своим сотрудникам.\n\nИскусственный интеллект, по-моему, изменит многие профессии. Некоторые задачи, например однотипную бумажную работу, скорее всего, возьмут на себя машины, но появятся и новые виды работы. Если бы компании и государство вовремя позаботились о переобучении, меньше людей осталось бы без работы. Поэтому я стараюсь постоянно учиться, чтобы и в будущем оставаться конкурентоспособным (конкурентоспособной).",
+      "outline": [
+        {
+          "hu": "nemcsak a fizetés számít",
+          "ru": "важна не только зарплата"
+        },
+        {
+          "hu": "kevesebb pénz, de értelmes munka",
+          "ru": "меньше денег, но осмысленная работа"
+        },
+        {
+          "hu": "távmunka: előnyök",
+          "ru": "удалёнка: плюсы"
+        },
+        {
+          "hu": "távmunka: hátrányok",
+          "ru": "удалёнка: минусы"
+        },
+        {
+          "hu": "legjobb: vegyes rendszer",
+          "ru": "лучший вариант: смешанный формат"
+        },
+        {
+          "hu": "mesterséges intelligencia és a munkák",
+          "ru": "искусственный интеллект и профессии"
+        },
+        {
+          "hu": "átképzés, folyamatos tanulás",
+          "ru": "переобучение, постоянная учёба"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Если вы сейчас не работаете, расскажите об учёбе или о прежней работе: форма ответа та же, а лексика почти не меняется.",
+      "Называйте конкретные обязанности (levelekre válaszolok, értekezleteken veszek részt), а не только «dolgozom».",
+      "На B2 покажите обе стороны вопроса: «egyrészt… másrészt…», а затем свою позицию."
+    ],
+    "en": [
+      "If you do not work now, talk about your studies or a past job: the structure of the answer is the same and the vocabulary barely changes.",
+      "Name concrete duties (levelekre válaszolok, értekezleteken veszek részt) instead of just saying «dolgozom».",
+      "At B2, show both sides of the question with «egyrészt… másrészt…» and then state your own position."
+    ]
+  }
+}

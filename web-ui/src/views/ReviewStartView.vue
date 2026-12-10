@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, toRef } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { BrainCircuit, ChevronDown, CircleHelp, Dumbbell, Play, RotateCcw, SlidersHorizontal } from '@lucide/vue'
+import { BookPlus, BrainCircuit, ChevronDown, CircleHelp, Dumbbell, Play, RotateCcw, SlidersHorizontal } from '@lucide/vue'
 import { describeError } from '@/lib/errors'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -13,7 +14,7 @@ import InfoTip from '@/components/common/InfoTip.vue'
 import HowItWorks from '@/components/review/HowItWorks.vue'
 import { api } from '@/api'
 import { answerMode } from '@/lib/answerMode'
-import { reviewOrder, SET_SIZES, setSize, setsFor } from '@/lib/sets'
+import { plainForms, reviewOrder, SET_SIZES, setSize, setsFor } from '@/lib/sets'
 import { cn } from '@/lib/utils'
 import { useReviewStore } from '@/stores/review'
 import type { Breakdown, QueueCounts, ReviewScope } from '@/types'
@@ -41,12 +42,20 @@ import type { Breakdown, QueueCounts, ReviewScope } from '@/types'
  * disagree.
  */
 const route = useRoute()
+const { t } = useI18n()
 const router = useRouter()
 const store = useReviewStore()
 
-const piles: ReviewScope[] = ['all', 'course', 'reader']
-/** The pile the big button starts. Not remembered: «Все» is the day's default. */
-const scope = ref<ReviewScope>('all')
+const piles: ReviewScope[] = ['all', 'course', 'reader', 'words']
+/**
+ * The pile the big button starts. «Все» is the day's default; the per-device
+ * «Учить слова в обычной форме» makes the plain-word pile the default (ADR-095).
+ */
+const scope = ref<ReviewScope>(plainForms.value ? 'words' : 'all')
+/** How many of the learner's words could become word cards, and the last add. */
+const eligible = ref(0)
+const adding = ref(false)
+const addNote = ref('')
 const tuneOpen = ref(false)
 const practiceTuneOpen = ref(false)
 const scopes = ref<Breakdown[]>([])
@@ -81,6 +90,8 @@ async function load() {
   error.value = ''
   try {
     const res = await Promise.all(piles.map((p) => api.queue(p)))
+    // A missing count is not an error worth a banner: the button just stays away.
+    eligible.value = await api.vocabStatus().then((v) => v.eligible, () => 0)
     // The breakdowns are the same in every response; the first is enough.
     scopes.value = res[0]?.scopes ?? []
     const nextServed: Partial<Record<ReviewScope, number>> = {}
@@ -132,7 +143,7 @@ const resumeTo = computed(() => {
   if (!r) return { path: '/review/session', query: {} }
   return r.mode === 'practice'
     ? { path: '/review/session', query: { practice: String(r.scope) } }
-    : { path: '/review/session', query: r.scope === 'all' ? {} : { scope: String(r.scope) } }
+    : { path: '/review/session', query: r.scope === 'all' && !plainForms.value ? {} : { scope: String(r.scope) } }
 })
 function startOver() {
   const to = resumeTo.value
@@ -140,9 +151,29 @@ function startOver() {
   void router.push(to)
 }
 
-/** Bare `/review/session` is the whole deck; the query names anything narrower. */
+/**
+ * Bare `/review/session` is the whole deck — unless «обычная форма» is on, when
+ * bare means the plain words — so «Все» is named in the query then.
+ */
 function reviewTo(scope: ReviewScope) {
-  return { path: '/review/session', query: scope === 'all' ? {} : { scope } }
+  return { path: '/review/session', query: scope === 'all' && !plainForms.value ? {} : { scope } }
+}
+
+/** Make word cards from the words the learner already studies (ADR-095). */
+async function addWords() {
+  adding.value = true
+  addNote.value = ''
+  try {
+    const r = await api.addVocab()
+    addNote.value = r.more > 0
+      ? `${t('review.start.addedWords', { n: r.added })} ${t('review.start.addMoreWords', { n: r.more })}`
+      : t('review.start.addedWords', { n: r.added })
+    await load()
+  } catch (e) {
+    error.value = describeError(e)
+  } finally {
+    adding.value = false
+  }
 }
 
 /**
@@ -199,7 +230,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
  *  three pile rows would each say so — one picture says it once. */
 const allEmpty = computed(() => {
   const c = countFor('all')
-  return !c.dueNow && !c.newNotes && !c.dueLaterToday
+  const w = countFor('words')
+  return !c.dueNow && !c.newNotes && !c.dueLaterToday && !w.dueNow && !w.newNotes && !w.dueLaterToday
 })
 
 /** The «как это работает» sheet (general text: no card on this screen). */
@@ -283,6 +315,10 @@ const chipOff = 'hover:bg-accent hover:text-foreground'
               <RouterLink to="/" :class="buttonVariants({ variant: 'outline', size: 'sm' })">
                 {{ $t('review.backToMaterial') }}
               </RouterLink>
+              <Button v-if="eligible > 0" variant="outline" size="sm" :disabled="adding" @click="addWords">
+                <BookPlus class="size-4" aria-hidden="true" />
+                {{ $t('review.start.addWords', { n: eligible }) }}
+              </Button>
             </div>
           </div>
 
@@ -324,14 +360,28 @@ const chipOff = 'hover:bg-accent hover:text-foreground'
               {{ $t('review.start.begin') }}
               <span class="font-mono text-[10px] opacity-70 max-md:hidden [@media(pointer:coarse)]:hidden">space</span>
             </RouterLink>
-            <p v-else class="text-sm text-muted-foreground">{{ $t('review.start.empty') }}</p>
+            <p v-else class="text-sm text-muted-foreground">
+              {{ scope === 'words' ? $t('review.start.wordsEmpty') : $t('review.start.empty') }}
+            </p>
+
+            <!-- Word cards come from words the learner already studies; making
+                 them is their act, and the daily new-word limit still governs
+                 when each appears (ADR-095). -->
+            <div v-if="scope === 'words' && eligible > 0" class="flex flex-col items-start gap-1.5">
+              <Button variant="outline" :disabled="adding" @click="addWords">
+                <BookPlus class="size-4" aria-hidden="true" />
+                {{ $t('review.start.addWords', { n: eligible }) }}
+              </Button>
+              <p class="text-xs text-muted-foreground">{{ $t('review.start.addWordsHint') }}</p>
+            </div>
+            <p v-if="addNote" class="text-sm text-known" role="status">{{ addNote }}</p>
 
             <!-- Which pile the button starts. A pile is a filter on the same
                  queue, never a second scheduler (ADR-016). -->
             <div
               role="radiogroup"
               :aria-label="$t('review.start.pile')"
-              class="grid grid-cols-3 gap-1 rounded-xl border border-tint-mist-edge bg-background/60 p-1"
+              class="grid grid-cols-2 gap-1 rounded-xl border sm:grid-cols-4 border-tint-mist-edge bg-background/60 p-1"
             >
               <button
                 v-for="s in piles"
@@ -375,6 +425,22 @@ const chipOff = 'hover:bg-accent hover:text-foreground'
                 />
               </button>
               <div v-if="tuneOpen" class="mt-2 flex flex-col gap-3 text-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-muted-foreground">{{ $t('review.plain.label') }}</span>
+                  <InfoTip>{{ $t('review.plain.hint') }}</InfoTip>
+                  <div role="group" :aria-label="$t('review.plain.label')" class="flex gap-1">
+                    <button
+                      v-for="on in [false, true]"
+                      :key="String(on)"
+                      type="button"
+                      :class="[chip, plainForms === on ? chipOn : chipOff]"
+                      :aria-pressed="plainForms === on"
+                      @click="plainForms = on"
+                    >
+                      {{ $t(on ? 'review.plain.on' : 'review.plain.off') }}
+                    </button>
+                  </div>
+                </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="text-muted-foreground">{{ $t('review.setSize') }}</span>
                   <InfoTip>{{ $t('review.setSizeHint') }}</InfoTip>

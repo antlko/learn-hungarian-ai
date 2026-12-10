@@ -945,6 +945,20 @@ two hundred times a day. Choosing what to take is a different moment from taking
   done screen says what the other piles hold in one sentence and links back here; its
   «Тренировка» starts a round over the pile just finished.
 
+### 4.7 Word cards — single words in dictionary form ([ADR-095](../.claude/DECISIONS.md#adr-095))
+
+The start screen's pile control has a fourth entry, **«Слова»** (two columns on a phone, four from `sm`):
+one word in dictionary form per card, like vocabulary flashcards. Recognise shows the Hungarian word
+and, after «Показать», its meaning; produce shows the meaning and takes the word typed or chosen.
+There is no sentence, crib or blank, so none of those blocks render. When the pile is empty and the
+learner has words that could become cards, the tile offers «Сделать карточки из моих слов (N)»
+(never automatic; the daily limit of new words still applies). On a sentence card's answer screen a
+quiet «В карточки слов» hands that word over. «Настроить» holds the per-device switch **«Учить
+слова в обычной форме»** (off by default): on, the bare review link and the start screen open on
+«Слова»; an explicit pile in the link still wins. After an answer on a word card, «Разобрать слово»
+(only while the model answers) opens, inside the card, the model's meanings, three examples and other
+forms, labelled «написала модель …», with the unattested-words warning, and saves nothing.
+
 ### 4.6 Answering by options (client; browser not yet exercised)
 
 A cloze/produce card is answered by tapping one of `QueueItem.options` when the per-device
@@ -994,6 +1008,51 @@ deck the learner feels they owe something to — so it carries no due dates, no 
 no progress. The one line of copy at the top says exactly what a trashed word does and does not
 do, because a learner who thinks this is a delete will not use it. See
 [ADR-025](../.claude/DECISIONS.md#adr-025).
+
+## 4b. Exam — «Экзамен»
+
+[ADR-096](../.claude/DECISIONS.md#adr-096). Nav item «Экзамен» / «Exam» (`nav.exam`, lucide
+`ClipboardCheck`) in the sidebar after Write, and in the phone's «Ещё» sheet (the five tabs stay as
+they are); routes `/exam`, `/exam/:track/mock`, `/exam/:track/:code` (`track` = `language|culture`).
+No points, levels or streak: a plain list the learner works down.
+
+**List — `/exam`.** A raised card with the countdown «До экзамена N дней» (plural forms; «Экзамен
+сегодня» on the day; a calm «дата экзамена прошла» after it; when no date is set, a one-line prompt
+with «Указать дату» linking to Settings → curriculum). Track switch «Язык (B1/B2)» / «Культура»
+(remembered per device, `localStorage` in try/catch). Under it «Готово X из Y билетов», the big
+button «Вытянуть билет» with a one-line hint, «Сегодня повторить» (≤ 4 chips, or «всё повторено» —
+labelled as a suggestion, not a schedule), then the topic cards: title in the UI language, the
+Hungarian title, a badge «Не начат / Учу / Готов» and, for culture, «Лучший тест: N из M». A
+collapsed «Как проходит экзамен» lists the format points from `formats`; every point the server marks
+unverified carries the badge «не подтверждено», followed by the note and the official links. A quiet
+line at the bottom states provenance: «Образцы ответов написал автор приложения, носитель их не
+проверял» (language) / «Источник — официальное пособие (BFKH, 2026-07)…» (culture).
+
+**Ticket — language.** Back button, title, hint, and the pair «Учу» / «Готов» (pressed state; saved).
+B1/B2 switch (remembered, default B2) and tabs: **Ответ** — the memorising ladder: steps 1–4 as a
+four-button switch, each with one line of what to do; 1 the whole answer with «Слушать» (the TTS
+store: Piper when present, else the device voice; disabled with a reason when neither speaks) and a
+translation toggle; 2 about every third longer word is a «····» gap, tap to peek; 3 only the numbered
+outline cues; 4 nothing shown, «Показать план» / «Показать ответ» on demand. Entering a step and
+opening the ticket stamp «rehearsed». **Вопросы** — the level's four questions one at a time, with
+«Подумайте и ответьте вслух», the outline as a hint on demand, «Получилось / Ещё раз». **Слова** —
+flip cards (Hungarian → translation + example, «Знаю / Ещё раз»); the marks last only for the sitting
+and the screen says so. **Фразы** — a list with listen buttons. **Советы**.
+
+**Ticket — culture.** Same header. **Факты** (flip cards, optional «Сначала перевод»), **Тест** (the
+topic's questions one at a time in Hungarian with a «Перевод» toggle, instant correct/wrong with the
+reason, then «Результат: N из M» and the questions missed; the score is saved as the best), **Даты**
+(only when the topic has a timeline) and **Термины**.
+
+**Mock — `/exam/:track/mock`.** A limit-note says the timings are a guide. Language: a random topic
+and three of its questions at the chosen level; «Начать подготовку» (2 min) → «Перейти к ответу»
+(3 min) → «Закончить и проверить себя», which shows the Russian of the questions and the outline to
+compare against. The clock is a deadline, never an auto-finish: at zero it says «Время вышло» and
+the learner carries on. Culture: 12 questions (2 per topic) on a 60-minute clock labelled unconfirmed,
+the same quiz component, then the score and the missed questions with their explanations.
+
+**Today (§3).** When `curriculum.examDate` is today or later, the top of the main column carries one
+line «До экзамена N дней → Подготовка» linking to `/exam`; nothing when unset or past.
 
 ## 5. Read
 

@@ -65,6 +65,18 @@ const routes: RouteRecordRaw[] = [
   // «Письмо» (ADR-085): pieces list and the editor with its checks.
   { path: '/write', name: 'write', component: () => import('@/views/WritingListView.vue') },
   { path: '/write/:id(\\d+)', name: 'write-piece', component: () => import('@/views/WritingView.vue') },
+  // «Подготовка к экзамену» (ADR-096): the list, a mock ticket, one ticket.
+  { path: '/exam', name: 'exam', component: () => import('@/views/ExamView.vue') },
+  {
+    path: '/exam/:track(language|culture)/mock',
+    name: 'exam-mock',
+    component: () => import('@/views/ExamMockView.vue'),
+  },
+  {
+    path: '/exam/:track(language|culture)/:code',
+    name: 'exam-topic',
+    component: () => import('@/views/ExamTopicView.vue'),
+  },
   { path: '/progress', name: 'progress', component: () => import('@/views/ProgressView.vue') },
   { path: '/words', name: 'words', component: () => import('@/views/WordsView.vue') },
   // The words the learner set aside. Reached from the review card's banner and

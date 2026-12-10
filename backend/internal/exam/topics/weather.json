@@ -1,0 +1,379 @@
+{
+  "code": "weather",
+  "order": 13,
+  "title": {
+    "hu": "Időjárás, évszakok",
+    "ru": "Погода и времена года",
+    "en": "Weather and seasons"
+  },
+  "hint": {
+    "ru": "Расскажите о любимом времени года, о погоде в Венгрии и у вас на родине и о том, что вы делаете в плохую погоду. На B2 ждут рассуждений о влиянии погоды на настроение и о климатических изменениях.",
+    "en": "Talk about your favourite season, the weather in Hungary and at home, and what you do in bad weather. At B2 expect views on weather and mood and on climate change."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Milyen az időjárás ma?",
+      "ru": "Какая сегодня погода?"
+    },
+    {
+      "level": "B1",
+      "hu": "Melyik évszakot szereted a legjobban, és miért?",
+      "ru": "Какое время года ты любишь больше всего и почему?"
+    },
+    {
+      "level": "B1",
+      "hu": "Milyen az időjárás az otthoni országodban?",
+      "ru": "Какая погода в твоей родной стране?"
+    },
+    {
+      "level": "B1",
+      "hu": "Mit csinálsz, ha esik az eső?",
+      "ru": "Что ты делаешь, когда идёт дождь?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted az időjárás befolyásolja a hangulatunkat?",
+      "ru": "Как ты думаешь, влияет ли погода на наше настроение?"
+    },
+    {
+      "level": "B2",
+      "hu": "Hasonlítsd össze a magyarországi és az otthoni éghajlatot, és mondd el, melyik tetszik jobban.",
+      "ru": "Сравни климат Венгрии и своей родины и скажи, какой тебе нравится больше."
+    },
+    {
+      "level": "B2",
+      "hu": "Mit gondolsz a klímaváltozás hatásairól a mindennapi életre?",
+      "ru": "Что ты думаешь о влиянии изменения климата на повседневную жизнь?"
+    },
+    {
+      "level": "B2",
+      "hu": "Volt már olyan, hogy az időjárás miatt át kellett alakítanod a terveidet? Mesélj róla!",
+      "ru": "Случалось ли, что из-за погоды тебе приходилось менять планы? Расскажи об этом."
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "időjárás",
+      "ru": "погода (состояние погоды)",
+      "en": "weather",
+      "ex": "Milyen lesz holnap az időjárás?",
+      "exRu": "Какая завтра будет погода?",
+      "level": "B1"
+    },
+    {
+      "hu": "évszak",
+      "ru": "время года",
+      "en": "season",
+      "ex": "A kedvenc évszakom az ősz.",
+      "exRu": "Моё любимое время года — осень.",
+      "level": "B1"
+    },
+    {
+      "hu": "tavasz",
+      "ru": "весна",
+      "en": "spring",
+      "ex": "Tavasszal kivirágoznak a fák.",
+      "exRu": "Весной деревья расцветают.",
+      "level": "B1"
+    },
+    {
+      "hu": "nyár",
+      "ru": "лето",
+      "en": "summer",
+      "ex": "Nyáron nagyon meleg van Budapesten.",
+      "exRu": "Летом в Будапеште очень жарко.",
+      "level": "B1"
+    },
+    {
+      "hu": "ősz",
+      "ru": "осень",
+      "en": "autumn",
+      "ex": "Ősszel sokat esik az eső.",
+      "exRu": "Осенью часто идут дожди.",
+      "level": "B1"
+    },
+    {
+      "hu": "tél",
+      "ru": "зима",
+      "en": "winter",
+      "ex": "A tél hideg és sötét.",
+      "exRu": "Зима холодная и тёмная.",
+      "level": "B1"
+    },
+    {
+      "hu": "eső",
+      "ru": "дождь",
+      "en": "rain",
+      "ex": "Reggel óta esik az eső.",
+      "exRu": "С утра идёт дождь.",
+      "level": "B1"
+    },
+    {
+      "hu": "hó",
+      "ru": "снег",
+      "en": "snow",
+      "ex": "Tegnap este sok hó esett.",
+      "exRu": "Вчера вечером выпало много снега.",
+      "level": "B1"
+    },
+    {
+      "hu": "szél",
+      "ru": "ветер",
+      "en": "wind",
+      "ex": "Ma erős szél fúj.",
+      "exRu": "Сегодня дует сильный ветер.",
+      "level": "B1"
+    },
+    {
+      "hu": "felhő",
+      "ru": "облако, туча",
+      "en": "cloud",
+      "ex": "Az égen sok sötét felhő van.",
+      "exRu": "На небе много тёмных туч.",
+      "level": "B1"
+    },
+    {
+      "hu": "köd",
+      "ru": "туман",
+      "en": "fog",
+      "ex": "Reggel sűrű köd volt.",
+      "exRu": "Утром был густой туман.",
+      "level": "B1"
+    },
+    {
+      "hu": "vihar",
+      "ru": "гроза, буря",
+      "en": "storm",
+      "ex": "Este vihar lesz.",
+      "exRu": "Вечером будет гроза.",
+      "level": "B1"
+    },
+    {
+      "hu": "hőmérséklet",
+      "ru": "температура",
+      "en": "temperature",
+      "ex": "A hőmérséklet délután eléri a harminc fokot.",
+      "exRu": "Днём температура достигает тридцати градусов.",
+      "level": "B1"
+    },
+    {
+      "hu": "fok",
+      "ru": "градус",
+      "en": "degree",
+      "ex": "Ma tizenöt fok van.",
+      "exRu": "Сегодня пятнадцать градусов.",
+      "level": "B1"
+    },
+    {
+      "hu": "előrejelzés",
+      "ru": "прогноз",
+      "en": "forecast",
+      "ex": "Megnéztem az időjárás-előrejelzést.",
+      "exRu": "Я посмотрел(а) прогноз погоды.",
+      "level": "B1"
+    },
+    {
+      "hu": "esernyő",
+      "ru": "зонт",
+      "en": "umbrella",
+      "ex": "Vigyél magaddal esernyőt!",
+      "exRu": "Возьми с собой зонт!",
+      "level": "B1"
+    },
+    {
+      "hu": "esni",
+      "ru": "падать, идти (о дожде, снеге)",
+      "en": "to fall (rain, snow)",
+      "ex": "Holnap esni fog.",
+      "exRu": "Завтра будет дождь.",
+      "level": "B1"
+    },
+    {
+      "hu": "havazni",
+      "ru": "идти (о снеге)",
+      "en": "to snow",
+      "ex": "Januárban gyakran havazik.",
+      "exRu": "В январе часто идёт снег.",
+      "level": "B1"
+    },
+    {
+      "hu": "sütni",
+      "ru": "светить, печь",
+      "en": "to shine, to bake",
+      "ex": "Ma süt a nap.",
+      "exRu": "Сегодня светит солнце.",
+      "level": "B1"
+    },
+    {
+      "hu": "fújni",
+      "ru": "дуть",
+      "en": "to blow",
+      "ex": "Erősen fúj a szél.",
+      "exRu": "Сильно дует ветер.",
+      "level": "B1"
+    },
+    {
+      "hu": "hőség",
+      "ru": "жара",
+      "en": "heat, heatwave",
+      "ex": "A hőségben alig lehet dolgozni.",
+      "exRu": "В такую жару почти невозможно работать.",
+      "level": "B2"
+    },
+    {
+      "hu": "fagy",
+      "ru": "мороз, заморозки",
+      "en": "frost",
+      "ex": "Reggelre erős fagy lett.",
+      "exRu": "К утру ударил сильный мороз.",
+      "level": "B2"
+    },
+    {
+      "hu": "éghajlat",
+      "ru": "климат",
+      "en": "climate",
+      "ex": "Magyarország éghajlata mérsékelt.",
+      "exRu": "Климат Венгрии умеренный.",
+      "level": "B2"
+    },
+    {
+      "hu": "fagyni",
+      "ru": "замерзать, быть морозу",
+      "en": "to freeze",
+      "ex": "Éjjel fagyni fog, vegyél fel kabátot!",
+      "exRu": "Ночью будет мороз, надень пальто!",
+      "level": "B2"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "Ma szép idő van, süt a nap.",
+      "ru": "Сегодня хорошая погода, светит солнце."
+    },
+    {
+      "hu": "Esik az eső, vigyél esernyőt!",
+      "ru": "Идёт дождь, возьми зонт!"
+    },
+    {
+      "hu": "Nálunk télen nagyon hideg van, mínusz húsz fok is lehet.",
+      "ru": "У нас зимой очень холодно, бывает и минус двадцать."
+    },
+    {
+      "hu": "A kedvenc évszakom a tavasz, mert minden zöld lesz.",
+      "ru": "Моё любимое время года — весна, потому что всё зеленеет."
+    },
+    {
+      "hu": "A nyári hőséget nehezen bírom.",
+      "ru": "Летнюю жару я переношу тяжело."
+    },
+    {
+      "hu": "Az időjárás-előrejelzés szerint holnap vihar lesz.",
+      "ru": "По прогнозу погоды завтра будет гроза."
+    },
+    {
+      "hu": "Ha esik az eső, otthon maradok, és olvasok.",
+      "ru": "Если идёт дождь, я остаюсь дома и читаю."
+    },
+    {
+      "hu": "Szerintem az időjárás nagyon befolyásolja a hangulatot.",
+      "ru": "По-моему, погода сильно влияет на настроение."
+    },
+    {
+      "hu": "Az utóbbi években egyre melegebbek a nyarak.",
+      "ru": "В последние годы лета становятся всё жарче."
+    },
+    {
+      "hu": "Bár a hideg télnek is megvan a szépsége, én inkább a meleget szeretem.",
+      "ru": "Хотя и у холодной зимы есть своя красота, я больше люблю тепло."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Az én kedvenc évszakom a tavasz, mert a természet újra életre kel, és a nap is többet süt. Ilyenkor nem kell vastag kabát, és hosszú sétára mehetek a parkban. Nyáron Budapesten nagyon meleg van, néha harmincöt fok is lehet. A hőséget nehezen bírom, ezért ilyenkor este megyek sétálni. Ősszel gyakran esik az eső, és fúj a szél, de a fák színei nagyon szépek. A tél itt nem olyan hideg, mint nálunk, de tavaly havazott egy kicsit, és nagyon örültem. Ha rossz idő van, otthon maradok, teát iszom és olvasok. Mindig megnézem az előrejelzést, mielőtt elindulok, hogy tudjam, kell-e esernyő.",
+      "ru": "Моё любимое время года — весна, потому что природа снова оживает, а солнце светит дольше. В это время не нужна тёплая куртка, и я могу долго гулять в парке. Летом в Будапеште очень жарко, иногда бывает и тридцать пять градусов. Жару я переношу тяжело, поэтому в такие дни гуляю вечером. Осенью часто идёт дождь и дует ветер, но цвета деревьев очень красивые. Зима здесь не такая холодная, как у нас, но в прошлом году немного шёл снег, и я очень обрадовался (обрадовалась). Если плохая погода, я остаюсь дома, пью чай и читаю. Перед выходом я всегда смотрю прогноз, чтобы знать, нужен ли зонт.",
+      "outline": [
+        {
+          "hu": "kedvenc évszak: tavasz",
+          "ru": "любимое время года: весна"
+        },
+        {
+          "hu": "tavasszal sétálok a parkban",
+          "ru": "весной гуляю в парке"
+        },
+        {
+          "hu": "nyár: hőség, esti séta",
+          "ru": "лето: жара, вечерние прогулки"
+        },
+        {
+          "hu": "ősz: eső, szél, szép színek",
+          "ru": "осень: дождь, ветер, красивые цвета"
+        },
+        {
+          "hu": "tél: itt enyhébb, mint nálunk",
+          "ru": "зима: здесь мягче, чем у нас"
+        },
+        {
+          "hu": "rossz időben otthon vagyok",
+          "ru": "в плохую погоду сижу дома"
+        },
+        {
+          "hu": "előrejelzés, esernyő",
+          "ru": "прогноз, зонт"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem az időjárás nagyobb hatással van ránk, mint gondolnánk. Ha napsütéses idő van, az emberek jobb kedvűek, aktívabbak, és több időt töltenek a szabadban. Nem véletlen, hogy sokan a nyaralásukat is napos, meleg helyekre tervezik. Ezzel szemben a hosszú, szürke őszi napok sokaknál fáradtságot és rossz hangulatot okoznak. Én is érzem, hogy télen kevesebb energiám van, ezért ilyenkor igyekszem többet mozogni.\n\nA magyar és az otthoni éghajlatot összehasonlítva azt mondhatom, hogy Magyarországon kevésbé szélsőségesek az évszakok, bár a nyarak egyre melegebbek. Nálunk a tél hosszabb és hidegebb, ezért itt jobban tetszik nekem, ugyanakkor hiányzik a sok hó. Otthon ősszel és télen gyakran hetekig alig látni a napot, ami nekem nehéz volt.\n\nA klímaváltozás szerintem már a mindennapjainkban is érezhető. Gyakoribbak a viharok és a hőhullámok, és ezek nehézséget okoznak az időseknek és a gazdálkodóknak. Ezért úgy gondolom, hogy mindenkinek alkalmazkodnia kell: például fát ültethetünk, takarékoskodhatunk a vízzel, és kevesebb energiát használhatunk. Szerintem erről többet kellene beszélnünk az iskolákban is.\n\nHa tehetném, olyan helyen élnék, ahol enyhébb az éghajlat, de a négy évszak azért megmaradna, mert szerintem az évszakok változása teszi izgalmassá az évet.",
+      "ru": "По-моему, погода влияет на нас сильнее, чем мы думаем. Когда солнечно, люди бывают в лучшем настроении, активнее и больше времени проводят на улице. Не случайно многие планируют отпуск в солнечных тёплых местах. А долгие серые осенние дни у многих вызывают усталость и плохое настроение. Я тоже замечаю, что зимой у меня меньше энергии, поэтому в это время я стараюсь больше двигаться.\n\nСравнивая климат Венгрии и моей родины, могу сказать, что в Венгрии времена года менее экстремальные, хотя лета становятся всё жарче. У нас зима длиннее и холоднее, поэтому здесь мне нравится больше, но мне не хватает большого количества снега. Дома осенью и зимой по нескольку недель почти не видно солнца, и мне это давалось тяжело.\n\nИзменение климата, по-моему, уже ощущается в повседневной жизни. Грозы и волны жары стали чаще, и они создают трудности для пожилых людей и фермеров. Поэтому я думаю, что приспосабливаться должен каждый: например, мы можем сажать деревья, экономить воду и использовать меньше энергии. По-моему, об этом стоило бы больше говорить и в школах.\n\nЕсли бы я мог(ла), я жил(а) бы там, где климат мягче, но четыре времени года всё же сохранились бы, потому что, по-моему, именно смена времён года делает год интересным.",
+      "outline": [
+        {
+          "hu": "az időjárás hatása a hangulatra",
+          "ru": "влияние погоды на настроение"
+        },
+        {
+          "hu": "napsütés és szürke napok",
+          "ru": "солнечные и серые дни"
+        },
+        {
+          "hu": "télen kevesebb energia, mozgás",
+          "ru": "зимой меньше энергии, движение"
+        },
+        {
+          "hu": "magyar és otthoni éghajlat",
+          "ru": "климат Венгрии и родины"
+        },
+        {
+          "hu": "melyik tetszik jobban",
+          "ru": "какой нравится больше"
+        },
+        {
+          "hu": "klímaváltozás: viharok, hőhullámok",
+          "ru": "изменение климата: грозы, волны жары"
+        },
+        {
+          "hu": "mit tehetünk: fa, víz, energia",
+          "ru": "что можно сделать: деревья, вода, энергия"
+        },
+        {
+          "hu": "ideális éghajlat, négy évszak",
+          "ru": "идеальный климат, четыре времени года"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Не ограничивайтесь «jó idő van»: добавляйте конкретику (hány fok van, süt-e a nap, fúj-e a szél).",
+      "Говоря о родной стране, используйте «nálunk» и сравнивайте: «Itt enyhébb a tél, mint nálunk».",
+      "На B2 свяжите погоду с чем-то более общим: настроение, здоровье, климатические изменения."
+    ],
+    "en": [
+      "Do not stop at «jó idő van»: add detail (how many degrees, whether the sun shines, whether it is windy).",
+      "When speaking about your home country, use «nálunk» and compare: «Itt enyhébb a tél, mint nálunk».",
+      "At B2, link weather to something broader: mood, health, climate change."
+    ]
+  }
+}

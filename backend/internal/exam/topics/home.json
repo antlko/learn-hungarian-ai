@@ -1,0 +1,383 @@
+{
+  "code": "home",
+  "order": 2,
+  "title": {
+    "hu": "Otthonom, a lakás",
+    "ru": "Мой дом, квартира",
+    "en": "My home"
+  },
+  "hint": {
+    "ru": "Экзаменатор ждёт описание жилья: комнаты, мебель, любимое место, район. На B2 просят сравнить дом и квартиру, поговорить о ценах и о жилье мечты.",
+    "en": "Examiners expect a description of where you live: rooms, furniture, a favourite spot, the area. At B2 you compare house and flat, discuss prices and describe a dream home."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Milyen lakásban laksz?",
+      "ru": "В какой квартире ты живёшь?"
+    },
+    {
+      "level": "B1",
+      "hu": "Hány szobás a lakásod, és hogyan van berendezve?",
+      "ru": "Сколько комнат в твоей квартире и как она обставлена?"
+    },
+    {
+      "level": "B1",
+      "hu": "Mi a kedvenc helyiséged a lakásban, és miért?",
+      "ru": "Какая у тебя любимая комната в квартире и почему?"
+    },
+    {
+      "level": "B1",
+      "hu": "Albérletben laksz, vagy a saját lakásodban?",
+      "ru": "Ты живёшь в съёмной квартире или в своей?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted jobb házban vagy lakásban élni?",
+      "ru": "Как ты думаешь, лучше жить в доме или в квартире?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mit gondolsz, miért olyan drága ma a lakás a nagyvárosokban?",
+      "ru": "Как ты думаешь, почему сегодня жильё в больших городах так дорого?"
+    },
+    {
+      "level": "B2",
+      "hu": "Milyen lenne az álomotthonod, ha bármit megengedhetnél magadnak?",
+      "ru": "Каким был бы дом твоей мечты, если бы ты мог(ла) позволить себе всё что угодно?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mi a különbség a városi és a vidéki lakhatás között?",
+      "ru": "Чем отличается жильё в городе от жилья в сельской местности?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "lakás",
+      "ru": "квартира",
+      "en": "flat, apartment",
+      "ex": "A lakásom a harmadik emeleten van.",
+      "exRu": "Моя квартира на третьем этаже.",
+      "level": "B1"
+    },
+    {
+      "hu": "ház",
+      "ru": "дом",
+      "en": "house",
+      "ex": "A szüleimnek van egy kis házuk a faluban.",
+      "exRu": "У моих родителей есть небольшой дом в деревне.",
+      "level": "B1"
+    },
+    {
+      "hu": "szoba",
+      "ru": "комната",
+      "en": "room",
+      "ex": "A lakásomban két szoba van.",
+      "exRu": "В моей квартире две комнаты.",
+      "level": "B1"
+    },
+    {
+      "hu": "konyha",
+      "ru": "кухня",
+      "en": "kitchen",
+      "ex": "A konyha kicsi, de praktikus.",
+      "exRu": "Кухня маленькая, но практичная.",
+      "level": "B1"
+    },
+    {
+      "hu": "fürdőszoba",
+      "ru": "ванная комната",
+      "en": "bathroom",
+      "ex": "A fürdőszobában van zuhanyzó, de nincs kád.",
+      "exRu": "В ванной есть душ, но нет ванны.",
+      "level": "B1"
+    },
+    {
+      "hu": "előszoba",
+      "ru": "прихожая",
+      "en": "hallway",
+      "ex": "Az előszobában van egy nagy szekrény.",
+      "exRu": "В прихожей стоит большой шкаф.",
+      "level": "B1"
+    },
+    {
+      "hu": "erkély",
+      "ru": "балкон",
+      "en": "balcony",
+      "ex": "Az erkélyen szoktam reggelizni.",
+      "exRu": "Я обычно завтракаю на балконе.",
+      "level": "B1"
+    },
+    {
+      "hu": "emelet",
+      "ru": "этаж",
+      "en": "floor, storey",
+      "ex": "Az ötödik emeleten lakunk.",
+      "exRu": "Мы живём на пятом этаже.",
+      "level": "B1"
+    },
+    {
+      "hu": "lift",
+      "ru": "лифт",
+      "en": "lift, elevator",
+      "ex": "Sajnos nincs lift a házban.",
+      "exRu": "К сожалению, в доме нет лифта.",
+      "level": "B1"
+    },
+    {
+      "hu": "bútor",
+      "ru": "мебель (предмет мебели)",
+      "en": "piece of furniture",
+      "ex": "Új bútort vettünk a nappaliba.",
+      "exRu": "Мы купили новую мебель в гостиную.",
+      "level": "B1"
+    },
+    {
+      "hu": "szekrény",
+      "ru": "шкаф",
+      "en": "wardrobe, cupboard",
+      "ex": "A ruháimat a szekrényben tartom.",
+      "exRu": "Я храню одежду в шкафу.",
+      "level": "B1"
+    },
+    {
+      "hu": "kanapé",
+      "ru": "диван",
+      "en": "sofa",
+      "ex": "Este a kanapén olvasok.",
+      "exRu": "Вечером я читаю на диване.",
+      "level": "B1"
+    },
+    {
+      "hu": "kert",
+      "ru": "сад",
+      "en": "garden",
+      "ex": "Egyszer szeretnék egy kis kertet.",
+      "exRu": "Когда-нибудь я хотел(а) бы небольшой сад.",
+      "level": "B1"
+    },
+    {
+      "hu": "albérlet",
+      "ru": "съёмное жильё",
+      "en": "rented flat",
+      "ex": "Most albérletben lakom.",
+      "exRu": "Сейчас я живу в съёмной квартире.",
+      "level": "B1"
+    },
+    {
+      "hu": "rezsi",
+      "ru": "коммунальные платежи",
+      "en": "utility bills",
+      "ex": "A rezsi télen elég drága.",
+      "exRu": "Коммунальные платежи зимой довольно высокие.",
+      "level": "B1"
+    },
+    {
+      "hu": "szomszéd",
+      "ru": "сосед",
+      "en": "neighbour",
+      "ex": "A szomszédaim nagyon kedvesek.",
+      "exRu": "Мои соседи очень милые.",
+      "level": "B1"
+    },
+    {
+      "hu": "bérelni",
+      "ru": "снимать, арендовать",
+      "en": "to rent",
+      "ex": "Egy kis lakást bérelek a belvárosban.",
+      "exRu": "Я снимаю небольшую квартиру в центре.",
+      "level": "B1"
+    },
+    {
+      "hu": "berendezni",
+      "ru": "обставлять",
+      "en": "to furnish",
+      "ex": "Még nem rendeztem be teljesen a lakást.",
+      "exRu": "Я ещё не полностью обставил(а) квартиру.",
+      "level": "B2"
+    },
+    {
+      "hu": "takarítani",
+      "ru": "убирать (помещение)",
+      "en": "to clean",
+      "ex": "Szombaton szoktam takarítani.",
+      "exRu": "Я обычно убираюсь по субботам.",
+      "level": "B1"
+    },
+    {
+      "hu": "felújítani",
+      "ru": "ремонтировать, обновлять",
+      "en": "to renovate",
+      "ex": "Jövőre fel akarjuk újítani a fürdőszobát.",
+      "exRu": "В следующем году мы хотим отремонтировать ванную.",
+      "level": "B2"
+    },
+    {
+      "hu": "kényelmes",
+      "ru": "удобный",
+      "en": "comfortable",
+      "ex": "A kanapé nagyon kényelmes.",
+      "exRu": "Диван очень удобный.",
+      "level": "B1"
+    },
+    {
+      "hu": "világos",
+      "ru": "светлый",
+      "en": "bright, light",
+      "ex": "A lakás világos, mert nagyok az ablakok.",
+      "exRu": "В квартире светло, потому что окна большие.",
+      "level": "B1"
+    },
+    {
+      "hu": "tágas",
+      "ru": "просторный",
+      "en": "spacious",
+      "ex": "A nappali tágas.",
+      "exRu": "Гостиная просторная.",
+      "level": "B2"
+    },
+    {
+      "hu": "csendes",
+      "ru": "тихий",
+      "en": "quiet",
+      "ex": "Csendes utcában lakom.",
+      "exRu": "Я живу на тихой улице.",
+      "level": "B1"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "A lakásom nem nagy, de nagyon otthonos.",
+      "ru": "Моя квартира небольшая, но очень уютная."
+    },
+    {
+      "hu": "Egy kétszobás lakásban lakom a belvárosban.",
+      "ru": "Я живу в двухкомнатной квартире в центре."
+    },
+    {
+      "hu": "Az erkélyről gyönyörű kilátás nyílik a városra.",
+      "ru": "С балкона открывается прекрасный вид на город."
+    },
+    {
+      "hu": "A lakbér és a rezsi együtt elég sok pénz.",
+      "ru": "Арендная плата вместе с коммунальными платежами — это довольно много денег."
+    },
+    {
+      "hu": "A kedvenc helyiségem a nappali, mert ott tudok pihenni.",
+      "ru": "Моя любимая комната — гостиная, потому что там я могу отдыхать."
+    },
+    {
+      "hu": "Jó a közlekedés, és a bolt is közel van.",
+      "ru": "Хороший транспорт, и магазин рядом."
+    },
+    {
+      "hu": "Szeretek otthon lenni, mert ott érzem magam biztonságban.",
+      "ru": "Я люблю быть дома, потому что там чувствую себя в безопасности."
+    },
+    {
+      "hu": "Egyszer szeretnék saját lakást vásárolni.",
+      "ru": "Когда-нибудь я хотел(а) бы купить собственную квартиру."
+    },
+    {
+      "hu": "Ha több pénzem lenne, egy nagyobb lakásba költöznék.",
+      "ru": "Если бы у меня было больше денег, я бы переехал(а) в квартиру побольше."
+    },
+    {
+      "hu": "Szerintem a jó szomszédság sokat számít.",
+      "ru": "Я считаю, что хорошие соседи очень много значат."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Egy kétszobás lakásban lakom Budapesten, a harmadik emeleten. A lakás nem nagy, de világos és kényelmes. Van egy nappali, egy hálószoba, egy kis konyha és egy fürdőszoba. A nappaliban van egy kanapé, egy asztal és egy könyvespolc.\n\nA kedvenc helyem az erkély, mert onnan szép kilátás nyílik a parkra. Reggel gyakran ott iszom meg a kávémat. A lakás nem a sajátom, albérletben lakom, és minden hónapban fizetek lakbért és rezsit. Szerencsére a szomszédaim kedvesek, és az utca elég csendes.\n\nEgyszer szeretnék saját lakást vásárolni, de ez még sokáig tart, mert nagyon drágák az árak. Nagyon szeretek itt lakni, mert közel van a munkahelyem és a bolt is.",
+      "ru": "Я живу в двухкомнатной квартире в Будапеште, на третьем этаже. Квартира небольшая, но светлая и удобная. Есть гостиная, спальня, маленькая кухня и ванная. В гостиной стоят диван, стол и книжная полка.\n\nМоё любимое место — балкон, потому что оттуда открывается красивый вид на парк. По утрам я часто пью там кофе. Квартира не моя, я снимаю её и каждый месяц плачу аренду и коммунальные платежи. К счастью, соседи у меня приятные, а улица довольно тихая.\n\nКогда-нибудь я хотел(а) бы купить собственную квартиру, но это ещё нескоро, потому что цены очень высокие. Мне очень нравится здесь жить, потому что рядом работа и магазин.",
+      "outline": [
+        {
+          "hu": "milyen lakásban lakom",
+          "ru": "в какой квартире живу"
+        },
+        {
+          "hu": "a szobák",
+          "ru": "комнаты"
+        },
+        {
+          "hu": "a nappali berendezése",
+          "ru": "обстановка гостиной"
+        },
+        {
+          "hu": "kedvenc hely: az erkély",
+          "ru": "любимое место: балкон"
+        },
+        {
+          "hu": "albérlet, lakbér, rezsi",
+          "ru": "съём, аренда, коммунальные"
+        },
+        {
+          "hu": "a szomszédok, az utca",
+          "ru": "соседи, улица"
+        },
+        {
+          "hu": "saját lakás: terv",
+          "ru": "своя квартира: планы"
+        },
+        {
+          "hu": "miért szeretek itt lakni",
+          "ru": "почему мне здесь нравится"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Én inkább lakást választanék, mint házat, bár tudom, hogy sokan a családi házról álmodnak. A lakás mellett az szól, hogy olcsóbb a fenntartása, és általában jobb helyen van, a belvárosban vagy a tömegközlekedés közelében. Ráadásul nem kell kerttel vagy tetővel foglalkozni. Ugyanakkor a háznak is megvannak az előnyei: nagyobb a szabadság, nincsenek zajos szomszédok, és a gyerekek biztonságosan játszhatnak a kertben.\n\nSzerintem manapság az egyik legnagyobb gond, hogy a nagyvárosokban rendkívül drágák a lakások. Sok fiatal csak albérletet tud fizetni, és a havi lakbér a fizetés jelentős részét elviszi. Emiatt gyakran későn költöznek el a szüleiktől, vagy sosem tudnak saját otthont venni. Szerintem ez hosszú távon társadalmi problémát is okozhat. Úgy gondolom, hogy az államnak több kedvezményt kellene adnia a fiataloknak.\n\nHa bármit megengedhetnék magamnak, egy világos, tágas, nagy teraszos lakásban élnék, ahol növényeket nevelhetnék. Fontos lenne, hogy csendes környéken legyen, de a központ ne legyen messze. Azt hiszem, az otthon nemcsak négy fal, hanem az a hely, ahol az ember igazán megpihenhet. Ezért érdemes időt és energiát fordítani arra, hogy jól érezzük magunkat benne.",
+      "ru": "Я бы скорее выбрал(а) квартиру, а не дом, хотя знаю, что многие мечтают о собственном доме. В пользу квартиры говорит то, что её содержание дешевле, а расположена она обычно удобнее: в центре или рядом с общественным транспортом. К тому же не нужно заниматься садом или крышей. Вместе с тем у дома тоже есть свои преимущества: больше свободы, нет шумных соседей, а дети могут спокойно играть в саду.\n\nПо-моему, сегодня одна из самых больших проблем — то, что в крупных городах квартиры страшно дорогие. Многие молодые люди могут позволить себе только съёмное жильё, а ежемесячная арендная плата съедает значительную часть зарплаты. Поэтому они часто поздно съезжают от родителей или вообще не могут купить собственное жильё. По-моему, в долгосрочной перспективе это может привести и к социальным проблемам. Я считаю, что государству следовало бы давать молодёжи больше льгот.\n\nЕсли бы я мог(ла) позволить себе что угодно, я жил(а) бы в светлой просторной квартире с большой террасой, где можно было бы выращивать растения. Важно, чтобы район был тихий, но центр находился недалеко. Мне кажется, дом — это не просто четыре стены, а место, где человек по-настоящему отдыхает. Поэтому стоит тратить время и силы на то, чтобы в нём было хорошо.",
+      "outline": [
+        {
+          "hu": "lakást választanék",
+          "ru": "я бы выбрал(а) квартиру"
+        },
+        {
+          "hu": "a lakás előnyei",
+          "ru": "плюсы квартиры"
+        },
+        {
+          "hu": "a ház előnyei",
+          "ru": "плюсы дома"
+        },
+        {
+          "hu": "drága lakások a nagyvárosban",
+          "ru": "дорогое жильё в больших городах"
+        },
+        {
+          "hu": "a fiatalok helyzete",
+          "ru": "положение молодёжи"
+        },
+        {
+          "hu": "mit tehetne az állam",
+          "ru": "что мог бы сделать государство"
+        },
+        {
+          "hu": "az álomotthonom",
+          "ru": "дом моей мечты"
+        },
+        {
+          "hu": "az otthon: hely a pihenéshez",
+          "ru": "дом как место отдыха, вывод"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Опишите жильё по порядку: тип, этаж, комнаты, мебель, любимое место. Так вы не собьётесь.",
+      "Для сравнения дома и квартиры держите наготове конструкции «ugyanakkor», «viszont», «bár».",
+      "Мечту о доме строите в условном наклонении: «élnék», «lenne», «megengedhetnék»."
+    ],
+    "en": [
+      "Describe your home in a fixed order: type, floor, rooms, furniture, favourite spot. It keeps you on track.",
+      "For house-versus-flat comparisons keep ugyanakkor, viszont and bár ready.",
+      "Use the conditional for your dream home: élnék, lenne, megengedhetnék."
+    ]
+  }
+}

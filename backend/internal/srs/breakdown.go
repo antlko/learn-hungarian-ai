@@ -74,8 +74,17 @@ func (s *Store) Breakdowns(userID int64, burySiblings bool, now time.Time, extra
 	}
 	all := sumBreakdowns(ScopeAll, course, reader)
 
-	out := []Breakdown{all, course, reader}
+	// The plain-word pile rides along always: the start screen's «Слова» tile
+	// needs its numbers whichever scope was asked for.
+	words, err := s.scopeBreakdown(userID, ScopeWords, burySiblings, answered, now)
+	if err != nil {
+		return nil, err
+	}
+	out := []Breakdown{all, course, reader, words}
 	for _, sc := range extra {
+		if sc == ScopeWords {
+			continue
+		}
 		b, err := s.scopeBreakdown(userID, sc, burySiblings, answered, now)
 		if err != nil {
 			return nil, err
@@ -98,12 +107,14 @@ func (s *Store) ActionableDue(userID int64, burySiblings bool, now time.Time) (i
 	if err != nil {
 		return 0, err
 	}
+	// Sentences plus plain words: both piles are things the app will serve.
+	n := 0
 	for _, b := range bds {
-		if b.Scope == ScopeAll {
-			return b.DueNow, nil
+		if b.Scope == ScopeAll || b.Scope == ScopeWords {
+			n += b.DueNow
 		}
 	}
-	return 0, nil
+	return n, nil
 }
 
 // dueRow is one non-new card inside today's window.
@@ -156,7 +167,7 @@ func (s *Store) fixedScopePair(userID int64, burySiblings bool, answered map[int
 		       CASE WHEN n.source LIKE 'course:%' THEN 1 ELSE 0 END
 		  FROM card c JOIN note n ON n.id = c.note_id
 		 WHERE n.user_id = ? AND c.suspended = 0 AND c.state != 0 AND c.due < ?`+
-		NotTrashed+`
+		NotTrashed+NotVocab+`
 		 ORDER BY c.due ASC LIMIT 10000`, userID, endStr)
 	if err != nil {
 		return Breakdown{}, Breakdown{}, fmt.Errorf("load due window: %w", err)
@@ -192,7 +203,7 @@ func (s *Store) fixedScopePair(userID int64, burySiblings bool, answered map[int
 		SELECT CASE WHEN n.source LIKE 'course:%' THEN 1 ELSE 0 END,
 		       COUNT(*), COUNT(DISTINCT c.note_id)
 		  FROM card c JOIN note n ON n.id = c.note_id
-		 WHERE n.user_id = ? AND c.suspended = 0 AND c.state = 0`+NotTrashed+`
+		 WHERE n.user_id = ? AND c.suspended = 0 AND c.state = 0`+NotTrashed+NotVocab+`
 		 GROUP BY 1`, userID)
 	if err != nil {
 		return Breakdown{}, Breakdown{}, fmt.Errorf("count new pool: %w", err)

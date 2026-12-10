@@ -1,0 +1,660 @@
+{
+ "code": "rights",
+ "order": 5,
+ "title": {
+  "hu": "Alapvető állampolgári jogok és kötelezettségek",
+  "ru": "Основные права и обязанности граждан",
+  "en": "Fundamental civil rights and duties"
+ },
+ "summary": {
+  "ru": "Тема 5 пособия: как развивалась идея прав человека (Magna Charta 1215, Золотая булла 1222, Декларация 1789, Европейская конвенция 1950), три поколения основных прав, основные права по Основному закону и отмена смертной казни в 1990 году. Раздел об обязанностях в самом пособии не раскрыт: в тексте только права. Учите даты, перечни прав по поколениям и список главных прав Основного закона.",
+  "en": "Guide topic 5: how the idea of human rights developed (Magna Carta 1215, Golden Bull 1222, 1789 Declaration, 1950 European Convention), the three generations of fundamental rights, the main rights in the Fundamental Law and the abolition of the death penalty in 1990. The guide text covers rights only; duties are not elaborated. Learn the dates, the lists per generation and the list of main rights."
+ },
+ "facts": [
+  {
+   "hu": "Az emberi jogok eszméje több száz éves fejlődési folyamat eredménye, amely ókori előzményekre tekint vissza.",
+   "ru": "Идея прав человека — результат многовекового развития, восходящего к античности."
+  },
+  {
+   "hu": "Kiemelt jelentősége van az angol Magna Charta Libertatumnak (1215).",
+   "ru": "Особое значение имеет английская Magna Charta Libertatum (1215)."
+  },
+  {
+   "hu": "Kiemelt jelentősége van a magyar Aranybullának (1222).",
+   "ru": "Особое значение имеет венгерская Золотая булла (1222)."
+  },
+  {
+   "hu": "Kiemelt jelentősége van a francia Emberi és Polgári Jogok Nyilatkozatának (1789).",
+   "ru": "Особое значение имеет французская Декларация прав человека и гражданина (1789)."
+  },
+  {
+   "hu": "A 17-18. században kialakult polgári társadalmak egyre erőteljesebben léptek fel a jogegyenlőség érdekében.",
+   "ru": "Гражданские общества, сложившиеся в XVII–XVIII веках, всё активнее добивались равенства прав."
+  },
+  {
+   "hu": "A jogegyenlőség azt jelenti, hogy az állam minden polgárát egyenlő jogok illetik meg.",
+   "ru": "Равенство прав означает, что у всех граждан государства равные права."
+  },
+  {
+   "hu": "A jogegyenlőség azt is jelenti, hogy a törvény előtt minden állampolgár egyenlő.",
+   "ru": "Равенство прав означает также, что перед законом все граждане равны."
+  },
+  {
+   "hu": "Mérföldkő az Emberi Jogok Európai Egyezménye (1950).",
+   "ru": "Вехой стала Европейская конвенция по правам человека (1950)."
+  },
+  {
+   "hu": "Az egyezmény arra kötelezi az államokat, hogy a szabadságjogokat biztosítsák a joghatóságuk alatt élőknek.",
+   "ru": "Конвенция обязывает государства обеспечивать свободы всем, кто живёт под их юрисдикцией."
+  },
+  {
+   "hu": "Kialakulásuk sorrendje szerint az alapjogoknak három generációját különböztetjük meg.",
+   "ru": "По порядку возникновения различают три поколения основных прав."
+  },
+  {
+   "hu": "Első generációs jog az élethez való jog és a személyi szabadsághoz való jog.",
+   "ru": "Права первого поколения: право на жизнь и право на личную свободу."
+  },
+  {
+   "hu": "Első generációs jog az egyesülési és gyülekezési szabadság.",
+   "ru": "Права первого поколения: свобода объединений и собраний."
+  },
+  {
+   "hu": "Első generációs jog a lelkiismereti és vallásszabadság.",
+   "ru": "Права первого поколения: свобода совести и вероисповедания."
+  },
+  {
+   "hu": "Első generációs jog a szólás- és sajtószabadság.",
+   "ru": "Права первого поколения: свобода слова и печати."
+  },
+  {
+   "hu": "Második generációs jog a munkához való jog és a sztrájkhoz való jog.",
+   "ru": "Права второго поколения: право на труд и право на забастовку."
+  },
+  {
+   "hu": "Második generációs jog az oktatáshoz való jog és a szociális biztonsághoz való jog.",
+   "ru": "Права второго поколения: право на образование и на социальное обеспечение."
+  },
+  {
+   "hu": "Harmadik generációs jog az egészséges környezethez való jog.",
+   "ru": "Права третьего поколения: право на здоровую окружающую среду."
+  },
+  {
+   "hu": "Harmadik generációs jog a gyermekek jogai, a betegjogok és a fogyatékkal élők jogai.",
+   "ru": "Права третьего поколения: права детей, права пациентов и права людей с инвалидностью."
+  },
+  {
+   "hu": "Magyarország elismeri az ember sérthetetlen és elidegeníthetetlen alapvető jogait.",
+   "ru": "Венгрия признаёт неприкосновенные и неотчуждаемые основные права человека."
+  },
+  {
+   "hu": "Az alapvető jogok tiszteletben tartása és védelme az állam elsőrendű kötelessége.",
+   "ru": "Уважение и защита основных прав — первостепенная обязанность государства."
+  },
+  {
+   "hu": "Alapvető jogot korlátozni csak másik alapvető jog vagy alkotmányos érték védelme érdekében lehet.",
+   "ru": "Основное право можно ограничить только ради защиты другого основного права или конституционной ценности."
+  },
+  {
+   "hu": "Legfőbb alapvető jog a törvény előtti egyenlőség, valamint az élethez és emberi méltósághoz való jog.",
+   "ru": "Главные права: равенство перед законом, право на жизнь и человеческое достоинство."
+  },
+  {
+   "hu": "Legfőbb alapvető jog a tisztességes eljáráshoz való jog.",
+   "ru": "Главное право: право на справедливое судебное разбирательство."
+  },
+  {
+   "hu": "Legfőbb alapvető jog a gondolat-, lelkiismeret- és vallásszabadság.",
+   "ru": "Главное право: свобода мысли, совести и вероисповедания."
+  },
+  {
+   "hu": "Legfőbb alapvető jog a véleménynyilvánítás szabadsága és a gyülekezési szabadság.",
+   "ru": "Главные права: свобода выражения мнения и свобода собраний."
+  },
+  {
+   "hu": "Legfőbb alapvető jog a tulajdonjog és az öröklés joga.",
+   "ru": "Главное право: право собственности и право наследования."
+  },
+  {
+   "hu": "Legfőbb alapvető jog a személyes adatok védelméhez való jog.",
+   "ru": "Главное право: право на защиту персональных данных."
+  },
+  {
+   "hu": "A halálbüntetést Magyarországon 1990-ben törölték el.",
+   "ru": "Смертную казнь в Венгрии отменили в 1990 году."
+  },
+  {
+   "hu": "A halálbüntetést az Alkotmánybíróság alkotmányellenesnek nyilvánította, ezt követően törölték el.",
+   "ru": "Смертную казнь признал неконституционной Конституционный суд, после чего её отменили."
+  }
+ ],
+ "terms": [
+  {
+   "hu": "Magna Charta Libertatum (1215)",
+   "ru": "Великая хартия вольностей (1215) — английский документ, важный для истории прав человека"
+  },
+  {
+   "hu": "Aranybulla (1222)",
+   "ru": "Золотая булла (1222) — венгерский документ, важный для истории прав человека"
+  },
+  {
+   "hu": "Emberi és Polgári Jogok Nyilatkozata (1789)",
+   "ru": "Декларация прав человека и гражданина (1789) — французский документ"
+  },
+  {
+   "hu": "Emberi Jogok Európai Egyezménye (1950)",
+   "ru": "Европейская конвенция по правам человека (1950) — обязывает государства обеспечивать свободы"
+  },
+  {
+   "hu": "jogegyenlőség",
+   "ru": "равенство прав — у всех граждан равные права, перед законом все равны"
+  },
+  {
+   "hu": "első generációs jogok",
+   "ru": "права первого поколения: жизнь, личная свобода, объединения и собрания, совесть и религия, слово и печать"
+  },
+  {
+   "hu": "második generációs jogok",
+   "ru": "права второго поколения: труд, забастовка, образование, социальное обеспечение"
+  },
+  {
+   "hu": "harmadik generációs jogok",
+   "ru": "права третьего поколения: среда, права детей, пациентов, людей с инвалидностью"
+  },
+  {
+   "hu": "alapvető jog",
+   "ru": "основное право — неприкосновенное и неотчуждаемое; ограничивается только ради другого права или ценности"
+  },
+  {
+   "hu": "Alkotmánybíróság",
+   "ru": "Конституционный суд — признал смертную казнь неконституционной"
+  },
+  {
+   "hu": "halálbüntetés",
+   "ru": "смертная казнь — в Венгрии отменена в 1990 году"
+  },
+  {
+   "hu": "sztrájkhoz való jog",
+   "ru": "право на забастовку (второе поколение)"
+  },
+  {
+   "hu": "betegjogok",
+   "ru": "права пациентов (третье поколение)"
+  },
+  {
+   "hu": "tisztességes eljáráshoz való jog",
+   "ru": "право на справедливое разбирательство"
+  },
+  {
+   "hu": "személyes adatok védelméhez való jog",
+   "ru": "право на защиту персональных данных"
+  },
+  {
+   "hu": "gyülekezési szabadság",
+   "ru": "свобода собраний (и первое поколение, и главные права Основного закона)"
+  },
+  {
+   "hu": "tulajdonjog és öröklés joga",
+   "ru": "право собственности и наследования"
+  },
+  {
+   "hu": "lelkiismereti és vallásszabadság",
+   "ru": "свобода совести и вероисповедания"
+  }
+ ],
+ "timeline": [],
+ "quiz": [
+  {
+   "q": {
+    "hu": "Melyik évben adták ki az angol Magna Charta Libertatumot?",
+    "ru": "В каком году выдана английская Magna Charta Libertatum?"
+   },
+   "options": [
+    {
+     "hu": "1215",
+     "ru": "1215"
+    },
+    {
+     "hu": "1222",
+     "ru": "1222"
+    },
+    {
+     "hu": "1789",
+     "ru": "1789"
+    },
+    {
+     "hu": "1950",
+     "ru": "1950"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "Magna Charta — 1215, Золотая булла — 1222: два соседних «средневековых» года не путать."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik évhez kötődik a magyar Aranybulla?",
+    "ru": "С каким годом связана венгерская Золотая булла?"
+   },
+   "options": [
+    {
+     "hu": "1215",
+     "ru": "1215"
+    },
+    {
+     "hu": "1222",
+     "ru": "1222"
+    },
+    {
+     "hu": "1789",
+     "ru": "1789"
+    },
+    {
+     "hu": "1950",
+     "ru": "1950"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "Aranybulla — 1222, на семь лет позже английской Magna Charta (1215)."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik évben fogadták el a francia Emberi és Polgári Jogok Nyilatkozatát?",
+    "ru": "С каким годом связана французская Декларация прав человека и гражданина?"
+   },
+   "options": [
+    {
+     "hu": "1215",
+     "ru": "1215"
+    },
+    {
+     "hu": "1222",
+     "ru": "1222"
+    },
+    {
+     "hu": "1789",
+     "ru": "1789"
+    },
+    {
+     "hu": "1950",
+     "ru": "1950"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Французская Декларация — 1789 год (конец XVIII века)."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik évben született az Emberi Jogok Európai Egyezménye?",
+    "ru": "К какому году относится Европейская конвенция по правам человека?"
+   },
+   "options": [
+    {
+     "hu": "1215",
+     "ru": "1215"
+    },
+    {
+     "hu": "1789",
+     "ru": "1789"
+    },
+    {
+     "hu": "1990",
+     "ru": "1990"
+    },
+    {
+     "hu": "1950",
+     "ru": "1950"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "Европейская конвенция — 1950; 1990 — это год отмены смертной казни."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mit jelent a jogegyenlőség?",
+    "ru": "Что означает «jogegyenlőség»?"
+   },
+   "options": [
+    {
+     "hu": "Csak a nemeseknek vannak jogaik.",
+     "ru": "Права есть только у дворян."
+    },
+    {
+     "hu": "Az állam minden polgárát egyenlő jogok illetik meg, és a törvény előtt mindenki egyenlő.",
+     "ru": "У всех граждан равные права, и перед законом все равны."
+    },
+    {
+     "hu": "Minden állampolgárnak ugyanannyi vagyona van.",
+     "ru": "У всех граждан одинаковое имущество."
+    },
+    {
+     "hu": "Az állam nem korlátozhatja a törvényeket.",
+     "ru": "Государство не может ограничивать законы."
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "Jogegyenlőség = равные права и равенство перед законом."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik jog első generációs jog?",
+    "ru": "Какое право относится к первому поколению прав?"
+   },
+   "options": [
+    {
+     "hu": "munkához való jog",
+     "ru": "право на труд"
+    },
+    {
+     "hu": "egészséges környezethez való jog",
+     "ru": "право на здоровую среду"
+    },
+    {
+     "hu": "szólás- és sajtószabadság",
+     "ru": "свобода слова и печати"
+    },
+    {
+     "hu": "oktatáshoz való jog",
+     "ru": "право на образование"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Первое поколение: жизнь, личная свобода, объединения и собрания, совесть и религия, слово и печать."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik jog második generációs jog?",
+    "ru": "Какое право относится ко второму поколению прав?"
+   },
+   "options": [
+    {
+     "hu": "élethez való jog",
+     "ru": "право на жизнь"
+    },
+    {
+     "hu": "gyermekek jogai",
+     "ru": "права детей"
+    },
+    {
+     "hu": "gyülekezési szabadság",
+     "ru": "свобода собраний"
+    },
+    {
+     "hu": "sztrájkhoz való jog",
+     "ru": "право на забастовку"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "Второе поколение — труд, забастовка, образование, социальное обеспечение."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik jog harmadik generációs jog?",
+    "ru": "Какое право относится к третьему поколению прав?"
+   },
+   "options": [
+    {
+     "hu": "egészséges környezethez való jog",
+     "ru": "право на здоровую окружающую среду"
+    },
+    {
+     "hu": "sztrájkhoz való jog",
+     "ru": "право на забастовку"
+    },
+    {
+     "hu": "lelkiismereti szabadság",
+     "ru": "свобода совести"
+    },
+    {
+     "hu": "szociális biztonsághoz való jog",
+     "ru": "право на социальное обеспечение"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "Третье поколение: здоровая среда, права детей, пациентов и людей с инвалидностью."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik generációba tartozik az oktatáshoz való jog?",
+    "ru": "К какому поколению относится право на образование?"
+   },
+   "options": [
+    {
+     "hu": "első generációs",
+     "ru": "первое поколение"
+    },
+    {
+     "hu": "harmadik generációs",
+     "ru": "третье поколение"
+    },
+    {
+     "hu": "második generációs",
+     "ru": "второе поколение"
+    },
+    {
+     "hu": "egyikbe sem",
+     "ru": "ни к какому"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Право на образование стоит в списке второго поколения вместе с трудом, забастовкой и соцобеспечением."
+   }
+  },
+  {
+   "q": {
+    "hu": "Kinek az elsőrendű kötelessége az alapvető jogok tiszteletben tartása és védelme?",
+    "ru": "Чья первостепенная обязанность — уважать и защищать основные права?"
+   },
+   "options": [
+    {
+     "hu": "a bíróságoké",
+     "ru": "судов"
+    },
+    {
+     "hu": "az állampolgároké",
+     "ru": "граждан"
+    },
+    {
+     "hu": "az egyházaké",
+     "ru": "церквей"
+    },
+    {
+     "hu": "az államé",
+     "ru": "государства"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "По Основному закону уважение и защита основных прав — первая обязанность государства."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mikor lehet alapvető jogot korlátozni?",
+    "ru": "Когда можно ограничить основное право?"
+   },
+   "options": [
+    {
+     "hu": "Csak másik alapvető jog vagy alkotmányos érték védelme érdekében.",
+     "ru": "Только ради защиты другого основного права или конституционной ценности."
+    },
+    {
+     "hu": "Bármikor, ha a Kormány úgy dönt.",
+     "ru": "В любое время, если так решит Правительство."
+    },
+    {
+     "hu": "Csak háború idején.",
+     "ru": "Только во время войны."
+    },
+    {
+     "hu": "Soha, semmilyen okból.",
+     "ru": "Никогда и ни по какой причине."
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "Ограничение допустимо только ради другого основного права или конституционной ценности."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik szerepel az Alaptörvény legfőbb alapvető jogai között a tanulmányi segédanyag szerint?",
+    "ru": "Какое из прав входит в список главных основных прав Основного закона по пособию?"
+   },
+   "options": [
+    {
+     "hu": "sztrájkhoz való jog",
+     "ru": "право на забастовку"
+    },
+    {
+     "hu": "személyes adatok védelméhez való jog",
+     "ru": "право на защиту персональных данных"
+    },
+    {
+     "hu": "betegjogok",
+     "ru": "права пациентов"
+    },
+    {
+     "hu": "munkához való jog",
+     "ru": "право на труд"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "В списке главных прав: равенство, жизнь и достоинство, справедливый процесс, свободы, собственность, защита данных."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik évben törölték el a halálbüntetést Magyarországon?",
+    "ru": "В каком году в Венгрии отменили смертную казнь?"
+   },
+   "options": [
+    {
+     "hu": "1950",
+     "ru": "1950"
+    },
+    {
+     "hu": "1989",
+     "ru": "1989"
+    },
+    {
+     "hu": "2012",
+     "ru": "2012"
+    },
+    {
+     "hu": "1990",
+     "ru": "1990"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "Смертную казнь отменили в 1990 году."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik szerv nyilvánította alkotmányellenesnek a halálbüntetést?",
+    "ru": "Какой орган признал смертную казнь неконституционной?"
+   },
+   "options": [
+    {
+     "hu": "az Alkotmánybíróság",
+     "ru": "Конституционный суд"
+    },
+    {
+     "hu": "az Országgyűlés",
+     "ru": "Государственное собрание"
+    },
+    {
+     "hu": "a köztársasági elnök",
+     "ru": "президент республики"
+    },
+    {
+     "hu": "a Kormány",
+     "ru": "Правительство"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "Смертную казнь признал неконституционной Конституционный суд."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik nemzetközi dokumentum kötelezi az államokat a szabadságjogok biztosítására?",
+    "ru": "Какой международный документ обязывает государства обеспечивать свободы?"
+   },
+   "options": [
+    {
+     "hu": "Magna Charta Libertatum",
+     "ru": "Великая хартия вольностей"
+    },
+    {
+     "hu": "Emberi Jogok Európai Egyezménye",
+     "ru": "Европейская конвенция по правам человека"
+    },
+    {
+     "hu": "Aranybulla",
+     "ru": "Золотая булла"
+    },
+    {
+     "hu": "Emberi és Polgári Jogok Nyilatkozata",
+     "ru": "Декларация прав человека и гражданина"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "Именно Европейская конвенция (1950) обязывает государства обеспечивать свободы."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mikor kezdtek a polgári társadalmak egyre erőteljesebben fellépni a jogegyenlőségért?",
+    "ru": "Когда гражданские общества стали активнее добиваться равенства прав?"
+   },
+   "options": [
+    {
+     "hu": "a 15-16. században",
+     "ru": "в XV–XVI веках"
+    },
+    {
+     "hu": "a 19-20. században",
+     "ru": "в XIX–XX веках"
+    },
+    {
+     "hu": "a 17-18. században",
+     "ru": "в XVII–XVIII веках"
+    },
+    {
+     "hu": "az ókorban",
+     "ru": "в древности"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Гражданские общества XVII–XVIII веков — движущая сила равенства прав."
+   }
+  }
+ ],
+ "mnemonics": [
+  "Даты по порядку: 1215 (Англия) → 1222 (Венгрия) → 1789 (Франция) → 1950 (Европа) → 1990 (отмена казни).",
+  "Поколения прав: 1 — свободы (слово, совесть), 2 — труд и образование, 3 — среда, дети, пациенты."
+ ]
+}

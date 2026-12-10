@@ -54,7 +54,7 @@ func (s *Server) handleQueue(c fiber.Ctx) error {
 	}
 	scope, ok := srs.ParseScope(c.Query("scope"))
 	if !ok {
-		return badRequest("scope must be all, course, reader or text:<id>")
+		return badRequest("scope must be all, course, reader, words or text:<id>")
 	}
 	// The trash is practiseable, never schedulable (ADR-025). Refused here
 	// rather than in ParseScope, which practice shares: a scope that built a

@@ -1,0 +1,34 @@
+{
+  "language": {
+    "title": {"ru": "Как проходит языковой экзамен", "en": "How a language exam usually goes"},
+    "points": [
+      {"ru": "Обычно экзамен состоит из письменной и устной части.", "en": "A language exam usually has a written part and an oral part.", "verified": false},
+      {"ru": "Устная часть — беседа с экзаменатором и монолог на тему (билет): вы рассказываете по теме и отвечаете на вопросы.", "en": "The oral part is a conversation with the examiner and a monologue on a topic (a ticket): you speak on the topic and answer questions.", "verified": false},
+      {"ru": "Билеты в этом разделе — типичные темы для уровней B1 и B2. Ваш экзамен может задавать другие темы и формулировки.", "en": "The tickets here are typical topics for B1 and B2. Your exam may use other topics and wording.", "verified": false}
+    ],
+    "note": {
+      "ru": "Точное время, число заданий и проходные баллы зависят от экзаменационного центра. Здесь они намеренно не указаны — посмотрите их на официальной странице вашего экзамена.",
+      "en": "Exact times, number of tasks and pass marks depend on the exam centre. They are left out on purpose; check the official page of your exam."
+    },
+    "links": [
+      {"label": "ECL — eclexam.eu", "url": "https://eclexam.eu"},
+      {"label": "ÖNYC — onyc.hu", "url": "https://onyc.hu"}
+    ]
+  },
+  "culture": {
+    "title": {"ru": "Как проходит экзамен по культуре Венгрии", "en": "How the cultural knowledge exam goes"},
+    "points": [
+      {"ru": "Письменный экзамен на венгерском языке.", "en": "A written exam in Hungarian.", "verified": false},
+      {"ru": "По данным сторонних сайтов — 12 вопросов (по 2 из каждой из 6 тем), около 60 минут, порог около 16 из 30 баллов. Это не подтверждено официально.", "en": "According to third-party sites: 12 questions (2 from each of the 6 topics), about 60 minutes, a pass mark of about 16 out of 30. This is not officially confirmed.", "verified": false},
+      {"ru": "Сдают его, по описанию в официальном извещении, граждане третьих стран, например при получении вида на жительство. Условия уточните у организатора.", "en": "As described in the official notice, third-country nationals take it, for example for a residence card. Confirm the conditions with the organiser.", "verified": false},
+      {"ru": "Материал — 6 тем официального учебного пособия (BFKH, 2026-07). Все факты и вопросы в этом разделе взяты из него.", "en": "The material is the 6 topics of the official study guide (BFKH, 2026-07). All facts and questions here come from it.", "verified": true}
+    ],
+    "note": {
+      "ru": "Любые цифры выше, кроме источника материала, не подтверждены. Проверьте у организатора: BFKH, kepzes.budapest@bfkh.gov.hu.",
+      "en": "Every figure above, except the source of the material, is unconfirmed. Check with the organiser: BFKH, kepzes.budapest@bfkh.gov.hu."
+    },
+    "links": [
+      {"label": "BFKH — official study guide (PDF)", "url": "https://kormanyhivatalok.hu/sites/default/files/2026-07/kiv_segedanyag_bfkh_01_14_honlapra_bfkh.pdf"}
+    ]
+  }
+}

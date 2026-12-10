@@ -1,0 +1,383 @@
+{
+  "code": "sport",
+  "order": 12,
+  "title": {
+    "hu": "Sport",
+    "ru": "Спорт",
+    "en": "Sport"
+  },
+  "hint": {
+    "ru": "Расскажите, занимаетесь ли вы спортом, каким и как часто, смотрите ли соревнования. На B2 ждут рассуждений о пользе спорта для детей, зарплатах профессионалов и роли государства.",
+    "en": "Say whether you do sport, which one and how often, and whether you watch matches. At B2 expect opinions on sport for children, professional pay and the role of the state."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Sportolsz rendszeresen?",
+      "ru": "Ты регулярно занимаешься спортом?"
+    },
+    {
+      "level": "B1",
+      "hu": "Melyik sportot szereted a legjobban?",
+      "ru": "Какой вид спорта тебе нравится больше всего?"
+    },
+    {
+      "level": "B1",
+      "hu": "Szoktál sportmérkőzést nézni?",
+      "ru": "Ты смотришь спортивные матчи?"
+    },
+    {
+      "level": "B1",
+      "hu": "Voltál már edzőteremben?",
+      "ru": "Ты когда-нибудь был(а) в спортзале?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted miért fontos a sport a gyerekeknek?",
+      "ru": "Как ты думаешь, почему спорт важен для детей?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mi a véleményed a profi sportolók fizetéséről?",
+      "ru": "Что ты думаешь о зарплатах профессиональных спортсменов?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted az állam többet tegyen a tömegsportért, vagy ez mindenki magánügye?",
+      "ru": "Как ты думаешь, должно ли государство больше делать для массового спорта, или это личное дело каждого?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mit gondolsz, a sport összehozza vagy inkább megosztja az embereket?",
+      "ru": "Как ты думаешь, спорт объединяет людей или скорее разъединяет?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "sport",
+      "ru": "спорт",
+      "en": "sport",
+      "ex": "A kedvenc sportom az úszás.",
+      "exRu": "Мой любимый вид спорта — плавание.",
+      "level": "B1"
+    },
+    {
+      "hu": "edzés",
+      "ru": "тренировка",
+      "en": "training session",
+      "ex": "Heti háromszor járok edzésre.",
+      "exRu": "Я хожу на тренировки три раза в неделю.",
+      "level": "B1"
+    },
+    {
+      "hu": "edző",
+      "ru": "тренер",
+      "en": "coach",
+      "ex": "Az edzőm nagyon szigorú, de igazságos.",
+      "exRu": "Мой тренер очень строгий, но справедливый.",
+      "level": "B1"
+    },
+    {
+      "hu": "csapat",
+      "ru": "команда",
+      "en": "team",
+      "ex": "A csapatunk minden szombaton játszik.",
+      "exRu": "Наша команда играет каждую субботу.",
+      "level": "B1"
+    },
+    {
+      "hu": "mérkőzés",
+      "ru": "матч",
+      "en": "match, game",
+      "ex": "A mérkőzés este hétkor kezdődik.",
+      "exRu": "Матч начинается в семь вечера.",
+      "level": "B1"
+    },
+    {
+      "hu": "győzni",
+      "ru": "побеждать",
+      "en": "to win",
+      "ex": "A magyar csapat kettő egyre győzött.",
+      "exRu": "Венгерская команда победила со счётом 2:1.",
+      "level": "B1"
+    },
+    {
+      "hu": "veszíteni",
+      "ru": "проигрывать, терять",
+      "en": "to lose",
+      "ex": "Nem baj, ha néha veszít az ember.",
+      "exRu": "Ничего страшного, если иногда проигрываешь.",
+      "level": "B1"
+    },
+    {
+      "hu": "futni",
+      "ru": "бегать",
+      "en": "to run",
+      "ex": "Reggelente a parkban futok.",
+      "exRu": "По утрам я бегаю в парке.",
+      "level": "B1"
+    },
+    {
+      "hu": "úszni",
+      "ru": "плавать",
+      "en": "to swim",
+      "ex": "Gyerekkorom óta tudok úszni.",
+      "exRu": "Я умею плавать с детства.",
+      "level": "B1"
+    },
+    {
+      "hu": "biciklizni",
+      "ru": "ездить на велосипеде",
+      "en": "to cycle",
+      "ex": "Nyáron minden hétvégén biciklizünk.",
+      "exRu": "Летом мы катаемся на велосипедах каждые выходные.",
+      "level": "B1"
+    },
+    {
+      "hu": "edzőterem",
+      "ru": "спортзал",
+      "en": "gym",
+      "ex": "Az edzőterem a lakásom közelében van.",
+      "exRu": "Спортзал находится недалеко от моей квартиры.",
+      "level": "B1"
+    },
+    {
+      "hu": "izom",
+      "ru": "мышца",
+      "en": "muscle",
+      "ex": "Az edzéstől megerősödnek az izmaim.",
+      "exRu": "От тренировок мои мышцы крепнут.",
+      "level": "B1"
+    },
+    {
+      "hu": "sérülés",
+      "ru": "травма",
+      "en": "injury",
+      "ex": "A sérülés miatt két hétig nem edzhettem.",
+      "exRu": "Из-за травмы я две недели не мог (не могла) тренироваться.",
+      "level": "B1"
+    },
+    {
+      "hu": "bajnokság",
+      "ru": "чемпионат",
+      "en": "championship, league",
+      "ex": "A bajnokság ősszel kezdődik.",
+      "exRu": "Чемпионат начинается осенью.",
+      "level": "B2"
+    },
+    {
+      "hu": "szurkoló",
+      "ru": "болельщик",
+      "en": "fan, supporter",
+      "ex": "A szurkolók hangosan buzdították a csapatot.",
+      "exRu": "Болельщики громко подбадривали команду.",
+      "level": "B2"
+    },
+    {
+      "hu": "pálya",
+      "ru": "поле, площадка, трасса",
+      "en": "pitch, court, track",
+      "ex": "A pályán sok gyerek focizik.",
+      "exRu": "На площадке играет в футбол много детей.",
+      "level": "B1"
+    },
+    {
+      "hu": "medence",
+      "ru": "бассейн (чаша, дорожки)",
+      "en": "swimming pool (basin)",
+      "ex": "Az uszodában két medence van.",
+      "exRu": "В бассейне две чаши.",
+      "level": "B1"
+    },
+    {
+      "hu": "labda",
+      "ru": "мяч",
+      "en": "ball",
+      "ex": "Add ide a labdát!",
+      "exRu": "Передай сюда мяч!",
+      "level": "B1"
+    },
+    {
+      "hu": "kondíció",
+      "ru": "физическая форма",
+      "en": "fitness, condition",
+      "ex": "Jó kondícióban vagyok.",
+      "exRu": "Я в хорошей физической форме.",
+      "level": "B2"
+    },
+    {
+      "hu": "egészséges",
+      "ru": "здоровый",
+      "en": "healthy",
+      "ex": "Az egészséges életmód fontos számomra.",
+      "exRu": "Здоровый образ жизни важен для меня.",
+      "level": "B1"
+    },
+    {
+      "hu": "mozogni",
+      "ru": "двигаться, быть активным",
+      "en": "to move, to be active",
+      "ex": "Szeretek sokat mozogni.",
+      "exRu": "Я люблю много двигаться.",
+      "level": "B1"
+    },
+    {
+      "hu": "bemelegíteni",
+      "ru": "разминаться",
+      "en": "to warm up",
+      "ex": "Edzés előtt mindig be kell melegíteni.",
+      "exRu": "Перед тренировкой всегда нужно разминаться.",
+      "level": "B2"
+    },
+    {
+      "hu": "eredmény",
+      "ru": "результат, счёт",
+      "en": "result, score",
+      "ex": "Mi lett a mérkőzés eredménye?",
+      "exRu": "Каков был результат матча?",
+      "level": "B1"
+    },
+    {
+      "hu": "verseny",
+      "ru": "соревнование",
+      "en": "competition, race",
+      "ex": "A verseny vasárnap lesz.",
+      "exRu": "Соревнование будет в воскресенье.",
+      "level": "B1"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "Hetente kétszer-háromszor sportolok.",
+      "ru": "Я занимаюсь спортом два-три раза в неделю."
+    },
+    {
+      "hu": "Szeretek reggel futni, mert olyankor nincs sok ember a parkban.",
+      "ru": "Я люблю бегать утром, потому что тогда в парке мало людей."
+    },
+    {
+      "hu": "Szurkolok a magyar válogatottnak.",
+      "ru": "Я болею за сборную Венгрии."
+    },
+    {
+      "hu": "Tavaly óta járok edzőterembe.",
+      "ru": "Я хожу в спортзал с прошлого года."
+    },
+    {
+      "hu": "A sport segít levezetni a stresszt.",
+      "ru": "Спорт помогает снять стресс."
+    },
+    {
+      "hu": "Egy sérülés miatt abba kellett hagynom az edzést.",
+      "ru": "Из-за травмы мне пришлось прекратить тренировки."
+    },
+    {
+      "hu": "Szerintem a gyerekeknek mindenképpen mozogniuk kell.",
+      "ru": "По-моему, детям обязательно нужно двигаться."
+    },
+    {
+      "hu": "A profi sportolók kemény munkát végeznek, ezért megérdemlik a jó fizetést.",
+      "ru": "Профессиональные спортсмены тяжело работают, поэтому заслуживают хорошей зарплаты."
+    },
+    {
+      "hu": "Ha több időm lenne, csapatsportot is választanék.",
+      "ru": "Если бы у меня было больше времени, я бы выбрал(а) и командный вид спорта."
+    },
+    {
+      "hu": "A sport összehozza az embereket, bár néha a rivalizálás is nagy lehet.",
+      "ru": "Спорт объединяет людей, хотя иногда соперничество бывает сильным."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Rendszeresen sportolok, mert szeretem, ha jó kondícióban vagyok. Hetente kétszer-háromszor futok a parkban, és vasárnap néha biciklizem a barátaimmal. Télen inkább az edzőterembe járok, ahol az edzőm segít nekem. Gyerekkorom óta szeretek úszni, ezért nyáron gyakran megyek a strandra. A kedvenc sportom a foci, bár már nem játszom csapatban. Szívesen megnézem a mérkőzéseket a tévében, és szurkolok a magyar válogatottnak. Tavaly egy sérülés miatt két hónapig nem tudtam edzeni, és akkor megértettem, mennyire fontos nekem a mozgás. Az edzés után mindig jobban érzem magam, és könnyebben alszom. Nem szeretek egyedül edzeni, ezért gyakran hívok magammal egy barátot. Úgy sokkal jobb a hangulat, és nem adom fel olyan könnyen.",
+      "ru": "Я регулярно занимаюсь спортом, потому что мне нравится быть в хорошей форме. Два-три раза в неделю я бегаю в парке, а по воскресеньям иногда катаюсь на велосипеде с друзьями. Зимой я чаще хожу в спортзал, где мне помогает тренер. С детства я люблю плавать, поэтому летом часто хожу на пляж. Мой любимый вид спорта — футбол, хотя я больше не играю в команде. Я с удовольствием смотрю матчи по телевизору и болею за сборную Венгрии. В прошлом году из-за травмы я два месяца не мог (не могла) тренироваться и тогда понял(а), как важно для меня движение. После тренировки я всегда чувствую себя лучше и легче засыпаю. Я не люблю тренироваться в одиночку, поэтому часто зову с собой друга. Так гораздо веселее, и я не сдаюсь так легко.",
+      "outline": [
+        {
+          "hu": "rendszeresen sportolok",
+          "ru": "занимаюсь регулярно"
+        },
+        {
+          "hu": "futás és biciklizés",
+          "ru": "бег и велосипед"
+        },
+        {
+          "hu": "télen edzőterem",
+          "ru": "зимой спортзал"
+        },
+        {
+          "hu": "úszás nyáron",
+          "ru": "плавание летом"
+        },
+        {
+          "hu": "kedvenc sport: foci",
+          "ru": "любимый спорт: футбол"
+        },
+        {
+          "hu": "mérkőzések a tévében",
+          "ru": "матчи по телевизору"
+        },
+        {
+          "hu": "tavalyi sérülés",
+          "ru": "прошлогодняя травма"
+        },
+        {
+          "hu": "edzés után jobban érzem magam",
+          "ru": "после тренировки чувствую себя лучше"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a sport minden korosztály számára fontos, de különösen a gyerekeknek. A mozgás nemcsak az egészségre jó, hanem a fegyelmet és a csapatmunkát is megtanítja. Sajnos manapság sok gyerek a képernyő előtt ül, ezért az iskoláknak több testnevelésórát kellene tartaniuk. Én gyerekkoromban hetente háromszor jártam úszóedzésre, és ez a fegyelem később a tanulásban is segített.\n\nA profi sportolók fizetéséről megoszlanak a vélemények. Egyrészt megértem, hogy a kiemelkedő sportolók sokat keresnek, hiszen évekig kemény munkát végeznek, és a karrierjük rövid. Másrészt viszont néha túlzásnak tartom, hogy egy focista többet keres, mint egy orvos vagy egy tanár. Szerintem ez azt mutatja, hogy a társadalom mit értékel.\n\nÚgy gondolom, hogy az államnak is feladata, hogy támogassa a tömegsportot, például ingyenes pályákkal és olcsó uszodákkal. Ugyanakkor mindenki maga felelős az egészségéért, ezért nem lehet mindent az államra hárítani. Ha több ember sportolna, kevesebb lenne a betegség, és ez a társadalomnak is megérné. Szerintem már az is sokat számítana, ha a települések biztonságos kerékpárutakat építenének.\n\nA sport szerintem összehozza az embereket, mert közös élményt ad, bár a szurkolók között néha túl nagy lehet a rivalizálás.",
+      "ru": "По-моему, спорт важен для людей любого возраста, но особенно для детей. Движение полезно не только для здоровья, оно ещё и учит дисциплине и командной работе. К сожалению, сегодня многие дети сидят перед экраном, поэтому школам следовало бы проводить больше уроков физкультуры. В детстве я три раза в неделю ходил(а) на тренировки по плаванию, и эта дисциплина потом помогала мне и в учёбе.\n\nО зарплатах профессиональных спортсменов мнения расходятся. С одной стороны, я понимаю, что выдающиеся спортсмены много зарабатывают, ведь они годами тяжело трудятся, а их карьера коротка. С другой стороны, иногда я считаю перебором, что футболист зарабатывает больше, чем врач или учитель. По-моему, это показывает, что общество ценит.\n\nЯ думаю, что и государству следует поддерживать массовый спорт, например бесплатными площадками и недорогими бассейнами. Но каждый сам отвечает за своё здоровье, поэтому нельзя всё перекладывать на государство. Если бы больше людей занималось спортом, было бы меньше болезней, и это окупилось бы для общества. По-моему, уже и то имело бы большое значение, если бы города строили безопасные велодорожки.\n\nСпорт, по-моему, объединяет людей, потому что даёт общие переживания, хотя среди болельщиков иногда бывает слишком сильное соперничество.",
+      "outline": [
+        {
+          "hu": "sport minden korosztálynak, főleg gyerekeknek",
+          "ru": "спорт для всех возрастов, особенно для детей"
+        },
+        {
+          "hu": "fegyelem, csapatmunka",
+          "ru": "дисциплина, командная работа"
+        },
+        {
+          "hu": "több testnevelésóra az iskolákban",
+          "ru": "больше физкультуры в школах"
+        },
+        {
+          "hu": "profi sportolók fizetése: egyrészt",
+          "ru": "зарплаты профи: с одной стороны"
+        },
+        {
+          "hu": "másrészt: focista és orvos",
+          "ru": "с другой стороны: футболист и врач"
+        },
+        {
+          "hu": "az állam szerepe: pályák, uszodák",
+          "ru": "роль государства: площадки, бассейны"
+        },
+        {
+          "hu": "egyéni felelősség az egészségért",
+          "ru": "личная ответственность за здоровье"
+        },
+        {
+          "hu": "a sport összehoz, de van rivalizálás",
+          "ru": "спорт объединяет, но есть соперничество"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Если вы не занимаетесь спортом, скажите об этом честно и объясните причину, а затем расскажите, чем вы заменяете спорт (прогулки, велосипед).",
+      "Называйте частоту: «hetente kétszer», «minden reggel», «nyáron». Это сразу делает ответ полнее.",
+      "На B2 сравнивайте профессиональный и массовый спорт и обязательно обосновывайте мнение о деньгах и роли государства."
+    ],
+    "en": [
+      "If you do not do sport, say so honestly and give the reason, then tell what you do instead (walking, cycling).",
+      "State frequency: «hetente kétszer», «minden reggel», «nyáron». It instantly makes the answer fuller.",
+      "At B2, compare professional and mass sport and always justify your opinion on money and the role of the state."
+    ]
+  }
+}

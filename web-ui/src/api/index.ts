@@ -52,6 +52,8 @@ import type {
   PackInstallStatus,
   RestartResponse,
   AIEntry,
+  AddVocabResult,
+  VocabStatus,
   AIEntryStatus,
   ImportReport,
   ProfileSize,
@@ -178,6 +180,13 @@ export const api = {
     http.get<QueueResponse>(`/api/review/queue?scope=${scope}&order=${order}`),
 
   answer: (body: AnswerRequest) => http.post<AnswerResponse>('/api/review/answer', body),
+
+  /** How many of the learner's words could become plain-word cards. ADR-095. */
+  vocabStatus: () => http.get<VocabStatus>('/api/review/words'),
+
+  /** Add plain-word cards: one word with `lemmaId`, or all eligible ones. ADR-095. */
+  addVocab: (lemmaId?: number) =>
+    http.post<AddVocabResult>('/api/review/words', lemmaId ? { lemmaId } : {}),
 
   practiceQueue: (scope: QueueScope = 'all', size = 20, mode: 'random' | 'weak' = 'random') =>
     http.get<PracticeQueueResponse>(`/api/practice/queue?scope=${scope}&size=${size}&mode=${mode}`),
@@ -475,8 +484,11 @@ export const api = {
    * Displayed and labelled. It writes nothing — saving is a separate, explicit
    * `saveGloss` with `source: 'machine'`. ADR-042.
    */
-  aiEntry: (form: string, lang: string) =>
-    http.post<AIEntry>(`/api/words/${encodeURIComponent(form)}/entry?lang=${lang}`, {}),
+  aiEntry: (form: string, lang: string, detail?: 'full') =>
+    http.post<AIEntry>(
+      `/api/words/${encodeURIComponent(form)}/entry?lang=${lang}${detail ? `&detail=${detail}` : ''}`,
+      {},
+    ),
 
   mtStatus: () => http.get<MTStatus>('/api/mt/status'),
 
@@ -498,3 +510,4 @@ export const api = {
 export { ApiError } from './http'
 export { tutorApi, TutorError } from './tutor'
 export { writingApi } from './writing'
+export { examApi } from './exam'

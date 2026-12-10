@@ -1,0 +1,101 @@
+{
+  "code": "health",
+  "order": 7,
+  "title": {"hu": "Egészség, orvos", "ru": "Здоровье, врач", "en": "Health and the doctor"},
+  "hint": {
+    "ru": "Объясните, что вы делаете при болезни, как записываетесь к врачу и как заботитесь о здоровье. На B2 обсуждают профилактику, народные средства против лекарств и действия в экстренной ситуации за границей.",
+    "en": "Explain what you do when ill, how you book a doctor and how you look after your health. At B2 discuss prevention, home remedies versus medicine and what to do in an emergency abroad."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Mit csinálsz, ha megbetegszel?", "ru": "Что ты делаешь, если заболеваешь?"},
+    {"level": "B1", "hu": "Mikor voltál utoljára orvosnál, és miért?", "ru": "Когда ты в последний раз был(а) у врача и почему?"},
+    {"level": "B1", "hu": "Mit teszel azért, hogy egészséges maradj?", "ru": "Что ты делаешь, чтобы оставаться здоровым(ой)?"},
+    {"level": "B1", "hu": "Hogyan kérnél időpontot az orvoshoz?", "ru": "Как бы ты записался (записалась) на приём к врачу?"},
+    {"level": "B2", "hu": "Szerinted az emberek eléggé vigyáznak az egészségükre?", "ru": "Как ты думаешь, люди достаточно заботятся о своём здоровье?"},
+    {"level": "B2", "hu": "Mit gondolsz, jobb a természetes gyógymód vagy a gyógyszer?", "ru": "Как ты считаешь, что лучше: натуральные средства или лекарства?"},
+    {"level": "B2", "hu": "Mit tennél, ha külföldön hirtelen rosszul lennél?", "ru": "Что бы ты сделал(а), если бы тебе внезапно стало плохо за границей?"},
+    {"level": "B2", "hu": "Mit lehetne tenni azért, hogy az emberek egészségesebben éljenek?", "ru": "Что можно сделать, чтобы люди жили более здоровой жизнью?"}
+  ],
+  "vocab": [
+    {"hu": "orvos", "ru": "врач", "en": "doctor", "ex": "Holnap orvoshoz megyek.", "exRu": "Завтра я иду к врачу.", "level": "B1"},
+    {"hu": "háziorvos", "ru": "семейный врач, терапевт", "en": "family doctor, GP", "ex": "Először mindig a háziorvoshoz fordulok.", "exRu": "Сначала я всегда обращаюсь к семейному врачу.", "level": "B1"},
+    {"hu": "rendelő", "ru": "кабинет врача, поликлиника", "en": "surgery, doctor's office", "ex": "A háziorvos rendelője a ház mellett van.", "exRu": "Кабинет семейного врача находится рядом с домом.", "level": "B1"},
+    {"hu": "kórház", "ru": "больница", "en": "hospital", "ex": "A kórház a város szélén van.", "exRu": "Больница находится на окраине города.", "level": "B1"},
+    {"hu": "gyógyszertár", "ru": "аптека", "en": "pharmacy", "ex": "A gyógyszertár a sarkon van.", "exRu": "Аптека находится на углу.", "level": "B1"},
+    {"hu": "gyógyszer", "ru": "лекарство", "en": "medicine", "ex": "Naponta háromszor kell bevenni ezt a gyógyszert.", "exRu": "Это лекарство нужно принимать три раза в день.", "level": "B1"},
+    {"hu": "recept", "ru": "рецепт (врачебный)", "en": "prescription", "ex": "Ez a gyógyszer csak recepttel kapható.", "exRu": "Это лекарство продаётся только по рецепту.", "level": "B1"},
+    {"hu": "beteg", "ru": "больной", "en": "ill, sick; patient", "ex": "Tegnap óta beteg vagyok.", "exRu": "Со вчерашнего дня я болен/больна.", "level": "B1"},
+    {"hu": "időpont", "ru": "запись, назначенное время приёма", "en": "appointment", "ex": "Szeretnék időpontot kérni a doktor úrhoz.", "exRu": "Я хотел(а) бы записаться на приём к доктору.", "level": "B1"},
+    {"hu": "panasz", "ru": "жалоба (на здоровье)", "en": "complaint, symptom reported", "ex": "Mi a panasza?", "exRu": "На что вы жалуетесь?", "level": "B1"},
+    {"hu": "tünet", "ru": "симптом", "en": "symptom", "ex": "A tünetek három napja tartanak.", "exRu": "Симптомы продолжаются три дня.", "level": "B2"},
+    {"hu": "vizsgálat", "ru": "осмотр, обследование", "en": "examination, check-up", "ex": "A vizsgálat nem fájdalmas.", "exRu": "Обследование не болезненное.", "level": "B1"},
+    {"hu": "oltás", "ru": "прививка", "en": "vaccination", "ex": "Ősszel megkapom az influenza elleni oltást.", "exRu": "Осенью я делаю прививку от гриппа.", "level": "B1"},
+    {"hu": "mentő", "ru": "скорая помощь", "en": "ambulance", "ex": "Hívjatok mentőt!", "exRu": "Вызовите скорую!", "level": "B1"},
+    {"hu": "allergia", "ru": "аллергия", "en": "allergy", "ex": "Pollenallergiám van.", "exRu": "У меня аллергия на пыльцу.", "level": "B1"},
+    {"hu": "vérnyomás", "ru": "кровяное давление", "en": "blood pressure", "ex": "Az orvos megmérte a vérnyomásomat.", "exRu": "Врач измерил мне давление.", "level": "B1"},
+    {"hu": "láz", "ru": "температура, жар", "en": "fever", "ex": "Magas lázam van.", "exRu": "У меня высокая температура.", "level": "B1"},
+    {"hu": "fejfájás", "ru": "головная боль", "en": "headache", "ex": "Gyakran van fejfájásom.", "exRu": "У меня часто болит голова.", "level": "B1"},
+    {"hu": "torokfájás", "ru": "боль в горле", "en": "sore throat", "ex": "Torokfájásom van, ezért teát iszom mézzel.", "exRu": "У меня болит горло, поэтому я пью чай с мёдом.", "level": "B1"},
+    {"hu": "fájni", "ru": "болеть (о части тела)", "en": "to hurt, to ache", "ex": "Nagyon fáj a torkom.", "exRu": "У меня очень болит горло.", "level": "B1"},
+    {"hu": "köhögni", "ru": "кашлять", "en": "to cough", "ex": "Már három napja köhögök.", "exRu": "Я кашляю уже три дня.", "level": "B1"},
+    {"hu": "megfázni", "ru": "простудиться", "en": "to catch a cold", "ex": "Megfáztam, mert nem vettem fel sapkát.", "exRu": "Я простудился/простудилась, потому что не надел(а) шапку.", "level": "B1"},
+    {"hu": "megbetegedni", "ru": "заболеть", "en": "to fall ill", "ex": "Tavaly kétszer is megbetegedtem.", "exRu": "В прошлом году я заболел(а) дважды.", "level": "B1"},
+    {"hu": "gyógyulni", "ru": "выздоравливать, заживать", "en": "to recover, to heal", "ex": "A seb lassan gyógyul.", "exRu": "Рана заживает медленно.", "level": "B2"}
+  ],
+  "phrases": [
+    {"hu": "Rosszul érzem magam, azt hiszem, megfáztam.", "ru": "Мне нехорошо, кажется, я простудился/простудилась."},
+    {"hu": "Fáj a torkom, és köhögök is.", "ru": "У меня болит горло, и я ещё кашляю."},
+    {"hu": "Szeretnék időpontot kérni a háziorvoshoz.", "ru": "Я хотел(а) бы записаться на приём к семейному врачу."},
+    {"hu": "Három napja fáj a fejem.", "ru": "У меня уже три дня болит голова."},
+    {"hu": "Az orvos gyógyszert írt fel, és pihenést javasolt.", "ru": "Врач выписал лекарство и посоветовал отдых."},
+    {"hu": "Ezt a gyógyszert naponta kétszer kell bevenni, étkezés után.", "ru": "Это лекарство нужно принимать два раза в день после еды."},
+    {"hu": "Allergiás vagyok a pollenre.", "ru": "У меня аллергия на пыльцу."},
+    {"hu": "Igyekszem rendszeresen sportolni és egészségesen enni.", "ru": "Я стараюсь регулярно заниматься спортом и питаться здорово."},
+    {"hu": "Kérem, hívjon mentőt!", "ru": "Пожалуйста, вызовите скорую!"},
+    {"hu": "Ha külföldön lennék beteg, először a biztosítómat hívnám fel.", "ru": "Если бы я заболел(а) за границей, я бы сначала позвонил(а) в свою страховую компанию."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Ritkán vagyok beteg, de ha megbetegszem, először otthon pihenek, és sok teát iszom. Ha két-három nap után sem javul az állapotom, elmegyek a háziorvoshoz. Telefonon vagy az interneten kérek időpontot.\n\nLegutóbb tavaly télen voltam orvosnál, mert nagyon megfáztam: fájt a torkom, köhögtem, és lázas voltam. Az orvos megvizsgált, és gyógyszert írt fel. Egy hétig otthon maradtam, és utána meggyógyultam. A gyógyszertárban megvettem a gyógyszert, és pontosan úgy szedtem, ahogy az orvos mondta.\n\nAzért, hogy egészséges maradjak, igyekszem rendszeresen sportolni, sok zöldséget és gyümölcsöt enni, és eleget aludni. Szerintem az egészség a legfontosabb, ezért érdemes vigyázni rá.",
+      "ru": "Я болею редко, но если заболеваю, то сначала отдыхаю дома и пью много чая. Если через два-три дня состояние не улучшается, иду к семейному врачу. На приём я записываюсь по телефону или через интернет.\n\nВ последний раз я был(а) у врача прошлой зимой, потому что сильно простудился(лась): болело горло, я кашлял(а) и у меня была температура. Врач меня осмотрел и выписал лекарство. Неделю я оставался(лась) дома, а потом выздоровел(а). Лекарство я купил(а) в аптеке и принимал(а) точно так, как сказал врач.\n\nЧтобы оставаться здоровым(ой), я стараюсь регулярно заниматься спортом, есть много овощей и фруктов и высыпаться. По-моему, здоровье — самое важное, поэтому о нём стоит заботиться.",
+      "outline": [
+        {"hu": "ritkán vagyok beteg", "ru": "болею редко"},
+        {"hu": "otthon pihenek, teát iszom", "ru": "отдыхаю дома, пью чай"},
+        {"hu": "háziorvos, időpont", "ru": "семейный врач, запись"},
+        {"hu": "legutóbb: megfázás télen", "ru": "в последний раз: простуда зимой"},
+        {"hu": "az orvos gyógyszert írt fel", "ru": "врач выписал лекарство"},
+        {"hu": "gyógyszertár, meggyógyultam", "ru": "аптека, выздоровел(а)"},
+        {"hu": "sport, étrend, alvás", "ru": "спорт, питание, сон"},
+        {"hu": "az egészség a legfontosabb", "ru": "здоровье — самое важное"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a legtöbb ember nem vigyáz eléggé az egészségére. Amíg nincs komoly baj, nem megyünk orvoshoz, és csak akkor kezdünk el sportolni vagy egészségesen enni, amikor már fájdalmat érzünk. Pedig a megelőzés sokkal olcsóbb és kellemesebb, mint a gyógyítás. Én is tudom, hogy többet kellene mozognom, de a munka miatt gyakran nincs elég időm. Ugyanakkor igyekszem évente elmenni szűrővizsgálatra.\n\nA természetes gyógymódokról az a véleményem, hogy kisebb bajokra, például megfázásra, jól használhatók a házi praktikák: a tea, a méz vagy a pihenés. Komoly betegségeknél viszont nem szabad kizárólag ezekre hagyatkozni, mert a gyógyszerek hatását tudományos vizsgálatok igazolják. Úgy gondolom, hogy a kettő nem zárja ki egymást, de mindig érdemes orvossal egyeztetni.\n\nHa külföldön hirtelen rosszul lennék, először segítséget kérnék valakitől a közelben, és mentőt hívnék. Ha lenne időm, felhívnám a biztosítómat is, mert az utazási biztosítás általában fedezi a költségeket. Fontos lenne, hogy meg tudjam magyarázni, mi a bajom, ezért érdemes megtanulni az alapvető szavakat az adott nyelven. Szerintem ez is a felkészülés része: aki felelősen gondolkodik az egészségéről, az előre megtervezi, mit kell tennie, ha baj van.",
+      "ru": "По-моему, большинство людей недостаточно заботятся о своём здоровье. Пока нет серьёзной проблемы, мы не идём к врачу и начинаем заниматься спортом или правильно питаться, только когда уже чувствуем боль. А ведь профилактика намного дешевле и приятнее, чем лечение. Я и сам(а) знаю, что должен(на) больше двигаться, но из-за работы часто не хватает времени. Тем не менее я стараюсь раз в год проходить профилактическое обследование.\n\nО натуральных средствах я думаю, что при небольших недомоганиях, например простуде, хорошо подходят домашние способы: чай, мёд или покой. Но при серьёзных болезнях нельзя полагаться только на них, потому что действие лекарств подтверждено научными исследованиями. Я считаю, что одно другое не исключает, но всегда стоит посоветоваться с врачом.\n\nЕсли бы мне внезапно стало плохо за границей, я сначала попросил(а) бы помощи у кого-нибудь рядом и вызвал(а) бы скорую. Если бы было время, я позвонил(а) бы и в свою страховую компанию, потому что туристическая страховка обычно покрывает расходы. Важно, чтобы я мог(ла) объяснить, что со мной, поэтому стоит выучить основные слова на языке страны. По-моему, это тоже часть подготовки: кто ответственно относится к своему здоровью, тот заранее продумывает, что делать, если случится беда.",
+      "outline": [
+        {"hu": "nem vigyázunk eléggé", "ru": "мы недостаточно заботимся"},
+        {"hu": "megelőzés olcsóbb a gyógyításnál", "ru": "профилактика дешевле лечения"},
+        {"hu": "én: kevés mozgás, szűrővizsgálat", "ru": "я: мало движения, обследование"},
+        {"hu": "természetes gyógymódok: tea, méz", "ru": "натуральные средства: чай, мёд"},
+        {"hu": "gyógyszer: tudományosan bizonyított", "ru": "лекарства: научно доказаны"},
+        {"hu": "külföldön rosszullét: mentő", "ru": "плохо за границей: скорая"},
+        {"hu": "biztosító, költségek", "ru": "страховая, расходы"},
+        {"hu": "alapszavak, felkészülés", "ru": "базовые слова, подготовка"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Части тела с «fáj» ставьте в притяжательной форме: «fáj a fejem», «fáj a torkom», «fáj a hasam».",
+      "Для визита к врачу выучите цепочку: panasz, vizsgálat, gyógyszer, javaslat (совет).",
+      "На вопрос о ситуации за границей говорите условным наклонением: «mentőt hívnék», «felhívnám a biztosítót»."
+    ],
+    "en": [
+      "With fáj put the body part in the possessive: fáj a fejem, fáj a torkom, fáj a hasam.",
+      "For a doctor visit learn the chain: panasz, vizsgálat, gyógyszer, javaslat (advice).",
+      "For the situation abroad use the conditional: mentőt hívnék, felhívnám a biztosítót."
+    ]
+  }
+}

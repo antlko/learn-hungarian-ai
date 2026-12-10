@@ -1,0 +1,1012 @@
+{
+ "code": "hungary",
+ "order": 6,
+ "title": {
+  "hu": "Európa és Magyarország a mindennapokban",
+  "ru": "Европа и Венгрия в повседневной жизни",
+  "en": "Europe and Hungary in everyday life"
+ },
+ "summary": {
+  "ru": "Тема 6 пособия: общие данные о Венгрии (площадь, население, соседи, озёра, реки, нацменьшинства), 19 вармедье, Будапешт и его достопримечательности, хунгарикумы, христианство (конфессии, праздники, святые) и Венгрия в Европейском союзе (вступление 2004, Шенген 2007, институции, 27 государств). Это самый «фактологический» раздел: нужно помнить числа и списки точно как в пособии.",
+  "en": "Guide topic 6: general facts about Hungary (area, population, neighbours, lakes, rivers, nationalities), the 19 counties, Budapest and its sights, hungarikums, Christianity (denominations, feasts, saints) and Hungary in the European Union (accession 2004, Schengen 2007, institutions, 27 member states). This is the most fact-heavy section: remember the numbers and lists exactly as the guide gives them."
+ },
+ "facts": [
+  {
+   "hu": "Magyarország államformája köztársaság.",
+   "ru": "Форма государства Венгрии — республика."
+  },
+  {
+   "hu": "Magyarország területe 93 ezer km2, népessége 9,6 millió fő.",
+   "ru": "Площадь Венгрии — 93 тыс. км², население — 9,6 млн человек."
+  },
+  {
+   "hu": "Magyarország fővárosa Budapest.",
+   "ru": "Столица Венгрии — Будапешт."
+  },
+  {
+   "hu": "Tájegységei: Alföld, Alpokalja, Dunántúli-dombság, Dunántúli-középhegység, Északi-középhegység, Kisalföld.",
+   "ru": "Регионы: Альфёльд, Альпокалья, Задунайская холмистая область, Задунайское среднегорье, Северное среднегорье, Кишальфёльд."
+  },
+  {
+   "hu": "Legnagyobb tavai: Balaton, Fertő tó, Velencei-tó.",
+   "ru": "Крупнейшие озёра: Балатон, Ферте, Веленце."
+  },
+  {
+   "hu": "Legnagyobb folyói: Duna, Tisza, Dráva, Rába.",
+   "ru": "Крупнейшие реки: Дунай, Тиса, Драва, Раба."
+  },
+  {
+   "hu": "Szomszédos országok: Szlovákia, Ukrajna, Románia, Szerbia, Horvátország, Szlovénia, Ausztria.",
+   "ru": "Соседние страны: Словакия, Украина, Румыния, Сербия, Хорватия, Словения, Австрия."
+  },
+  {
+   "hu": "Pénzneme a forint, hivatalos nyelve a magyar.",
+   "ru": "Валюта — форинт, официальный язык — венгерский."
+  },
+  {
+   "hu": "Nemzetiségei: bolgár, görög, horvát, lengyel, német, örmény, roma, román, ruszin, szerb, szlovák, szlovén és ukrán.",
+   "ru": "Национальности: болгарская, греческая, хорватская, польская, немецкая, армянская, ромская, румынская, русинская, сербская, словацкая, словенская, украинская."
+  },
+  {
+   "hu": "Magyarországnak tizenkilenc vármegyéje van.",
+   "ru": "В Венгрии девятнадцать вармедье (комитатов)."
+  },
+  {
+   "hu": "Vármegyék: Baranya, Borsod-Abaúj-Zemplén, Bács-Kiskun, Békés, Csongrád-Csanád, Fejér.",
+   "ru": "Вармедье: Баранья, Боршод-Абауй-Земплен, Бач-Кишкун, Бекеш, Чонград-Чанад, Фейер."
+  },
+  {
+   "hu": "Vármegyék: Győr-Moson-Sopron, Hajdú-Bihar, Heves, Jász-Nagykun-Szolnok, Komárom-Esztergom, Nógrád.",
+   "ru": "Вармедье: Дьёр-Мошон-Шопрон, Хайду-Бихар, Хевеш, Яс-Надькун-Сольнок, Комаром-Эстергом, Ноград."
+  },
+  {
+   "hu": "Vármegyék: Pest, Somogy, Szabolcs-Szatmár-Bereg, Tolna, Vas, Veszprém, Zala.",
+   "ru": "Вармедье: Пешт, Шомодь, Сабольч-Сатмар-Берег, Толна, Вас, Вешпрем, Зала."
+  },
+  {
+   "hu": "Budapest 1873. november 17-én jött létre Pest, Buda és Óbuda egyesítésével.",
+   "ru": "Будапешт образован 17 ноября 1873 года объединением Пешта, Буды и Обуды."
+  },
+  {
+   "hu": "Pest a Duna bal partján fekszik, Buda és Óbuda a jobb partján.",
+   "ru": "Пешт лежит на левом берегу Дуная, Буда и Обуда — на правом."
+  },
+  {
+   "hu": "Budapestnek 1994 óta 23 kerülete van.",
+   "ru": "В Будапеште с 1994 года 23 района."
+  },
+  {
+   "hu": "Nevezetességei: Budavári Palota, Citadella, Gellért Gyógyfürdő, Halászbástya, Hősök tere.",
+   "ru": "Достопримечательности: Будайский дворец, Цитадель, купальни Геллерт, Рыбацкий бастион, площадь Героев."
+  },
+  {
+   "hu": "Nevezetességei: Magyar Nemzeti Múzeum, Magyar Zene Háza, Magyar Állami Operaház, Mátyás-templom.",
+   "ru": "Достопримечательности: Национальный музей, Дом венгерской музыки, Государственная опера, церковь Матьяша."
+  },
+  {
+   "hu": "Nevezetességei: Parlament, Szent István Bazilika, Széchenyi Lánchíd, Szépművészeti Múzeum, Vajdahunyad vára.",
+   "ru": "Достопримечательности: Парламент, базилика Св. Иштвана, Цепной мост Сечени, Музей изобразительных искусств, замок Вайдахуняд."
+  },
+  {
+   "hu": "Hungarikum: tipikusan magyar vonatkozású alkotás, tárgy vagy szokás, más népre nem jellemző.",
+   "ru": "Хунгарикум — типично венгерское творение, предмет или обычай, не свойственный другим народам."
+  },
+  {
+   "hu": "A „hungarikum” szó Magyarország latin nevéből (Hungária) ered.",
+   "ru": "Слово «hungarikum» происходит от латинского названия Венгрии (Hungária)."
+  },
+  {
+   "hu": "Ételek: gulyásleves, bajai és tiszai halászlé, dobostorta, Pick téliszalámi.",
+   "ru": "Блюда: гуляш-суп, рыбный суп (халасле) из Байи и с Тисы, торт Добош, зимняя салями «Пик»."
+  },
+  {
+   "hu": "Alapanyagok: makói hagyma, kalocsai és szegedi őrölt fűszerpaprika.",
+   "ru": "Продукты: лук из Мако, молотая паприка из Калочи и Сегеда."
+  },
+  {
+   "hu": "Italok: magyar borok (tokaji aszú, egri bikavér) és pálinkák.",
+   "ru": "Напитки: венгерские вина (токайское асу, эгерский бикавер) и палинка."
+  },
+  {
+   "hu": "Kulturális örökség: mohácsi busójárás, Pannonhalmi Bencés Főapátság, Hollókő, Füredi Anna-bál.",
+   "ru": "Культурное наследие: мохачский бушояраш, Паннонхальмское бенедиктинское аббатство, Холлокё, бал Анны в Балатонфюреде."
+  },
+  {
+   "hu": "Állatok: szürke szarvasmarha, magyar pásztorkutyák (puli, komondor, kuvasz), vadászkutyák (magyar vizsla, erdélyi kopó).",
+   "ru": "Животные: серый скот, пастушьи собаки (пули, комондор, кувас), охотничьи (венгерская выжла, эрдейский копо)."
+  },
+  {
+   "hu": "Nép- és iparművészet: halasi csipke, matyó népművészet, hollóházi és Zsolnay-porcelán.",
+   "ru": "Народное искусство: халашское кружево, матьо, фарфор Холлохаза и Жолнаи."
+  },
+  {
+   "hu": "Legrégibb és legjelentősebb felekezetek: katolikus (latin és görög), református és evangélikus egyház.",
+   "ru": "Старейшие и важнейшие конфессии: католическая (латинская и греческая), реформатская, евангелическая церковь."
+  },
+  {
+   "hu": "Karácsonykor (december 24-26.) a keresztények Jézus születését ünneplik.",
+   "ru": "На Рождество (24–26 декабря) христиане празднуют рождение Иисуса."
+  },
+  {
+   "hu": "Húsvétkor Jézus kereszthalálára emlékezünk és feltámadását ünnepeljük.",
+   "ru": "На Пасху вспоминают распятие Иисуса и празднуют его воскресение."
+  },
+  {
+   "hu": "Augusztus 20-án Szent Jobb-körmenet a király ereklyéjével, majd esti tűzijáték.",
+   "ru": "20 августа — шествие со Святой десницей (реликвия короля), вечером фейерверк."
+  },
+  {
+   "hu": "Szentek és boldogok: Szent István, Szent László, Szent Imre, Szent Gellért, Árpád-házi Szent Margit és Szent Erzsébet.",
+   "ru": "Святые и блаженные: Иштван, Ласло, Имре, Геллерт, Маргит и Эржебет из дома Арпадов."
+  },
+  {
+   "hu": "Magyarország 2004. május 1-jén csatlakozott az Európai Unióhoz.",
+   "ru": "Венгрия вступила в Европейский союз 1 мая 2004 года."
+  },
+  {
+   "hu": "Az Európai Unióban 450 millió polgár él.",
+   "ru": "В Европейском союзе живёт 450 млн граждан."
+  },
+  {
+   "hu": "Magyarország 2007-ben csatlakozott a schengeni övezethez, amely a határok szabad átjárhatóságát biztosítja.",
+   "ru": "Венгрия присоединилась к Шенгену в 2007 году; зона обеспечивает свободный проезд границ."
+  },
+  {
+   "hu": "Az Unió központja Brüsszel; legfontosabb intézményei az Európai Bizottság, a Tanács, az Európai Parlament és az Európai Tanács.",
+   "ru": "Центр Союза — Брюссель; главные институты: Еврокомиссия, Совет, Европарламент, Европейский совет."
+  },
+  {
+   "hu": "Az európai uniós parlamenti választásokat ötévente tartják.",
+   "ru": "Выборы в Европарламент проходят раз в пять лет."
+  },
+  {
+   "hu": "Magyarország 21 fővel képviselteti magát az Európai Parlamentben.",
+   "ru": "Венгрию в Европарламенте представляют 21 человек."
+  },
+  {
+   "hu": "Az Európai Unió 27 tagállama: Ausztria, Belgium, Bulgária, Ciprus, Csehország, Dánia, Észtország, Finnország, Franciaország, Görögország, Hollandia, Horvátország, Írország, Lengyelország.",
+   "ru": "27 государств-членов ЕС (1): Австрия, Бельгия, Болгария, Кипр, Чехия, Дания, Эстония, Финляндия, Франция, Греция, Нидерланды, Хорватия, Ирландия, Польша."
+  },
+  {
+   "hu": "Tagállamok továbbá: Lettország, Litvánia, Luxemburg, Magyarország, Málta, Németország, Olaszország, Portugália, Románia, Spanyolország, Svédország, Szlovákia, Szlovénia.",
+   "ru": "Государства-члены (2): Латвия, Литва, Люксембург, Венгрия, Мальта, Германия, Италия, Португалия, Румыния, Испания, Швеция, Словакия, Словения."
+  }
+ ],
+ "terms": [
+  {
+   "hu": "Baranya",
+   "ru": "вармедье Венгрии: Баранья (одно из 19)"
+  },
+  {
+   "hu": "Borsod-Abaúj-Zemplén",
+   "ru": "вармедье Венгрии: Боршод-Абауй-Земплен (одно из 19)"
+  },
+  {
+   "hu": "Bács-Kiskun",
+   "ru": "вармедье Венгрии: Бач-Кишкун (одно из 19)"
+  },
+  {
+   "hu": "Békés",
+   "ru": "вармедье Венгрии: Бекеш (одно из 19)"
+  },
+  {
+   "hu": "Csongrád-Csanád",
+   "ru": "вармедье Венгрии: Чонград-Чанад (одно из 19)"
+  },
+  {
+   "hu": "Fejér",
+   "ru": "вармедье Венгрии: Фейер (одно из 19)"
+  },
+  {
+   "hu": "Győr-Moson-Sopron",
+   "ru": "вармедье Венгрии: Дьёр-Мошон-Шопрон (одно из 19)"
+  },
+  {
+   "hu": "Hajdú-Bihar",
+   "ru": "вармедье Венгрии: Хайду-Бихар (одно из 19)"
+  },
+  {
+   "hu": "Heves",
+   "ru": "вармедье Венгрии: Хевеш (одно из 19)"
+  },
+  {
+   "hu": "Jász-Nagykun-Szolnok",
+   "ru": "вармедье Венгрии: Яс-Надькун-Сольнок (одно из 19)"
+  },
+  {
+   "hu": "Komárom-Esztergom",
+   "ru": "вармедье Венгрии: Комаром-Эстергом (одно из 19)"
+  },
+  {
+   "hu": "Nógrád",
+   "ru": "вармедье Венгрии: Ноград (одно из 19)"
+  },
+  {
+   "hu": "Pest",
+   "ru": "вармедье Венгрии: Пешт (одно из 19)"
+  },
+  {
+   "hu": "Somogy",
+   "ru": "вармедье Венгрии: Шомодь (одно из 19)"
+  },
+  {
+   "hu": "Szabolcs-Szatmár-Bereg",
+   "ru": "вармедье Венгрии: Сабольч-Сатмар-Берег (одно из 19)"
+  },
+  {
+   "hu": "Tolna",
+   "ru": "вармедье Венгрии: Толна (одно из 19)"
+  },
+  {
+   "hu": "Vas",
+   "ru": "вармедье Венгрии: Вас (одно из 19)"
+  },
+  {
+   "hu": "Veszprém",
+   "ru": "вармедье Венгрии: Вешпрем (одно из 19)"
+  },
+  {
+   "hu": "Zala",
+   "ru": "вармедье Венгрии: Зала (одно из 19)"
+  },
+  {
+   "hu": "Szomszédos országok",
+   "ru": "соседи: Словакия, Украина, Румыния, Сербия, Хорватия, Словения, Австрия (7 стран)"
+  },
+  {
+   "hu": "Budapest",
+   "ru": "столица; с 1873 г. (Пешт + Буда + Обуда), с 1994 г. 23 района"
+  },
+  {
+   "hu": "Budavári Palota",
+   "ru": "Будайский дворец — достопримечательность Будапешта"
+  },
+  {
+   "hu": "Halászbástya",
+   "ru": "Рыбацкий бастион — достопримечательность Будапешта"
+  },
+  {
+   "hu": "Hősök tere",
+   "ru": "площадь Героев — достопримечательность Будапешта"
+  },
+  {
+   "hu": "Magyar Állami Operaház",
+   "ru": "Венгерская государственная опера — достопримечательность Будапешта"
+  },
+  {
+   "hu": "Parlament",
+   "ru": "здание Парламента — достопримечательность Будапешта"
+  },
+  {
+   "hu": "Szent István Bazilika",
+   "ru": "базилика Св. Иштвана в Будапеште"
+  },
+  {
+   "hu": "Széchenyi Lánchíd",
+   "ru": "Цепной мост Сечени, соединяет Буду и Пешт"
+  },
+  {
+   "hu": "Vajdahunyad vára",
+   "ru": "замок Вайдахуняд (построен 1902–1908), Будапешт"
+  },
+  {
+   "hu": "Gellért Gyógyfürdő",
+   "ru": "купальни Геллерт — достопримечательность Будапешта"
+  },
+  {
+   "hu": "hungarikum",
+   "ru": "хунгарикум — типично венгерское, чего нет у других народов"
+  },
+  {
+   "hu": "tokaji aszú, egri bikavér",
+   "ru": "токайское асу и эгерский бикавер — венгерские вина-хунгарикумы"
+  },
+  {
+   "hu": "mohácsi busójárás",
+   "ru": "мохачский бушояраш — хунгарикум, культурное наследие"
+  },
+  {
+   "hu": "Hollókő",
+   "ru": "Холлокё — хунгарикум, культурное наследие"
+  },
+  {
+   "hu": "puli, komondor, kuvasz",
+   "ru": "венгерские пастушьи собаки — хунгарикум"
+  },
+  {
+   "hu": "Zsolnay-porcelán",
+   "ru": "фарфор Жолнаи — хунгарикум (народное и прикладное искусство)"
+  },
+  {
+   "hu": "Szent Jobb-körmenet",
+   "ru": "шествие со Святой десницей 20 августа"
+  },
+  {
+   "hu": "schengeni övezet",
+   "ru": "Шенгенская зона — свободный проезд границ; Венгрия с 2007 г."
+  },
+  {
+   "hu": "Brüsszel",
+   "ru": "Брюссель — центр Европейского союза"
+  }
+ ],
+ "timeline": [],
+ "quiz": [
+  {
+   "q": {
+    "hu": "Mi Magyarország államformája?",
+    "ru": "Какова форма государства Венгрии?"
+   },
+   "options": [
+    {
+     "hu": "királyság",
+     "ru": "королевство"
+    },
+    {
+     "hu": "hercegség",
+     "ru": "герцогство"
+    },
+    {
+     "hu": "köztársaság",
+     "ru": "республика"
+    },
+    {
+     "hu": "császárság",
+     "ru": "империя"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Венгрия — республика."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mekkora Magyarország területe?",
+    "ru": "Какова площадь Венгрии?"
+   },
+   "options": [
+    {
+     "hu": "93 ezer km2",
+     "ru": "93 ezer km2"
+    },
+    {
+     "hu": "73 ezer km2",
+     "ru": "73 ezer km2"
+    },
+    {
+     "hu": "83 ezer km2",
+     "ru": "83 ezer km2"
+    },
+    {
+     "hu": "103 ezer km2",
+     "ru": "103 ezer km2"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "Площадь — 93 тыс. км²."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik felekezet tartozik Magyarország legrégibb és legjelentősebb felekezetei közé?",
+    "ru": "Какая конфессия входит в число старейших и важнейших в Венгрии?"
+   },
+   "options": [
+    {
+     "hu": "Magyarországi Baptista Egyház",
+     "ru": "Баптистская церковь"
+    },
+    {
+     "hu": "Magyarországi Unitárius Egyház",
+     "ru": "Унитарианская церковь"
+    },
+    {
+     "hu": "Magyarországi Metodista Egyház",
+     "ru": "Методистская церковь"
+    },
+    {
+     "hu": "Magyarországi Református Egyház",
+     "ru": "Реформатская церковь Венгрии"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "Названы три: католическая (латинская и греческая), реформатская, евангелическая."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik ország NEM szomszédos Magyarországgal?",
+    "ru": "Какая страна НЕ граничит с Венгрией?"
+   },
+   "options": [
+    {
+     "hu": "Ausztria",
+     "ru": "Австрия"
+    },
+    {
+     "hu": "Lengyelország",
+     "ru": "Польша"
+    },
+    {
+     "hu": "Szlovénia",
+     "ru": "Словения"
+    },
+    {
+     "hu": "Románia",
+     "ru": "Румыния"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "Соседи: Словакия, Украина, Румыния, Сербия, Хорватия, Словения, Австрия; Польши среди них нет."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik folyó van Magyarország legnagyobb folyói között?",
+    "ru": "Какая река входит в число крупнейших рек Венгрии?"
+   },
+   "options": [
+    {
+     "hu": "Maros",
+     "ru": "Мареш"
+    },
+    {
+     "hu": "Rába",
+     "ru": "Раба"
+    },
+    {
+     "hu": "Körös",
+     "ru": "Кёрёш"
+    },
+    {
+     "hu": "Hernád",
+     "ru": "Гернад"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "Крупнейшие реки: Дунай, Тиса, Драва, Раба."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik nemzetiség szerepel Magyarország nemzetiségei között?",
+    "ru": "Какая национальность входит в число национальностей Венгрии по пособию?"
+   },
+   "options": [
+    {
+     "hu": "cseh",
+     "ru": "чешская"
+    },
+    {
+     "hu": "finn",
+     "ru": "финская"
+    },
+    {
+     "hu": "olasz",
+     "ru": "итальянская"
+    },
+    {
+     "hu": "ruszin",
+     "ru": "русинская"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "В списке 13 национальностей, среди них русинская."
+   }
+  },
+  {
+   "q": {
+    "hu": "Hány vármegyéje van Magyarországnak?",
+    "ru": "Сколько вармедье в Венгрии?"
+   },
+   "options": [
+    {
+     "hu": "tizenkilenc",
+     "ru": "девятнадцать"
+    },
+    {
+     "hu": "tizenhét",
+     "ru": "семнадцать"
+    },
+    {
+     "hu": "huszonhárom",
+     "ru": "двадцать три"
+    },
+    {
+     "hu": "huszonegy",
+     "ru": "двадцать одно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "19 вармедье (23 — число районов Будапешта)."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik szerepel Magyarország vármegyéi között?",
+    "ru": "Что из перечисленного — вармедье Венгрии?"
+   },
+   "options": [
+    {
+     "hu": "Pozsony",
+     "ru": "Pozsony"
+    },
+    {
+     "hu": "Esztergom",
+     "ru": "Esztergom"
+    },
+    {
+     "hu": "Csongrád-Csanád",
+     "ru": "Csongrád-Csanád"
+    },
+    {
+     "hu": "Székesfehérvár",
+     "ru": "Székesfehérvár"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Pozsony, Esztergom, Székesfehérvár — города (бывшие места коронации), а не вармедье."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mikor jött létre Budapest?",
+    "ru": "Когда был образован Будапешт?"
+   },
+   "options": [
+    {
+     "hu": "1867. november 17-én",
+     "ru": "17 ноября 1867 года"
+    },
+    {
+     "hu": "1848. november 17-én",
+     "ru": "17 ноября 1848 года"
+    },
+    {
+     "hu": "1994. november 17-én",
+     "ru": "17 ноября 1994 года"
+    },
+    {
+     "hu": "1873. november 17-én",
+     "ru": "17 ноября 1873 года"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "Будапешт — 17 ноября 1873 года; 1994 — год, с которого в нём 23 района."
+   }
+  },
+  {
+   "q": {
+    "hu": "Hány kerülete van Budapestnek 1994 óta?",
+    "ru": "Сколько районов в Будапеште с 1994 года?"
+   },
+   "options": [
+    {
+     "hu": "19",
+     "ru": "19"
+    },
+    {
+     "hu": "21",
+     "ru": "21"
+    },
+    {
+     "hu": "23",
+     "ru": "23"
+    },
+    {
+     "hu": "25",
+     "ru": "25"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "23 района (19 — число вармедье)."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mely városok egyesítésével jött létre Budapest?",
+    "ru": "Из каких городов образовался Будапешт?"
+   },
+   "options": [
+    {
+     "hu": "Pest, Buda és Esztergom",
+     "ru": "Пешт, Буда и Эстергом"
+    },
+    {
+     "hu": "Pest, Buda és Óbuda",
+     "ru": "Пешт, Буда и Обуда"
+    },
+    {
+     "hu": "Pest, Pozsony és Óbuda",
+     "ru": "Пешт, Пожонь и Обуда"
+    },
+    {
+     "hu": "Buda, Óbuda és Székesfehérvár",
+     "ru": "Буда, Обуда и Секешфехервар"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "Три города: Пешт (левый берег Дуная), Буда и Обуда (правый)."
+   }
+  },
+  {
+   "q": {
+    "hu": "A Duna melyik partján fekszik Pest?",
+    "ru": "На каком берегу Дуная лежит Пешт?"
+   },
+   "options": [
+    {
+     "hu": "a bal partján",
+     "ru": "на левом берегу"
+    },
+    {
+     "hu": "a jobb partján",
+     "ru": "на правом берегу"
+    },
+    {
+     "hu": "a Tisza partján",
+     "ru": "на берегу Тисы"
+    },
+    {
+     "hu": "a Balaton partján",
+     "ru": "на берегу Балатона"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "Пешт — левый берег, Буда и Обуда — правый."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik NEM szerepel Budapest főbb nevezetességei között?",
+    "ru": "Что НЕ входит в число главных достопримечательностей Будапешта по пособию?"
+   },
+   "options": [
+    {
+     "hu": "Debreceni Református Nagytemplom",
+     "ru": "Дебреценская реформатская Большая церковь"
+    },
+    {
+     "hu": "Halászbástya",
+     "ru": "Рыбацкий бастион"
+    },
+    {
+     "hu": "Hősök tere",
+     "ru": "площадь Героев"
+    },
+    {
+     "hu": "Parlament",
+     "ru": "Парламент"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "Дебреценская церковь упомянута в разделе о христианстве, а не среди достопримечательностей Будапешта."
+   }
+  },
+  {
+   "q": {
+    "hu": "Honnan ered a „hungarikum” szó?",
+    "ru": "От чего происходит слово «hungarikum»?"
+   },
+   "options": [
+    {
+     "hu": "a hunok nevéből",
+     "ru": "от названия гуннов"
+    },
+    {
+     "hu": "Szent István király nevéből",
+     "ru": "от имени короля Св. Иштвана"
+    },
+    {
+     "hu": "Magyarország latin nevéből (Hungária)",
+     "ru": "от латинского названия Венгрии (Hungária)"
+    },
+    {
+     "hu": "Budapest régi nevéből",
+     "ru": "от старого названия Будапешта"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Слово происходит от латинского Hungária."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik étel hungarikum?",
+    "ru": "Какое блюдо — хунгарикум по пособию?"
+   },
+   "options": [
+    {
+     "hu": "lángos",
+     "ru": "лангош"
+    },
+    {
+     "hu": "dobostorta",
+     "ru": "торт Добош"
+    },
+    {
+     "hu": "rántott hús",
+     "ru": "шницель"
+    },
+    {
+     "hu": "túrós csusza",
+     "ru": "турош чуса"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "В списке блюд: гуляш-суп, рыбный суп, торт Добош, салями «Пик»."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik két bor a magyar hungarikumok között?",
+    "ru": "Какие два вина названы среди хунгарикумов?"
+   },
+   "options": [
+    {
+     "hu": "tokaji szamorodni és egri leányka",
+     "ru": "токайское самородни и эгерская леанька"
+    },
+    {
+     "hu": "villányi kékfrankos és szekszárdi bikavér",
+     "ru": "виллаи кекфранкош и сексардский бикавер"
+    },
+    {
+     "hu": "badacsonyi szürkebarát és soproni kékfrankos",
+     "ru": "бадачоньский сюркебарат и шопронский кекфранкош"
+    },
+    {
+     "hu": "tokaji aszú és egri bikavér",
+     "ru": "токайское асу и эгерский бикавер"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "Вина-хунгарикумы: tokaji aszú и egri bikavér."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik kutyafajta magyar pásztorkutya?",
+    "ru": "Какая порода — венгерская пастушья собака?"
+   },
+   "options": [
+    {
+     "hu": "magyar vizsla",
+     "ru": "венгерская выжла"
+    },
+    {
+     "hu": "komondor",
+     "ru": "комондор"
+    },
+    {
+     "hu": "erdélyi kopó",
+     "ru": "эрдейский копо"
+    },
+    {
+     "hu": "szürke szarvasmarha",
+     "ru": "серый скот (не собака)"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "Пастушьи: puli, komondor, kuvasz; выжла и копо — охотничьи."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik kategóriába tartozik a mohácsi busójárás?",
+    "ru": "В какую категорию хунгарикумов входит мохачский бушояраш?"
+   },
+   "options": [
+    {
+     "hu": "kulturális örökség",
+     "ru": "культурное наследие"
+    },
+    {
+     "hu": "italok",
+     "ru": "напитки"
+    },
+    {
+     "hu": "nép- és iparművészet",
+     "ru": "народное и прикладное искусство"
+    },
+    {
+     "hu": "állatok",
+     "ru": "животные"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "Busójárás, Pannonhalma, Hollókő, Anna-bál — культурное наследие."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mi történik augusztus 20-án Szent István király ünnepén?",
+    "ru": "Что происходит 20 августа в день Св. Иштвана?"
+   },
+   "options": [
+    {
+     "hu": "déli harangszó Nándorfehérvár emlékére",
+     "ru": "полуденный звон в память о Нандорфехерваре"
+    },
+    {
+     "hu": "koszorúzás az aradi vértanúk emlékére",
+     "ru": "возложение венков в память арадских мучеников"
+    },
+    {
+     "hu": "kokárda-felvonulás a Pilvax kávéháztól",
+     "ru": "шествие с кокардами от кафе Пилвакс"
+    },
+    {
+     "hu": "Szent Jobb-körmenet és esti tűzijáték",
+     "ru": "шествие со Святой десницей и вечерний фейерверк"
+    }
+   ],
+   "answer": 3,
+   "explain": {
+    "ru": "20 августа: Szent Jobb-körmenet с реликвией короля, потом вечерний фейерверк."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mikor csatlakozott Magyarország az Európai Unióhoz?",
+    "ru": "Когда Венгрия вступила в Европейский союз?"
+   },
+   "options": [
+    {
+     "hu": "2007. május 1-jén",
+     "ru": "1 мая 2007 года"
+    },
+    {
+     "hu": "2004. május 1-jén",
+     "ru": "1 мая 2004 года"
+    },
+    {
+     "hu": "1999. május 1-jén",
+     "ru": "1 мая 1999 года"
+    },
+    {
+     "hu": "2004. október 23-án",
+     "ru": "23 октября 2004 года"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "В ЕС — 1 мая 2004; в Шенген — 2007."
+   }
+  },
+  {
+   "q": {
+    "hu": "Melyik évben csatlakozott Magyarország a schengeni övezethez?",
+    "ru": "В каком году Венгрия присоединилась к Шенгену?"
+   },
+   "options": [
+    {
+     "hu": "2004",
+     "ru": "2004"
+    },
+    {
+     "hu": "2010",
+     "ru": "2010"
+    },
+    {
+     "hu": "2007",
+     "ru": "2007"
+    },
+    {
+     "hu": "1990",
+     "ru": "1990"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Шенген — 2007, ЕС — 2004."
+   }
+  },
+  {
+   "q": {
+    "hu": "Mi az Európai Unió központja?",
+    "ru": "Какой город — центр Европейского союза?"
+   },
+   "options": [
+    {
+     "hu": "Bécs",
+     "ru": "Вена"
+    },
+    {
+     "hu": "Párizs",
+     "ru": "Париж"
+    },
+    {
+     "hu": "Brüsszel",
+     "ru": "Брюссель"
+    },
+    {
+     "hu": "Budapest",
+     "ru": "Будапешт"
+    }
+   ],
+   "answer": 2,
+   "explain": {
+    "ru": "Центр ЕС — Брюссель."
+   }
+  },
+  {
+   "q": {
+    "hu": "Hány fővel képviselteti magát Magyarország az Európai Parlamentben?",
+    "ru": "Сколько представителей у Венгрии в Европарламенте?"
+   },
+   "options": [
+    {
+     "hu": "21",
+     "ru": "21"
+    },
+    {
+     "hu": "14",
+     "ru": "14"
+    },
+    {
+     "hu": "27",
+     "ru": "27"
+    },
+    {
+     "hu": "199",
+     "ru": "199"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "ru": "21 человек (27 — число стран ЕС, 199 — депутатов венгерского Государственного собрания)."
+   }
+  },
+  {
+   "q": {
+    "hu": "Milyen gyakran tartják az európai uniós parlamenti választásokat?",
+    "ru": "Как часто проходят выборы в Европарламент?"
+   },
+   "options": [
+    {
+     "hu": "négyévente",
+     "ru": "раз в четыре года"
+    },
+    {
+     "hu": "ötévente",
+     "ru": "раз в пять лет"
+    },
+    {
+     "hu": "háromévente",
+     "ru": "раз в три года"
+    },
+    {
+     "hu": "hatévente",
+     "ru": "раз в шесть лет"
+    }
+   ],
+   "answer": 1,
+   "explain": {
+    "ru": "Выборы в Европарламент — раз в пять лет (венгерский парламент — на 4 года)."
+   }
+  }
+ ],
+ "mnemonics": [
+  "Числа: 93 тыс. км², 9,6 млн, 19 вармедье, 23 района, 21 евродепутат, 27 стран ЕС, 450 млн.",
+  "ЕС 2004 → Шенген 2007: «четыре — потом семь»."
+ ]
+}

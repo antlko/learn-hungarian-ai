@@ -24,6 +24,7 @@ export type ReviewOrder = 'due' | 'random' | 'fresh'
 
 const SIZE_KEY = 'tanulom.review.setSize'
 const ORDER_KEY = 'tanulom.review.order'
+const PLAIN_KEY = 'tanulom.review.plainForms'
 
 function readSize(): SetSize {
   try {
@@ -46,6 +47,28 @@ function readOrder(): ReviewOrder {
 /** Module-level and reactive, so the review store and Today read one value. */
 export const setSize = ref<SetSize>(readSize())
 export const reviewOrder = ref<ReviewOrder>(readOrder())
+
+/**
+ * «Учить слова в обычной форме»: the review opens on the plain-word pile
+ * (single words in dictionary form) instead of the sentences. Per-device like
+ * the order, off by default, and only a CHOICE OF PILE — a filter on the same
+ * scheduler, it creates no card and changes no budget (ADR-095).
+ */
+function readPlain(): boolean {
+  try {
+    return localStorage.getItem(PLAIN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+export const plainForms = ref<boolean>(readPlain())
+watch(plainForms, (on) => {
+  try {
+    localStorage.setItem(PLAIN_KEY, on ? '1' : '0')
+  } catch {
+    // As below.
+  }
+})
 
 watch(setSize, (n) => {
   try {

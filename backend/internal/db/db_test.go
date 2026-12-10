@@ -201,6 +201,7 @@ func TestDropHVPTMigrationRemovesOldEarTrainerState(t *testing.T) {
 		// 23 and then them in order.
 		`DROP TABLE writing_check`,
 		`DROP TABLE writing_piece`,
+		`DROP TABLE exam_progress`,                        // 00027
 		`ALTER TABLE review_log DROP COLUMN grade_reason`, // 00026
 		`DELETE FROM goose_db_version WHERE version_id >= 23`,
 	} {

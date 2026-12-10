@@ -1,0 +1,100 @@
+{
+  "code": "shopping",
+  "order": 5,
+  "title": {"hu": "Vásárlás", "ru": "Покупки", "en": "Shopping"},
+  "hint": {
+    "ru": "Расскажите, где и как часто вы покупаете, что купили недавно, как платите. На B2 сравнивают онлайн и магазин, обсуждают скидки, рекламу и жалобы на товар.",
+    "en": "Say where and how often you shop, what you bought recently, how you pay. At B2 compare online and in-store, discuss sales, advertising and complaints about a product."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Hol szoktál bevásárolni?", "ru": "Где ты обычно делаешь покупки?"},
+    {"level": "B1", "hu": "Milyen gyakran vásárolsz?", "ru": "Как часто ты ходишь за покупками?"},
+    {"level": "B1", "hu": "Mit vettél utoljára, és hol?", "ru": "Что ты купил(а) в последний раз и где?"},
+    {"level": "B1", "hu": "Szeretsz ruhát vásárolni?", "ru": "Ты любишь покупать одежду?"},
+    {"level": "B2", "hu": "Szerinted jobb online vagy üzletben vásárolni?", "ru": "Как ты думаешь, лучше покупать онлайн или в магазине?"},
+    {"level": "B2", "hu": "Mit gondolsz, az emberek ma túl sokat vásárolnak?", "ru": "Как ты считаешь, люди сегодня покупают слишком много?"},
+    {"level": "B2", "hu": "Mennyire befolyásolnak téged a reklámok és a leárazások?", "ru": "Насколько на тебя влияют реклама и скидки?"},
+    {"level": "B2", "hu": "Mit tennél, ha hibás terméket vennél, de az eladó nem akarná visszavenni?", "ru": "Что бы ты сделал(а), если бы купил(а) бракованный товар, а продавец не хотел бы его принимать обратно?"}
+  ],
+  "vocab": [
+    {"hu": "bolt", "ru": "магазин", "en": "shop", "ex": "A sarkon van egy kis élelmiszerbolt.", "exRu": "На углу есть небольшой продуктовый магазин.", "level": "B1"},
+    {"hu": "áruház", "ru": "универмаг", "en": "department store", "ex": "Az áruházban minden kapható.", "exRu": "В универмаге есть всё.", "level": "B1"},
+    {"hu": "piac", "ru": "рынок", "en": "market", "ex": "Szombaton a piacon veszek zöldséget.", "exRu": "По субботам я покупаю овощи на рынке.", "level": "B1"},
+    {"hu": "pénztár", "ru": "касса", "en": "checkout, till", "ex": "A pénztárnál hosszú sor állt.", "exRu": "У кассы стояла длинная очередь.", "level": "B1"},
+    {"hu": "kosár", "ru": "корзина", "en": "basket", "ex": "Tegyél még tejet a kosárba!", "exRu": "Положи ещё молока в корзину!", "level": "B1"},
+    {"hu": "bevásárlólista", "ru": "список покупок", "en": "shopping list", "ex": "Mindig bevásárlólistával megyek boltba.", "exRu": "Я всегда хожу в магазин со списком покупок.", "level": "B1"},
+    {"hu": "ár", "ru": "цена", "en": "price", "ex": "Az árak nagyon megemelkedtek.", "exRu": "Цены сильно выросли.", "level": "B1"},
+    {"hu": "akció", "ru": "акция, распродажа", "en": "special offer", "ex": "Ez a termék most akcióban van.", "exRu": "Этот товар сейчас по акции.", "level": "B1"},
+    {"hu": "leárazás", "ru": "скидка (сезонная распродажа)", "en": "sale, markdown", "ex": "Januárban nagy leárazás van a ruhaüzletekben.", "exRu": "В январе в магазинах одежды большие распродажи.", "level": "B1"},
+    {"hu": "nyugta", "ru": "чек", "en": "receipt", "ex": "Őrizd meg a nyugtát!", "exRu": "Сохрани чек!", "level": "B1"},
+    {"hu": "készpénz", "ru": "наличные", "en": "cash", "ex": "Inkább kártyával fizetek, mint készpénzzel.", "exRu": "Я предпочитаю платить картой, а не наличными.", "level": "B1"},
+    {"hu": "bankkártya", "ru": "банковская карта", "en": "bank card", "ex": "Bankkártyával is lehet fizetni?", "exRu": "Можно ли заплатить банковской картой?", "level": "B1"},
+    {"hu": "eladó", "ru": "продавец", "en": "shop assistant, seller", "ex": "Az eladó nagyon segítőkész volt.", "exRu": "Продавец был очень отзывчивым.", "level": "B1"},
+    {"hu": "vevő", "ru": "покупатель", "en": "customer, buyer", "ex": "A boltnak sok állandó vevője van.", "exRu": "У магазина много постоянных покупателей.", "level": "B1"},
+    {"hu": "méret", "ru": "размер", "en": "size", "ex": "Nincs ebből nagyobb méretben?", "exRu": "Нет ли этого в большем размере?", "level": "B1"},
+    {"hu": "kiszállítás", "ru": "доставка", "en": "delivery", "ex": "A kiszállítás két napot vesz igénybe.", "exRu": "Доставка занимает два дня.", "level": "B2"},
+    {"hu": "vásárolni", "ru": "покупать, делать покупки", "en": "to shop, to buy", "ex": "Szívesen vásárolok a piacon.", "exRu": "Я с удовольствием делаю покупки на рынке.", "level": "B1"},
+    {"hu": "fizetni", "ru": "платить", "en": "to pay", "ex": "Kártyával szeretnék fizetni.", "exRu": "Я хотел(а) бы заплатить картой.", "level": "B1"},
+    {"hu": "kipróbálni", "ru": "примерить, попробовать", "en": "to try (on)", "ex": "Szeretném kipróbálni ezt a cipőt.", "exRu": "Я хотел(а) бы примерить эти туфли.", "level": "B1"},
+    {"hu": "megrendelni", "ru": "заказать", "en": "to order", "ex": "A kabátot az interneten rendeltem meg.", "exRu": "Пальто я заказал(а) через интернет.", "level": "B1"},
+    {"hu": "visszavinni", "ru": "вернуть (отнести обратно)", "en": "to take back", "ex": "Ha nem jó a méret, vissza lehet vinni.", "exRu": "Если размер не подойдёт, можно вернуть.", "level": "B1"},
+    {"hu": "reklamálni", "ru": "подавать рекламацию, жаловаться на товар", "en": "to complain (about a product)", "ex": "Reklamálnom kell, mert a termék hibás.", "exRu": "Мне нужно подать жалобу, потому что товар бракованный.", "level": "B2"},
+    {"hu": "olcsó", "ru": "дешёвый", "en": "cheap", "ex": "Ez a pulóver nagyon olcsó.", "exRu": "Этот свитер очень дешёвый.", "level": "B1"},
+    {"hu": "drága", "ru": "дорогой", "en": "expensive", "ex": "A bevásárlás egyre drágább.", "exRu": "Покупки становятся всё дороже.", "level": "B1"}
+  ],
+  "phrases": [
+    {"hu": "Hetente egyszer vásárolok be a közeli szupermarketben.", "ru": "Раз в неделю я закупаюсь в ближайшем супермаркете."},
+    {"hu": "Mindig bevásárlólistát írok, hogy ne vegyek felesleges dolgokat.", "ru": "Я всегда пишу список покупок, чтобы не покупать лишнего."},
+    {"hu": "Bocsánat, mennyibe kerül ez a kabát?", "ru": "Простите, сколько стоит это пальто?"},
+    {"hu": "Kipróbálhatom ezt a pulóvert?", "ru": "Можно примерить этот свитер?"},
+    {"hu": "Nincs ebből egy nagyobb méret?", "ru": "Нет ли этого в большем размере?"},
+    {"hu": "Fizethetek kártyával?", "ru": "Можно заплатить картой?"},
+    {"hu": "Szeretném visszavinni ezt a terméket, mert hibás.", "ru": "Я хотел(а) бы вернуть этот товар, потому что он бракованный."},
+    {"hu": "Az online vásárlás kényelmes, de nem lehet kipróbálni a ruhát.", "ru": "Покупки онлайн удобны, но одежду нельзя примерить."},
+    {"hu": "Nem érdemes mindent megvenni, ami akcióban van.", "ru": "Не стоит покупать всё подряд только потому, что это по акции."},
+    {"hu": "Ha több pénzem lenne, jobb minőségű dolgokat vennék.", "ru": "Если бы у меня было больше денег, я бы покупал(а) вещи лучшего качества."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Általában hetente egyszer vásárolok be a lakásom közelében lévő szupermarketben. Előtte mindig írok egy bevásárlólistát, mert így nem veszek felesleges dolgokat. Hétvégén néha elmegyek a piacra is, mert ott friss zöldséget és gyümölcsöt lehet kapni.\n\nRuhát nem szeretek vásárolni, de ha szükségem van valamire, inkább egy áruházba megyek, ahol ki tudom próbálni a dolgokat. Múlt héten vettem egy új télikabátot, mert a régi már elszakadt. Kicsit drága volt, de szép és meleg.\n\nÁltalában bankkártyával fizetek, mert nem szeretek készpénzt vinni magammal. Az online vásárlást is szoktam használni, főleg könyvekhez és elektronikai cikkekhez.",
+      "ru": "Обычно раз в неделю я закупаюсь в супермаркете рядом с домом. Перед этим я всегда пишу список покупок, потому что так не покупаю лишнего. По выходным иногда хожу ещё и на рынок, потому что там можно купить свежие овощи и фрукты.\n\nОдежду я покупать не люблю, но если мне что-то нужно, то предпочитаю идти в универмаг, где можно всё примерить. На прошлой неделе я купил(а) новое зимнее пальто, потому что старое порвалось. Оно было немного дорогим, но красивым и тёплым.\n\nОбычно я плачу банковской картой, потому что не люблю носить с собой наличные. Онлайн-покупками я тоже пользуюсь, в основном для книг и электроники.",
+      "outline": [
+        {"hu": "hetente egyszer szupermarket", "ru": "раз в неделю супермаркет"},
+        {"hu": "bevásárlólista", "ru": "список покупок"},
+        {"hu": "hétvégén piac", "ru": "по выходным рынок"},
+        {"hu": "ruhavásárlás áruházban", "ru": "покупка одежды в универмаге"},
+        {"hu": "az utolsó vásárlásom: télikabát", "ru": "последняя покупка: зимнее пальто"},
+        {"hu": "fizetés kártyával", "ru": "оплата картой"},
+        {"hu": "online vásárlás", "ru": "покупки онлайн"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem az online és a hagyományos vásárlásnak is megvannak az előnyei. Az interneten gyorsabban találunk meg mindent, könnyű összehasonlítani az árakat, és nem kell sorban állni. Ugyanakkor a ruhát és a cipőt jobb kipróbálni, ezért ilyenkor én inkább boltban vásárolok. Az élelmiszert is szívesebben veszem a piacon, mert látom, mit választok. Úgy gondolom, hogy a legjobb a kettő kombinációja.\n\nAmi a túlzott vásárlást illeti, szerintem sokan valóban többet vesznek, mint amire szükségük van. A reklámok és a leárazások is ebbe az irányba terelik az embereket: aki meglátja a feliratot, hogy ötven százalék kedvezmény, könnyen megveszi azt is, amit nem akart. Bár én is bedőltem már ilyen akciónak, ma már igyekszem előre eldönteni, mire van szükségem.\n\nHa hibás terméket vennék, és az eladó nem akarná visszavenni, először nyugodtan elmagyaráznám a problémát. Megmutatnám a nyugtát, és hivatkoznék a fogyasztói jogaimra. Ha ez sem segítene, panaszt tennék a fogyasztóvédelemnél. Szerintem az embereknek ismerniük kellene a jogaikat, mert így nem hagyják, hogy átverjék őket. Összességében a tudatos vásárlás nemcsak pénzt takarít meg, hanem a környezetnek is jót tesz.",
+      "ru": "По-моему, у онлайн-покупок и у обычных магазинов есть свои плюсы. В интернете всё находится быстрее, легко сравнивать цены и не нужно стоять в очереди. Но одежду и обувь лучше примерять, поэтому в таких случаях я предпочитаю идти в магазин. Продукты я тоже охотнее покупаю на рынке, потому что вижу, что выбираю. Я думаю, что лучше всего сочетать оба способа.\n\nЧто касается чрезмерных покупок, то, по-моему, многие действительно покупают больше, чем им нужно. Реклама и скидки тоже подталкивают людей в эту сторону: кто увидит надпись «скидка пятьдесят процентов», легко купит и то, что не собирался. Хотя я и сам(а) попадался(лась) на такие акции, сейчас стараюсь заранее решать, что мне нужно.\n\nЕсли бы я купил(а) бракованный товар, а продавец не захотел бы его принять, я сначала спокойно объяснил(а) бы проблему. Я показал(а) бы чек и сослался(лась) бы на свои права потребителя. Если бы и это не помогло, я подал(а) бы жалобу в службу защиты прав потребителей. Я считаю, что людям нужно знать свои права, тогда их не обманут. В целом осознанные покупки не только экономят деньги, но и полезны для окружающей среды.",
+      "outline": [
+        {"hu": "online és bolt: előnyök", "ru": "онлайн и магазин: плюсы"},
+        {"hu": "ruha és cipő: kipróbálni", "ru": "одежда и обувь: примерять"},
+        {"hu": "a legjobb a kettő kombinációja", "ru": "лучше всего сочетать оба"},
+        {"hu": "túlzott vásárlás", "ru": "чрезмерные покупки"},
+        {"hu": "reklámok és leárazások", "ru": "реклама и скидки"},
+        {"hu": "hibás termék: elmagyarázom a problémát", "ru": "бракованный товар: объясняю проблему"},
+        {"hu": "nyugta, fogyasztói jogok", "ru": "чек, права потребителя"},
+        {"hu": "tudatos vásárlás", "ru": "осознанные покупки, вывод"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Если не знаете слово, опишите его другими словами: «az a dolog, amivel fizetek» лучше, чем пауза.",
+      "Для вежливых просьб в магазине используйте «Szeretném…», «Kaphatnék…?», «Kipróbálhatom…?».",
+      "На B2 приведите короткий пример из жизни: когда вы сами купили лишнее из-за скидки."
+    ],
+    "en": [
+      "If you miss a word, describe it: az a dolog, amivel fizetek beats a silence.",
+      "For polite requests in a shop use Szeretném..., Kaphatnék...?, Kipróbálhatom...?",
+      "At B2 add a short personal example: a time you bought something unneeded because of a sale."
+    ]
+  }
+}

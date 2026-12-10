@@ -1,0 +1,99 @@
+{
+  "code": "friends",
+  "order": 18,
+  "title": {"hu": "Barátság, kapcsolatok", "ru": "Дружба, отношения", "en": "Friendship and relationships"},
+  "hint": {
+    "ru": "Экзаменатор просит описать лучшего друга, совместное времяпрепровождение и общение на расстоянии; на B2 — рассуждение о том, что делает человека хорошим другом и можно ли дружить онлайн.",
+    "en": "Examiners ask you to describe a best friend, what you do together and how you keep in touch at a distance; at B2, what makes a good friend and whether friendship can start online."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Van sok barátod? Hogyan ismerkedtél meg a legjobb barátoddal?", "ru": "У тебя много друзей? Как ты познакомился со своим лучшим другом?"},
+    {"level": "B1", "hu": "Mit szoktatok csinálni együtt a hétvégén?", "ru": "Что вы обычно делаете вместе на выходных?"},
+    {"level": "B1", "hu": "Milyen a legjobb barátod? Mesélj róla!", "ru": "Какой у тебя лучший друг? Расскажи о нём!"},
+    {"level": "B1", "hu": "Hogyan tartod a kapcsolatot a távol élő barátaiddal?", "ru": "Как ты поддерживаешь связь с друзьями, которые живут далеко?"},
+    {"level": "B2", "hu": "Szerinted mitől lesz valaki jó barát?", "ru": "Как ты думаешь, что делает человека хорошим другом?"},
+    {"level": "B2", "hu": "Mit gondolsz, lehet igazi barátságot kötni az interneten?", "ru": "Как ты думаешь, можно ли завязать настоящую дружбу в интернете?"},
+    {"level": "B2", "hu": "Mi a különbség a barát és az ismerős között?", "ru": "В чём разница между другом и знакомым?"},
+    {"level": "B2", "hu": "Mit tennél, ha egy barátod bajban lenne?", "ru": "Что бы ты сделал, если бы твой друг попал в беду?"}
+  ],
+  "vocab": [
+    {"hu": "barát", "ru": "друг", "en": "friend", "ex": "A legjobb barátom Péter.", "exRu": "Мой лучший друг — Петер.", "level": "B1"},
+    {"hu": "barátnő", "ru": "подруга", "en": "female friend, girlfriend", "ex": "A barátnőmmel moziba megyünk.", "exRu": "Мы с подругой идём в кино.", "level": "B1"},
+    {"hu": "ismerős", "ru": "знакомый", "en": "acquaintance", "ex": "Sok ismerősöm van, de kevés igazi barátom.", "exRu": "У меня много знакомых, но мало настоящих друзей.", "level": "B1"},
+    {"hu": "szomszéd", "ru": "сосед", "en": "neighbour", "ex": "A szomszédom nagyon kedves ember.", "exRu": "Мой сосед очень милый человек.", "level": "B1"},
+    {"hu": "beszélgetés", "ru": "разговор, беседа", "en": "conversation", "ex": "Egy hosszú beszélgetés sokat segít.", "exRu": "Долгий разговор очень помогает.", "level": "B1"},
+    {"hu": "közös", "ru": "общий, совместный", "en": "common, shared", "ex": "Van egy közös hobbink: a túrázás.", "exRu": "У нас есть общее хобби — походы.", "level": "B1"},
+    {"hu": "vicces", "ru": "весёлый, смешной", "en": "funny", "ex": "A barátnőm nagyon vicces, sokat nevetünk.", "exRu": "Моя подруга очень весёлая, мы много смеёмся.", "level": "B1"},
+    {"hu": "találkozni", "ru": "встречаться", "en": "to meet", "ex": "Szombaton találkozom a barátaimmal.", "exRu": "В субботу я встречаюсь с друзьями.", "level": "B1"},
+    {"hu": "ismerkedni", "ru": "знакомиться", "en": "to get acquainted", "ex": "Nyelvtanfolyamon könnyű ismerkedni.", "exRu": "На языковых курсах легко знакомиться.", "level": "B1"},
+    {"hu": "meghívni", "ru": "приглашать", "en": "to invite", "ex": "Meghívtam a barátaimat vacsorára.", "exRu": "Я пригласил друзей на ужин.", "level": "B1"},
+    {"hu": "hiányozni", "ru": "не хватать, скучать (по кому-то)", "en": "to miss (someone)", "ex": "Nagyon hiányozol, remélem, hamar találkozunk.", "exRu": "Мне тебя очень не хватает, надеюсь, скоро увидимся.", "level": "B1"},
+    {"hu": "magányos", "ru": "одинокий", "en": "lonely", "ex": "Külföldön néha magányosnak érzem magam.", "exRu": "За границей я иногда чувствую себя одиноким.", "level": "B1"},
+    {"hu": "őszinte", "ru": "искренний", "en": "honest, sincere", "ex": "Szeretem, hogy a barátom mindig őszinte.", "exRu": "Мне нравится, что мой друг всегда искренен.", "level": "B1"},
+    {"hu": "segítőkész", "ru": "отзывчивый, готовый помочь", "en": "helpful", "ex": "A kollégám nagyon segítőkész.", "exRu": "Мой коллега очень отзывчивый.", "level": "B1"},
+    {"hu": "bizalom", "ru": "доверие", "en": "trust", "ex": "A barátságban a bizalom a legfontosabb.", "exRu": "В дружбе доверие важнее всего.", "level": "B2"},
+    {"hu": "titok", "ru": "тайна, секрет", "en": "secret", "ex": "Rábízhatom a titkaimat.", "exRu": "Я могу доверить ему свои секреты.", "level": "B2"},
+    {"hu": "megbízható", "ru": "надёжный", "en": "reliable", "ex": "Egy jó barát megbízható.", "exRu": "Хороший друг надёжен.", "level": "B2"},
+    {"hu": "hűséges", "ru": "верный", "en": "loyal", "ex": "Hűséges barát az, aki a bajban is mellettem áll.", "exRu": "Верный друг — тот, кто рядом и в беде.", "level": "B2"},
+    {"hu": "támasz", "ru": "опора, поддержка", "en": "support, pillar", "ex": "A barátom nagy támasz volt nekem.", "exRu": "Друг был для меня большой опорой.", "level": "B2"},
+    {"hu": "összebarátkozni", "ru": "подружиться", "en": "to become friends", "ex": "Gyorsan összebarátkoztam az új szomszéddal.", "exRu": "Я быстро подружился с новым соседом.", "level": "B2"},
+    {"hu": "veszekedni", "ru": "ссориться", "en": "to quarrel", "ex": "Régen sokat veszekedtünk a testvéremmel.", "exRu": "Раньше мы много ссорились с братом.", "level": "B2"},
+    {"hu": "kibékülni", "ru": "помириться", "en": "to make up", "ex": "Gyorsan kibékültünk a vita után.", "exRu": "После спора мы быстро помирились.", "level": "B2"},
+    {"hu": "támogatni", "ru": "поддерживать", "en": "to support", "ex": "A barátaim mindig támogatnak.", "exRu": "Друзья всегда меня поддерживают.", "level": "B2"},
+    {"hu": "bízni", "ru": "доверять, полагаться", "en": "to trust", "ex": "Bízom a legjobb barátomban.", "exRu": "Я доверяю своему лучшему другу.", "level": "B2"}
+  ],
+  "phrases": [
+    {"hu": "Ő a legjobb barátom, már tíz éve ismerjük egymást.", "ru": "Он мой лучший друг, мы знакомы уже десять лет."},
+    {"hu": "Mindig számíthatok rá.", "ru": "Я всегда могу на него рассчитывать."},
+    {"hu": "Sokat nevetünk együtt.", "ru": "Мы вместе много смеёмся."},
+    {"hu": "Szerintem a barátság alapja a bizalom és az őszinteség.", "ru": "По-моему, основа дружбы — доверие и искренность."},
+    {"hu": "Nem a barátok száma számít, hanem az, hogy milyenek.", "ru": "Важно не количество друзей, а то, какие они."},
+    {"hu": "Hiányoznak a távol élő barátaim.", "ru": "Мне не хватает друзей, которые живут далеко."},
+    {"hu": "Ha gond van, mindig segítünk egymásnak.", "ru": "Если есть проблема, мы всегда помогаем друг другу."},
+    {"hu": "Rengeteg ismerősöm van, de kevés igazi barátom.", "ru": "У меня очень много знакомых, но мало настоящих друзей."},
+    {"hu": "Bár messze lakunk egymástól, rendszeresen beszélünk.", "ru": "Хотя мы живём далеко друг от друга, мы регулярно разговариваем."},
+    {"hu": "Egy igaz barát a bajban is kitart.", "ru": "Настоящий друг остаётся рядом и в беде."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Van néhány jó barátom, de a legjobb barátom Péter. Tíz évvel ezelőtt ismerkedtünk meg az egyetemen, és azóta is jó barátok vagyunk. Péter nagyon vicces és segítőkész, és mindig számíthatok rá. Hétvégén gyakran találkozunk: elmegyünk kávézni, megnézünk egy filmet, vagy túrázunk a közeli hegyekben. Néha együtt főzünk is. A másik jó barátom, Anna, most külföldön él, ezért csak telefonon vagy videón beszélünk. Hiányzik, de hetente legalább egyszer felhívom. Szerintem a barátságban a legfontosabb az őszinteség. Fontos az is, hogy időt szánjunk egymásra. Tavaly Péter segített nekem a költözésben, én pedig meghívtam őt vacsorára. Nagyon örülök, hogy vannak ilyen barátaim.",
+      "ru": "У меня есть несколько хороших друзей, но мой лучший друг — Петер. Мы познакомились десять лет назад в университете и с тех пор остаёмся хорошими друзьями. Петер очень весёлый и отзывчивый, и я всегда могу на него рассчитывать. На выходных мы часто встречаемся: идём выпить кофе, смотрим фильм или ходим в походы по ближайшим горам. Иногда мы вместе готовим. Другая моя хорошая подруга, Анна, сейчас живёт за границей, поэтому мы разговариваем только по телефону или по видео. Мне её не хватает, но я звоню ей хотя бы раз в неделю. По-моему, в дружбе важнее всего искренность. Важно и то, чтобы мы уделяли друг другу время. В прошлом году Петер помог мне с переездом, а я пригласил его на ужин. Я очень рад, что у меня есть такие друзья.",
+      "outline": [
+        {"hu": "a legjobb barátom: Péter", "ru": "лучший друг — Петер"},
+        {"hu": "hogyan ismerkedtünk meg: egyetem, tíz éve", "ru": "как познакомились: университет, десять лет назад"},
+        {"hu": "milyen: vicces, segítőkész", "ru": "какой: весёлый, отзывчивый"},
+        {"hu": "hétvégén: kávé, film, túra", "ru": "на выходных: кофе, фильм, поход"},
+        {"hu": "Anna külföldön él: telefon, videó", "ru": "Анна живёт за границей: телефон, видео"},
+        {"hu": "mi a fontos: őszinteség, idő", "ru": "что важно: искренность, время"},
+        {"hu": "tavaly: költözés, vacsora", "ru": "в прошлом году: переезд, ужин"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem az igazi barát az, akiben teljesen megbízhatunk. Nem az számít, hogy hányszor találkozunk, hanem az, hogy a nehéz időkben is ott van mellettünk. Az ismerős és a barát között az a különbség, hogy az ismerőssel jó beszélgetni, de a barátnak a titkainkat is elmondjuk.\n\nÚgy gondolom, hogy a jó barát őszinte, megbízható és figyelmes. Néha kellemetlen igazságot is kimond, de ezt azért teszi, mert törődik velünk. Bár kényelmesebb lenne mindig egyetérteni, a barátság nem erről szól.\n\nSokan kételkednek abban, hogy az interneten is lehet igazi barátságot kötni. Szerintem ez lehetséges, de sokkal lassabban alakul ki, mint személyesen. Ugyanakkor én is ismerek olyan embereket, akik online találkoztak, és azóta is jó barátok. Ezért nem tartom lehetetlennek, de fontosnak tartom a személyes találkozást is.\n\nHa az egyik barátom bajban lenne, először meghallgatnám, és megkérdezném, miben segíthetek. Nem adnék azonnal tanácsot, mert sokszor az embernek csak arra van szüksége, hogy valaki figyeljen rá. Ha kellene, pénzt is kölcsönadnék neki, vagy akár nála aludnék pár napig. Szerintem a barátság azt jelenti, hogy nem hagyjuk magára a másikat.",
+      "ru": "По-моему, настоящий друг — это тот, кому мы можем полностью доверять. Важно не то, как часто мы встречаемся, а то, что он рядом и в трудные времена. Разница между знакомым и другом в том, что со знакомым приятно поговорить, а другу мы рассказываем и свои секреты.\n\nЯ считаю, что хороший друг искренен, надёжен и внимателен. Иногда он говорит неприятную правду, но делает это потому, что ему не всё равно. Хотя удобнее было бы всегда соглашаться, дружба не об этом.\n\nМногие сомневаются, что и в интернете можно завязать настоящую дружбу. Мне кажется, это возможно, но складывается гораздо медленнее, чем при личном общении. Вместе с тем я знаю людей, которые познакомились онлайн и с тех пор остаются хорошими друзьями. Поэтому я не считаю это невозможным, но личные встречи тоже считаю важными.\n\nЕсли бы один из моих друзей попал в беду, я сначала выслушал бы его и спросил, чем могу помочь. Я не стал бы сразу давать советы, потому что человеку часто нужно лишь, чтобы кто-то его слушал. Если понадобится, я бы одолжил ему денег или даже пожил бы у него несколько дней. Мне кажется, дружба означает, что мы не бросаем другого одного.",
+      "outline": [
+        {"hu": "igazi barát: teljes bizalom", "ru": "настоящий друг: полное доверие"},
+        {"hu": "barát és ismerős különbsége", "ru": "разница между другом и знакомым"},
+        {"hu": "jó barát: őszinte, megbízható, figyelmes", "ru": "хороший друг: искренний, надёжный, внимательный"},
+        {"hu": "az igazság néha kellemetlen", "ru": "правда бывает неприятной"},
+        {"hu": "barátság az interneten: lassabb, de lehetséges", "ru": "дружба в интернете: медленнее, но возможно"},
+        {"hu": "ha bajban lenne: meghallgatnám", "ru": "если бы попал в беду: выслушал бы"},
+        {"hu": "pénz, szállás, nem hagyom magára", "ru": "деньги, жильё, не оставлю одного"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Опишите друга конкретно: как познакомились, какой у него характер, что делаете вместе.",
+      "Используйте глаголы с правильным спряжением: «meghívtam őt», «felhívom» — определённое спряжение при определённом дополнении.",
+      "На B2 не ограничивайтесь «хороший человек»: приведите качества и пример из жизни."
+    ],
+    "en": [
+      "Describe a friend concretely: how you met, his or her character, what you do together.",
+      "Watch the conjugation: definite for a definite object (\"meghívtam őt\", \"felhívom\").",
+      "At B2 go beyond \"a good person\": name qualities and give an example from life."
+    ]
+  }
+}

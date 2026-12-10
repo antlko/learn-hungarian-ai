@@ -52,6 +52,13 @@ const props = defineProps<{
    * hide the answer they kept behind a button that looks like there is none.
    */
   hasSaved?: boolean
+  /**
+   * The on-demand breakdown a plain-word review card offers after an answer
+   * (ADR-095): meaning, three examples and other forms, all labelled with the
+   * model. It replaces the entry and the question box, and it NEVER offers a
+   * save: it mints nothing, not even a machine gloss.
+   */
+  breakdown?: boolean
 }>()
 const emit = defineEmits<{
   saved: [gloss: UserGloss]
@@ -140,7 +147,7 @@ async function ask() {
   loading.value = true
   error.value = ''
   try {
-    entry.value = await api.aiEntry(props.word, ui.locale)
+    entry.value = await api.aiEntry(props.word, ui.locale, props.breakdown ? 'full' : undefined)
   } catch (e) {
     error.value = describeError(e)
   } finally {
@@ -174,7 +181,64 @@ async function save() {
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 border-t border-border-subtle pt-3">
+  <!-- ── the breakdown for a plain-word card: examples and other forms ─── -->
+  <div v-if="breakdown" class="flex flex-col gap-3" data-testid="ai-breakdown">
+    <Note v-if="status && !status.available" variant="limit" bare class="text-xs">
+      {{ status.reason ? $t(status.reason) : $t('errors.llmOff') }}
+    </Note>
+    <template v-else-if="status?.available">
+      <div v-if="!entry" class="flex flex-col gap-1.5">
+        <Button variant="outline" size="sm" class="self-start" :disabled="loading" @click="ask">
+          <Sparkles class="size-3.5" aria-hidden="true" />
+          {{ loading ? $t('review.breakdown.asking') : $t('review.breakdown.ask') }}
+        </Button>
+        <p class="text-[11px] leading-relaxed text-muted-foreground">
+          {{ $t('review.breakdown.caveat', { model }) }}
+        </p>
+      </div>
+      <div v-else class="flex flex-col gap-3">
+        <Note v-if="entry.unknown" variant="limit" bare class="text-xs">
+          {{ $t('inspector.ai.unknown', { model }) }}
+        </Note>
+        <p v-else-if="entry.raw" class="text-sm leading-relaxed whitespace-pre-line">{{ entry.raw }}</p>
+        <template v-else>
+          <ol v-if="entry.meanings?.length" class="flex flex-col gap-0.5 text-sm">
+            <li v-for="(m, i) in entry.meanings" :key="i">{{ i + 1 }}. {{ m }}</li>
+          </ol>
+          <div v-if="entry.examples?.length" class="flex flex-col gap-1.5">
+            <p class="text-[11px] tracking-widest text-muted-foreground uppercase">
+              {{ $t('review.breakdown.examplesTitle') }}
+            </p>
+            <div v-for="(ex, i) in entry.examples" :key="i" class="flex flex-col">
+              <span class="flex items-center gap-1.5 text-sm" lang="hu">
+                {{ ex.hu }}
+                <SpeakButton :text="ex.hu" />
+              </span>
+              <span v-if="ex.tr" class="text-xs text-muted-foreground">{{ ex.tr }}</span>
+            </div>
+          </div>
+          <div v-if="entry.forms?.length" class="flex flex-col gap-1.5">
+            <p class="text-[11px] tracking-widest text-muted-foreground uppercase">
+              {{ $t('review.breakdown.formsTitle') }}
+            </p>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
+              <template v-for="(f, i) in entry.forms" :key="i">
+                <dt class="text-xs text-muted-foreground">{{ f.label }}</dt>
+                <dd class="font-medium" lang="hu">{{ f.hu }}</dd>
+              </template>
+            </dl>
+          </div>
+        </template>
+        <Note v-if="entry.unattested.length" variant="limit" bare class="text-xs">
+          {{ $t('tutor.unattested', { words: entry.unattested.join(', ') }) }}
+        </Note>
+        <p class="text-[11px] text-muted-foreground">{{ $t('inspector.ai.byModel', { model }) }}</p>
+      </div>
+    </template>
+    <Note v-if="error" variant="error" class="text-xs">{{ error }}</Note>
+  </div>
+
+  <div v-else class="flex flex-col gap-3 border-t border-border-subtle pt-3">
     <!-- ── 1 · the entry, only where the pack has nothing ───────────────── -->
     <template v-if="!hasPackEntry && !hasSaved">
       <!-- No model: say so once, and do not offer a button that would fail. -->

@@ -1,0 +1,99 @@
+{
+  "code": "holidays",
+  "order": 15,
+  "title": {"hu": "Ünnepek, hagyományok", "ru": "Праздники, традиции", "en": "Holidays and traditions"},
+  "hint": {
+    "ru": "Экзаменатор хочет услышать, как вы празднуете любимый праздник, что готовите и с кем встречаетесь; на B2 — рассуждение о роли традиций и сравнение с другой страной.",
+    "en": "Examiners want to hear how you celebrate a favourite holiday, what you prepare and who you meet; at B2, a view on the role of traditions and a comparison with another country."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Melyik a kedvenc ünneped, és miért?", "ru": "Какой твой любимый праздник и почему?"},
+    {"level": "B1", "hu": "Hogyan szoktad ünnepelni a karácsonyt?", "ru": "Как ты обычно празднуешь Рождество?"},
+    {"level": "B1", "hu": "Mit szoktál csinálni a születésnapodon?", "ru": "Что ты обычно делаешь на свой день рождения?"},
+    {"level": "B1", "hu": "Milyen ünnepek vannak az országodban?", "ru": "Какие праздники есть в твоей стране?"},
+    {"level": "B2", "hu": "Szerinted fontosak még a hagyományok a mai világban? Miért?", "ru": "Как ты думаешь, важны ли ещё традиции в современном мире? Почему?"},
+    {"level": "B2", "hu": "Miben különbözik az ünneplés Magyarországon és az országodban?", "ru": "Чем отличается празднование в Венгрии и в твоей стране?"},
+    {"level": "B2", "hu": "Mit gondolsz, az ünnepek ma inkább a családról szólnak, vagy a vásárlásról?", "ru": "Как ты думаешь, праздники сегодня больше о семье или о покупках?"},
+    {"level": "B2", "hu": "Ha új ünnepet vezethetnél be, milyen lenne?", "ru": "Если бы ты мог ввести новый праздник, какой он был бы?"}
+  ],
+  "vocab": [
+    {"hu": "ünnep", "ru": "праздник", "en": "holiday, celebration", "ex": "A karácsony a kedvenc ünnepem.", "exRu": "Рождество — мой любимый праздник.", "level": "B1"},
+    {"hu": "hagyomány", "ru": "традиция", "en": "tradition", "ex": "Nálunk régi hagyomány a közös vacsora.", "exRu": "У нас общий ужин — давняя традиция.", "level": "B1"},
+    {"hu": "karácsony", "ru": "Рождество", "en": "Christmas", "ex": "Karácsonykor az egész család otthon van.", "exRu": "На Рождество вся семья дома.", "level": "B1"},
+    {"hu": "húsvét", "ru": "Пасха", "en": "Easter", "ex": "Húsvétkor tojást festünk.", "exRu": "На Пасху мы красим яйца.", "level": "B1"},
+    {"hu": "szilveszter", "ru": "канун Нового года", "en": "New Year's Eve", "ex": "Szilveszterkor a barátaimmal ünnepelek.", "exRu": "В канун Нового года я праздную с друзьями.", "level": "B1"},
+    {"hu": "újév", "ru": "Новый год", "en": "New Year", "ex": "Az újév első napján sokáig alszunk.", "exRu": "В первый день Нового года мы долго спим.", "level": "B1"},
+    {"hu": "születésnap", "ru": "день рождения", "en": "birthday", "ex": "Holnap van a születésnapom.", "exRu": "Завтра у меня день рождения.", "level": "B1"},
+    {"hu": "ajándék", "ru": "подарок", "en": "gift, present", "ex": "Könyvet kaptam ajándékba.", "exRu": "Мне подарили книгу.", "level": "B1"},
+    {"hu": "vendég", "ru": "гость", "en": "guest", "ex": "Szombaton vendégeink lesznek.", "exRu": "В субботу у нас будут гости.", "level": "B1"},
+    {"hu": "ünnepelni", "ru": "праздновать", "en": "to celebrate", "ex": "Otthon szeretünk ünnepelni.", "exRu": "Мы любим праздновать дома.", "level": "B1"},
+    {"hu": "meglepetés", "ru": "сюрприз", "en": "surprise", "ex": "A barátaim meglepetésbulit szerveztek nekem.", "exRu": "Друзья устроили мне вечеринку-сюрприз.", "level": "B1"},
+    {"hu": "torta", "ru": "торт", "en": "cake", "ex": "Anya finom tortát sütött.", "exRu": "Мама испекла вкусный торт.", "level": "B1"},
+    {"hu": "fenyőfa", "ru": "ёлка", "en": "Christmas tree, fir tree", "ex": "Karácsony előtt díszítjük a fenyőfát.", "exRu": "Перед Рождеством мы наряжаем ёлку.", "level": "B1"},
+    {"hu": "díszíteni", "ru": "украшать", "en": "to decorate", "ex": "A gyerekek szívesen díszítik a lakást.", "exRu": "Дети охотно украшают квартиру.", "level": "B1"},
+    {"hu": "gratulálni", "ru": "поздравлять", "en": "to congratulate", "ex": "Felhívtam a barátomat, hogy gratuláljak neki.", "exRu": "Я позвонил другу, чтобы поздравить его.", "level": "B1"},
+    {"hu": "szabadnap", "ru": "выходной день", "en": "day off", "ex": "Karácsonykor szabadnap van.", "exRu": "На Рождество выходной.", "level": "B1"},
+    {"hu": "vacsora", "ru": "ужин", "en": "dinner", "ex": "Szenteste közös vacsorát eszünk.", "exRu": "В сочельник мы вместе ужинаем.", "level": "B1"},
+    {"hu": "rokon", "ru": "родственник", "en": "relative", "ex": "Ünnepeken találkozunk a rokonokkal.", "exRu": "На праздниках мы встречаемся с родственниками.", "level": "B1"},
+    {"hu": "tűzijáték", "ru": "фейерверк", "en": "fireworks", "ex": "A tűzijáték gyönyörű volt.", "exRu": "Фейерверк был прекрасен.", "level": "B1"},
+    {"hu": "népszokás", "ru": "народный обычай", "en": "folk custom", "ex": "Ez egy régi népszokás a falunkban.", "exRu": "Это старый народный обычай в нашей деревне.", "level": "B2"},
+    {"hu": "vallásos", "ru": "религиозный, верующий", "en": "religious", "ex": "A családom nem nagyon vallásos.", "exRu": "Моя семья не очень религиозна.", "level": "B2"},
+    {"hu": "összejönni", "ru": "собираться вместе", "en": "to get together", "ex": "Karácsonykor az egész család összejön.", "exRu": "На Рождество вся семья собирается вместе.", "level": "B2"},
+    {"hu": "hagyományos", "ru": "традиционный", "en": "traditional", "ex": "Ilyenkor hagyományos ételeket főzünk.", "exRu": "В эти дни мы готовим традиционные блюда.", "level": "B2"},
+    {"hu": "készülni", "ru": "готовиться", "en": "to prepare (for)", "ex": "Hetekkel előtte készülünk az ünnepre.", "exRu": "Мы готовимся к празднику за несколько недель.", "level": "B2"}
+  ],
+  "phrases": [
+    {"hu": "Nálunk a karácsony a család ünnepe.", "ru": "У нас Рождество — семейный праздник."},
+    {"hu": "Boldog születésnapot kívánok!", "ru": "Желаю счастливого дня рождения!"},
+    {"hu": "Minden évben ugyanúgy ünnepelünk.", "ru": "Каждый год мы празднуем одинаково."},
+    {"hu": "Fontos, hogy ápoljuk a hagyományokat.", "ru": "Важно беречь традиции."},
+    {"hu": "Szerintem az ünnepek összehozzák a családot.", "ru": "По-моему, праздники объединяют семью."},
+    {"hu": "Az ajándéknál fontosabb a közös idő.", "ru": "Совместное время важнее подарка."},
+    {"hu": "Az ünnepek előtt mindig sok a teendő.", "ru": "Перед праздниками всегда много дел."},
+    {"hu": "Ilyenkor sok időt töltünk a rokonokkal.", "ru": "В эти дни мы много времени проводим с родственниками."},
+    {"hu": "Nálunk is van ilyen ünnep, de kicsit másképp ünnepeljük.", "ru": "У нас тоже есть такой праздник, но мы отмечаем его немного иначе."},
+    {"hu": "Szívesen megismerkednék a magyar szokásokkal.", "ru": "Мне бы хотелось познакомиться с венгерскими обычаями."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "A kedvenc ünnepem a karácsony. Nálunk ez a család ünnepe. Néhány nappal előtte együtt díszítjük a fenyőfát, és sok finom ételt készítünk. Szenteste közösen vacsorázunk, és átadjuk egymásnak az ajándékokat. Ilyenkor az egész család összejön: a nagyszüleim, a nagybátyám és az unokatestvéreim is eljönnek. Tavaly nálunk volt a vacsora, és én főztem a levest. Nagyon jól éreztük magunkat. Az ételek közül a töltött káposzta a kedvencem, ezt mindig anyukám készíti. Ilyenkor mindenki jókedvű. Szeretem a karácsonyt, mert van időnk beszélgetni egymással. Magyarországon, úgy tudom, sok család halászlét eszik karácsonykor, és bejglit süt. Ezt egyszer szívesen kipróbálnám.",
+      "ru": "Мой любимый праздник — Рождество. У нас это семейный праздник. За несколько дней до него мы вместе наряжаем ёлку и готовим много вкусной еды. В сочельник мы вместе ужинаем и дарим друг другу подарки. В эти дни собирается вся семья: приезжают бабушка с дедушкой, дядя и двоюродные братья и сёстры. В прошлом году ужин был у нас, и я варил суп. Нам было очень хорошо. Из блюд я больше всего люблю голубцы, их всегда готовит мама. В эти дни все в хорошем настроении. Я люблю Рождество, потому что у нас есть время поговорить друг с другом. В Венгрии, насколько я знаю, многие семьи на Рождество едят халасле и пекут бейгли. Это я бы когда-нибудь с удовольствием попробовал.",
+      "outline": [
+        {"hu": "a kedvenc ünnepem: karácsony", "ru": "любимый праздник — Рождество"},
+        {"hu": "előkészületek: fenyőfa, ételek", "ru": "подготовка: ёлка, еда"},
+        {"hu": "szenteste: vacsora, ajándékok", "ru": "сочельник: ужин, подарки"},
+        {"hu": "az egész család összejön", "ru": "собирается вся семья"},
+        {"hu": "tavaly: nálunk volt a vacsora", "ru": "в прошлом году ужин был у нас"},
+        {"hu": "miért szeretem: időnk van egymásra", "ru": "почему люблю: есть время друг на друга"},
+        {"hu": "magyar szokás: halászlé, bejgli", "ru": "венгерский обычай: халасле, бейгли"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Számomra az ünnepek az év legfontosabb időszakai, mert ilyenkor megáll az idő, és végre együtt lehet a család. Szerintem a hagyományok ma is fontosak, bár sokan úgy gondolják, hogy elavultak. Én nem értek egyet ezzel, hiszen a hagyományok kapcsolatot teremtenek a múlt és a jelen között, és biztonságot adnak. Nálunk például minden évben ugyanazokat az ételeket készítjük karácsonykor, és ez a szokás sokat jelent a családnak. Ezért szerintem érdemes ápolni őket.\n\nUgyanakkor látom, hogy az ünnepek egyre inkább a vásárlásról szólnak. Az emberek hetekig rohangálnak a boltokban, és közben elfelejtik, mi a lényeg. Ezért azt gondolom, hogy az ajándéknál sokkal fontosabb a közös idő. Ha lehetne, én kevesebb pénzt költenék, és többet beszélgetnék a szeretteimmel.\n\nHa összehasonlítom a hazámat és Magyarországot, azt mondhatom, hogy sok a hasonlóság, de a szokások részletei mások. Magyarországon például a nemzeti ünnepeken sokan részt vesznek a megemlékezéseken, nálunk viszont inkább otthon ünnepelnek. Szerintem mindkét megközelítésnek megvan a maga szépsége. Én szeretem megismerni más országok hagyományait, mert így jobban megértem a kultúrájukat. Ha új ünnepet vezethetnék be, egy közös főzés napját választanám, amikor mindenki meghívja a szomszédait.",
+      "ru": "Для меня праздники — самое важное время года, потому что в эти дни время словно останавливается и наконец можно побыть всей семьёй. Я думаю, что традиции важны и сегодня, хотя многие считают их устаревшими. Я с этим не согласен, ведь традиции связывают прошлое и настоящее и дают чувство безопасности. У нас, например, каждый год на Рождество готовят одни и те же блюда, и этот обычай много значит для семьи. Поэтому, по-моему, их стоит беречь.\n\nВместе с тем я вижу, что праздники всё больше превращаются в покупки. Люди неделями бегают по магазинам и при этом забывают, в чём суть. Поэтому я считаю, что совместное время гораздо важнее подарка. Если бы можно было, я тратил бы меньше денег и больше разговаривал бы с близкими.\n\nЕсли сравнить мою страну и Венгрию, можно сказать, что сходства много, но детали обычаев разные. В Венгрии, например, многие участвуют в торжественных мероприятиях на национальные праздники, а у нас скорее празднуют дома. По-моему, у обоих подходов есть своя красота. Мне нравится узнавать традиции других стран, потому что так я лучше понимаю их культуру. Если бы я мог ввести новый праздник, я выбрал бы день совместной готовки, когда каждый приглашает своих соседей.",
+      "outline": [
+        {"hu": "ünnepek: megáll az idő, együtt a család", "ru": "праздники: время останавливается, вся семья вместе"},
+        {"hu": "a hagyományok ma is fontosak", "ru": "традиции важны и сегодня"},
+        {"hu": "múlt és jelen kapcsolata, biztonság", "ru": "связь прошлого и настоящего, безопасность"},
+        {"hu": "ugyanakkor: vásárlás, rohanás", "ru": "но: покупки, суета"},
+        {"hu": "fontosabb a közös idő, mint az ajándék", "ru": "общее время важнее подарка"},
+        {"hu": "összehasonlítás: Magyarország és az én hazám", "ru": "сравнение: Венгрия и моя страна"},
+        {"hu": "új ünnep: a közös főzés napja", "ru": "новый праздник: день совместной готовки"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Выберите один праздник и расскажите о нём подробно: подготовка, еда, гости, личное воспоминание.",
+      "Используйте прошедшее время для рассказа о прошлом годе, а условное наклонение — для мечтаний и гипотез.",
+      "Если не знаете венгерских обычаев, честно скажите об этом («úgy tudom, hogy…») и сравните с обычаями своей страны."
+    ],
+    "en": [
+      "Pick one holiday and talk about it in detail: preparations, food, guests, one personal memory.",
+      "Use the past tense for last year's celebration and the conditional for wishes and hypotheses.",
+      "If you do not know Hungarian customs, say so honestly (\"úgy tudom, hogy…\") and compare with your own country."
+    ]
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "code": "family",
+  "order": 1,
+  "title": {
+    "hu": "Én és a családom",
+    "ru": "Я и моя семья",
+    "en": "Me and my family"
+  },
+  "hint": {
+    "ru": "Экзаменатор хочет услышать, кто есть в вашей семье, чем они занимаются и какие у вас отношения. На B2 ждут рассуждения: роль семьи, сравнение, своё мнение.",
+    "en": "Examiners want to hear who is in your family, what they do and how you get on. At B2 they expect reflection: the role of the family, comparisons, your own opinion."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Hány tagú a családod?",
+      "ru": "Сколько человек в твоей семье?"
+    },
+    {
+      "level": "B1",
+      "hu": "Kikkel élsz egy háztartásban?",
+      "ru": "С кем ты живёшь вместе?"
+    },
+    {
+      "level": "B1",
+      "hu": "Mesélj egy kicsit a szüleidről!",
+      "ru": "Расскажи немного о своих родителях."
+    },
+    {
+      "level": "B1",
+      "hu": "Mit szoktatok csinálni együtt hétvégén?",
+      "ru": "Что вы обычно делаете вместе на выходных?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted mennyire fontos a család a mai világban?",
+      "ru": "Как ты думаешь, насколько важна семья в современном мире?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mit gondolsz, jobb nagy családban vagy kis családban felnőni?",
+      "ru": "Как ты считаешь, лучше расти в большой семье или в маленькой?"
+    },
+    {
+      "level": "B2",
+      "hu": "Miben különbözik a magyar és az orosz családi élet, amit te látsz?",
+      "ru": "Чем, по твоим наблюдениям, отличается семейная жизнь в Венгрии и в России?"
+    },
+    {
+      "level": "B2",
+      "hu": "Hogyan képzeled el a saját családodat tíz év múlva?",
+      "ru": "Как ты представляешь свою семью через десять лет?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "család",
+      "ru": "семья",
+      "en": "family",
+      "ex": "A családom nem nagy, de szeretetteljes.",
+      "exRu": "Моя семья небольшая, но любящая.",
+      "level": "B1"
+    },
+    {
+      "hu": "szülő",
+      "ru": "родитель",
+      "en": "parent",
+      "ex": "A szüleim egy kis faluban élnek.",
+      "exRu": "Мои родители живут в маленькой деревне.",
+      "level": "B1"
+    },
+    {
+      "hu": "testvér",
+      "ru": "брат/сестра",
+      "en": "sibling",
+      "ex": "Két testvérem van.",
+      "exRu": "У меня двое братьев/сестёр.",
+      "level": "B1"
+    },
+    {
+      "hu": "nagyszülő",
+      "ru": "бабушка/дедушка (о бабушке и дедушке вместе)",
+      "en": "grandparent",
+      "ex": "A nagyszüleim vidéken laknak.",
+      "exRu": "Мои бабушка с дедушкой живут в деревне.",
+      "level": "B1"
+    },
+    {
+      "hu": "unoka",
+      "ru": "внук/внучка",
+      "en": "grandchild",
+      "ex": "A nagymamám nagyon szereti az unokáit.",
+      "exRu": "Моя бабушка очень любит своих внуков.",
+      "level": "B1"
+    },
+    {
+      "hu": "férj",
+      "ru": "муж",
+      "en": "husband",
+      "ex": "A férjem mérnökként dolgozik.",
+      "exRu": "Мой муж работает инженером.",
+      "level": "B1"
+    },
+    {
+      "hu": "feleség",
+      "ru": "жена",
+      "en": "wife",
+      "ex": "A bátyám felesége orvos.",
+      "exRu": "Жена моего старшего брата — врач.",
+      "level": "B1"
+    },
+    {
+      "hu": "gyerek",
+      "ru": "ребёнок",
+      "en": "child",
+      "ex": "Nekik egy gyerekük van.",
+      "exRu": "У них один ребёнок.",
+      "level": "B1"
+    },
+    {
+      "hu": "nagybácsi",
+      "ru": "дядя",
+      "en": "uncle",
+      "ex": "A nagybátyám Debrecenben lakik.",
+      "exRu": "Мой дядя живёт в Дебрецене.",
+      "level": "B1"
+    },
+    {
+      "hu": "nagynéni",
+      "ru": "тётя",
+      "en": "aunt",
+      "ex": "A nagynéném finom süteményt süt.",
+      "exRu": "Моя тётя печёт вкусные пирожные.",
+      "level": "B1"
+    },
+    {
+      "hu": "unokatestvér",
+      "ru": "двоюродный брат/сестра",
+      "en": "cousin",
+      "ex": "Az unokatestvéreimmel nyáron találkozunk.",
+      "exRu": "С двоюродными братьями и сёстрами мы встречаемся летом.",
+      "level": "B1"
+    },
+    {
+      "hu": "rokon",
+      "ru": "родственник",
+      "en": "relative",
+      "ex": "Sok rokonom él külföldön.",
+      "exRu": "Многие мои родственники живут за границей.",
+      "level": "B1"
+    },
+    {
+      "hu": "házas",
+      "ru": "женатый/замужняя",
+      "en": "married",
+      "ex": "A nővérem már házas.",
+      "exRu": "Моя старшая сестра уже замужем.",
+      "level": "B1"
+    },
+    {
+      "hu": "egyedülálló",
+      "ru": "одинокий, не состоящий в браке",
+      "en": "single, unattached",
+      "ex": "A bátyám még egyedülálló.",
+      "exRu": "Мой старший брат пока не женат.",
+      "level": "B1"
+    },
+    {
+      "hu": "elvált",
+      "ru": "разведённый",
+      "en": "divorced",
+      "ex": "A szüleim elváltak, de jóban vannak.",
+      "exRu": "Мои родители развелись, но хорошо общаются.",
+      "level": "B1"
+    },
+    {
+      "hu": "összetartó",
+      "ru": "сплочённый, дружный",
+      "en": "close-knit",
+      "ex": "Nagyon összetartó család vagyunk.",
+      "exRu": "Мы очень дружная семья.",
+      "level": "B2"
+    },
+    {
+      "hu": "házasság",
+      "ru": "брак",
+      "en": "marriage",
+      "ex": "A nagyszüleim házassága ötven évig tartott.",
+      "exRu": "Брак моих бабушки и дедушки длился пятьдесят лет.",
+      "level": "B2"
+    },
+    {
+      "hu": "hasonlítani",
+      "ru": "быть похожим (на кого-то)",
+      "en": "to resemble",
+      "ex": "Az apámra hasonlítok.",
+      "exRu": "Я похож(а) на отца.",
+      "level": "B1"
+    },
+    {
+      "hu": "nevelni",
+      "ru": "воспитывать",
+      "en": "to raise, to bring up",
+      "ex": "A szüleim három gyereket neveltek fel.",
+      "exRu": "Мои родители вырастили троих детей.",
+      "level": "B2"
+    },
+    {
+      "hu": "meglátogatni",
+      "ru": "навестить",
+      "en": "to visit (a person)",
+      "ex": "Hétvégén meglátogatom a szüleimet.",
+      "exRu": "На выходных я навещу родителей.",
+      "level": "B1"
+    },
+    {
+      "hu": "segíteni",
+      "ru": "помогать",
+      "en": "to help",
+      "ex": "Az anyukám mindig segít nekem.",
+      "exRu": "Мама всегда мне помогает.",
+      "level": "B1"
+    },
+    {
+      "hu": "veszekedni",
+      "ru": "ссориться",
+      "en": "to quarrel",
+      "ex": "A testvéremmel néha veszekszünk.",
+      "exRu": "Мы с братом/сестрой иногда ссоримся.",
+      "level": "B1"
+    },
+    {
+      "hu": "költözni",
+      "ru": "переезжать",
+      "en": "to move (house)",
+      "ex": "A bátyám tavaly külföldre költözött.",
+      "exRu": "Мой старший брат в прошлом году переехал за границу.",
+      "level": "B1"
+    },
+    {
+      "hu": "találkozni",
+      "ru": "встречаться",
+      "en": "to meet",
+      "ex": "Havonta egyszer találkozunk a családdal.",
+      "exRu": "Раз в месяц мы встречаемся с семьёй.",
+      "level": "B1"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "A családom nem nagy, de nagyon összetartó.",
+      "ru": "Моя семья небольшая, но очень дружная."
+    },
+    {
+      "hu": "Négyen vagyunk a családban: a szüleim, a húgom és én.",
+      "ru": "Нас в семье четверо: родители, младшая сестра и я."
+    },
+    {
+      "hu": "A szüleimmel jó a kapcsolatom.",
+      "ru": "У меня хорошие отношения с родителями."
+    },
+    {
+      "hu": "Hétvégén általában együtt ebédelünk.",
+      "ru": "На выходных мы обычно обедаем вместе."
+    },
+    {
+      "hu": "Külsőre az anyámra hasonlítok.",
+      "ru": "Внешне я похож(а) на маму."
+    },
+    {
+      "hu": "Szerintem a család a legfontosabb támasz az életben.",
+      "ru": "Я считаю, что семья — самая важная опора в жизни."
+    },
+    {
+      "hu": "Sajnos nem látjuk egymást olyan gyakran, mint szeretnénk.",
+      "ru": "К сожалению, мы видимся не так часто, как хотелось бы."
+    },
+    {
+      "hu": "Bármikor számíthatok a családomra.",
+      "ru": "Я всегда могу рассчитывать на свою семью."
+    },
+    {
+      "hu": "A nagyszüleim még ma is vidéken élnek.",
+      "ru": "Мои бабушка и дедушка до сих пор живут в деревне."
+    },
+    {
+      "hu": "Ha lenne rá lehetőségem, közelebb költöznék a családomhoz.",
+      "ru": "Если бы у меня была возможность, я бы переехал(а) поближе к семье."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Szeretném bemutatni a családomat. Négyen vagyunk: a szüleim, a húgom és én. Az apukám mérnök, az anyukám pedig tanárnő. A húgom tizenhat éves, még iskolába jár. Én huszonnyolc éves vagyok, és most Budapesten élek, ezért nem látom a családomat minden nap.\n\nA szüleim egy kisvárosban laknak, ahol én is felnőttem. Gyerekkoromban sokat nyaraltunk együtt, és vasárnaponként mindig a nagyszüleimnél ebédeltünk. Ma már gyakran beszélünk telefonon, és havonta egyszer meglátogatom őket. Nyáron általában együtt utazunk valahova.\n\nA családom nem nagy, de nagyon összetartó. Nagyon szeretem őket, és mindig számíthatok rájuk. Szerintem ez a legfontosabb az életben.",
+      "ru": "Я хочу представить свою семью. Нас четверо: родители, младшая сестра и я. Папа — инженер, а мама — учительница. Сестре шестнадцать лет, она ещё ходит в школу. Мне двадцать восемь, сейчас я живу в Будапеште, поэтому не вижу семью каждый день.\n\nМои родители живут в небольшом городе, где прошло и моё детство. В детстве мы много ездили вместе отдыхать, а по воскресеньям всегда обедали у бабушки с дедушкой. Теперь мы часто разговариваем по телефону, и раз в месяц я навещаю их. Летом мы обычно куда-нибудь едем вместе.\n\nМоя семья небольшая, но очень дружная. Я очень их люблю и всегда могу на них рассчитывать. По-моему, это самое важное в жизни.",
+      "outline": [
+        {
+          "hu": "bemutatkozás",
+          "ru": "представление, кто я"
+        },
+        {
+          "hu": "négyen vagyunk",
+          "ru": "нас четверо"
+        },
+        {
+          "hu": "apa és anya foglalkozása",
+          "ru": "профессии родителей"
+        },
+        {
+          "hu": "a húgom",
+          "ru": "младшая сестра"
+        },
+        {
+          "hu": "most Budapesten élek",
+          "ru": "сейчас живу в Будапеште"
+        },
+        {
+          "hu": "gyerekkor, nagyszülők",
+          "ru": "детство, бабушка с дедушкой"
+        },
+        {
+          "hu": "telefon, havi látogatás",
+          "ru": "звонки, ежемесячные визиты"
+        },
+        {
+          "hu": "összetartó család",
+          "ru": "дружная семья, вывод"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a család ma is ugyanolyan fontos, mint régen, bár a formája sokat változott. Régebben több generáció élt egy házban, ma viszont a fiatalok gyakran másik városba vagy akár külföldre költöznek. Ez nálam is így volt: a szüleim egy kisvárosban élnek, én viszont a munkám miatt Budapestre költöztem. Ugyanakkor nem érzem, hogy eltávolodtunk volna egymástól. Hetente többször beszélünk telefonon, és a legtöbb ünnepet együtt töltjük.\n\nÚgy gondolom, hogy a kis családban könnyebb figyelni egymásra, a nagy családban viszont több a segítség és a közös élmény. Én kis családban nőttem fel, és ennek megvoltak az előnyei: a szüleim sok időt tudtak szánni ránk. Ugyanakkor néha irigyeltem azokat a barátaimat, akiknek sok unokatestvérük volt, mert náluk mindig történt valami.\n\nHa több időm és több pénzem lenne, gyakrabban hazautaznék, és nagyobb családi ünnepeket szerveznék. Azt hiszem, a nagyszülők szerepe nálunk is nagyon fontos: ők vigyáznak az unokákra, amíg a szülők dolgoznak. Összességében úgy látom, hogy a modern élet nem szünteti meg a családi köteléket, csak több erőfeszítést kíván tőlünk. Ezért érdemes tudatosan időt szánni egymásra, még akkor is, ha nagy a távolság.",
+      "ru": "По-моему, семья и сегодня так же важна, как раньше, хотя её форма сильно изменилась. Раньше в одном доме жило несколько поколений, а теперь молодые часто переезжают в другой город или даже за границу. У меня было так же: родители живут в небольшом городе, а я из-за работы переехал(а) в Будапешт. Тем не менее я не чувствую, что мы отдалились друг от друга. Мы по нескольку раз в неделю разговариваем по телефону и большинство праздников проводим вместе.\n\nЯ думаю, что в маленькой семье легче уделять внимание друг другу, а в большой — больше помощи и общих впечатлений. Я вырос(ла) в небольшой семье, и у этого были свои плюсы: родители могли уделять нам много времени. Но порой я завидовал(а) друзьям, у которых было много двоюродных братьев и сестёр: у них всегда что-то происходило.\n\nЕсли бы у меня было больше времени и денег, я бы чаще ездил(а) домой и устраивал(а) большие семейные праздники. Мне кажется, что роль бабушек и дедушек у нас тоже очень важна: они присматривают за внуками, пока родители на работе. В целом я считаю, что современная жизнь не разрушает семейные узы, она просто требует от нас больше усилий. Поэтому стоит осознанно находить время друг для друга, даже если расстояние большое.",
+      "outline": [
+        {
+          "hu": "a család ma is fontos",
+          "ru": "семья важна и сегодня"
+        },
+        {
+          "hu": "régen és ma",
+          "ru": "раньше и теперь"
+        },
+        {
+          "hu": "én Budapestre költöztem",
+          "ru": "я переехал(а) в Будапешт"
+        },
+        {
+          "hu": "kis család és nagy család",
+          "ru": "маленькая и большая семья"
+        },
+        {
+          "hu": "az én gyerekkorom",
+          "ru": "моё детство"
+        },
+        {
+          "hu": "ha lenne időm és pénzem",
+          "ru": "если бы было время и деньги"
+        },
+        {
+          "hu": "nagyszülők szerepe",
+          "ru": "роль бабушек и дедушек"
+        },
+        {
+          "hu": "érdemes időt szánni egymásra",
+          "ru": "вывод: стоит находить время друг для друга"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Не ограничивайтесь именами и возрастом: к каждому члену семьи добавьте одну деталь (профессия, увлечение, где живёт).",
+      "Следите за притяжательными окончаниями: a szüleim, a bátyám, a húgom, a nagyszüleimnél.",
+      "На B2 переходите от рассказа к мнению: «szerintem», «ugyanakkor», «bár»."
+    ],
+    "en": [
+      "Do not stop at names and ages: add one detail for each person (job, hobby, where they live).",
+      "Mind the possessive endings: a szüleim, a bátyám, a húgom, a nagyszüleimnél.",
+      "At B2 move from description to opinion: use szerintem, ugyanakkor, bár."
+    ]
+  }
+}

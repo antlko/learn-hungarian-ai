@@ -34,7 +34,7 @@ import (
 // aiEntryPromptVersion travels with nothing yet — the entry is not stored —
 // but it is recorded in the log line, so a bad entry can be traced to the
 // template that produced it.
-const aiEntryPromptVersion = 2
+const aiEntryPromptVersion = 3
 
 // aiEntryTimeout bounds one entry. Shorter than the tutor's stream budget: an
 // entry is a few dozen tokens of JSON, and a learner waiting on a word popover
@@ -45,12 +45,22 @@ const aiEntryTimeout = 45 * time.Second
 // which starts writing an essay is cut rather than indulged.
 const aiEntryMaxTokens = 400
 
+// aiBreakdownMaxTokens is the budget of the on-demand breakdown from a plain-word
+// review card (`?detail=full`): three examples and up to six other forms.
+const aiBreakdownMaxTokens = 800
+
 // AIExample is one illustration sentence. Never material: it is not attested
 // (`internal/corpus` does not exist), it never becomes a note, and the panel
 // says so.
 type AIExample struct {
 	HU string `json:"hu"`
 	TR string `json:"tr"`
+}
+
+// AIForm is one inflected form with a short label (e.g. «мн. ч.», «в доме»).
+type AIForm struct {
+	Label string `json:"label"`
+	HU    string `json:"hu"`
 }
 
 // AIEntryResponse is a model's dictionary entry, labelled.
@@ -70,6 +80,10 @@ type AIEntryResponse struct {
 	Meanings  []string    `json:"meanings,omitempty"`
 	Morphemes []string    `json:"morphemes,omitempty"`
 	Examples  []AIExample `json:"examples,omitempty"`
+	// Forms are the word's other useful forms, only in the full breakdown
+	// (`?detail=full`, ADR-095). Displayed and labelled like everything else
+	// here; never a card, never material.
+	Forms []AIForm `json:"forms,omitempty"`
 
 	// Raw is the model's text when it could not be read as the schema. Shown
 	// as prose rather than discarded: a small model that writes a correct
@@ -104,19 +118,25 @@ func (s *Server) handleAIEntry(c fiber.Ctx) error {
 	}
 
 	lang := s.answerLang(c.Query("lang"))
-	system := aiEntrySystem(lang)
+	// The breakdown a plain-word review card asks for after an answer: more
+	// examples and the word's other forms. Same labelling, same guardrail.
+	full := c.Query("detail") == "full"
+	system, maxTokens, maxExamples := aiEntrySystem(lang), aiEntryMaxTokens, 2
+	if full {
+		system, maxTokens, maxExamples = aiBreakdownSystem(lang), aiBreakdownMaxTokens, 3
+	}
 
 	ctx, cancel := context.WithTimeout(c.Context(), aiEntryTimeout)
 	defer cancel()
 
-	text, err := client.Chat(ctx, system, form, aiEntryMaxTokens)
+	text, err := client.Chat(ctx, system, form, maxTokens)
 	if err != nil {
 		slog.WarnContext(c.Context(), "ai entry failed",
 			"user", u.ID, "form", form, "model", client.Model(), "error", err)
 		return fiber.NewError(fiber.StatusBadGateway, "errors.llmFailed")
 	}
 
-	out := parseAIEntry(text)
+	out := parseAIEntryN(text, maxExamples)
 	out.Form = form
 	out.Model = client.Model()
 	// Form is set BEFORE the attestation pass, which reads it to exclude the
@@ -174,6 +194,40 @@ Rules:
 - No prose, no markdown fences, no commentary. JSON only.`
 }
 
+// aiBreakdownSystem is the prompt of the full breakdown: examples and other
+// forms for a word the learner has just been asked about. Version 3 of
+// `.claude/prompts/word-entry.md`, "Variant: full breakdown".
+func aiBreakdownSystem(lang string) string {
+	langName := "Russian"
+	if lang != "ru" {
+		langName = "English"
+	}
+	return `You are a Hungarian-to-` + langName + ` dictionary. Reply with one JSON object and nothing else.
+
+Schema:
+{
+  "lemma":    "the dictionary form of the word",
+  "pos":      "one of: NOUN VERB ADJ ADV NUM PRON PROPN DET CONJ ADP PART INTJ",
+  "meanings": ["short gloss", "another sense"],
+  "examples": [{"hu": "a short Hungarian sentence using the word",
+                "tr": "its translation into ` + langName + `"}],
+  "forms":    [{"label": "what this form is, in ` + langName + `, two or three words",
+                "hu": "the form"}]
+}
+
+Rules:
+- Wrap every Hungarian word you write in backticks, INSIDE the quotes: "lemma": "` + "`ház`" + `".
+  Never put a backtick around a quoted value — that is not JSON and it cannot be read.
+- At most 3 meanings, meanings are in ` + langName + `, short, no sentences.
+- Exactly 3 examples, short and simple.
+- "forms" are the most useful other forms: for a noun the plural and the accusative, then
+  two or three common case forms; for a verb the present tense for én, te, ő and the past
+  for ő; for an adjective the plural and the comparative. At most 6. Skip a form you are
+  not sure exists.
+- If you do not know the word, return {"unknown": true} and nothing else.
+- No prose, no markdown fences, no commentary. JSON only.`
+}
+
 // aiEntryFields is the schema as the model is asked to write it.
 type aiEntryFields struct {
 	Unknown   bool        `json:"unknown"`
@@ -182,6 +236,7 @@ type aiEntryFields struct {
 	Meanings  []string    `json:"meanings"`
 	Morphemes []string    `json:"morphemes"`
 	Examples  []AIExample `json:"examples"`
+	Forms     []AIForm    `json:"forms"`
 }
 
 // parseAIEntry reads the model's answer, leniently.
@@ -189,7 +244,10 @@ type aiEntryFields struct {
 // Small models fence their JSON, preface it, or append a remark. None of that
 // is worth failing over, and none of it is worth guessing about either: what
 // cannot be read as the schema comes back as `raw` and is shown as prose.
-func parseAIEntry(text string) AIEntryResponse {
+func parseAIEntry(text string) AIEntryResponse { return parseAIEntryN(text, 2) }
+
+// parseAIEntryN is parseAIEntry with the example cap the prompt variant asks for.
+func parseAIEntryN(text string, maxExamples int) AIEntryResponse {
 	shown := stripFence(strings.TrimSpace(text))
 
 	// Take the outermost object, so a preface or a trailing remark is dropped
@@ -228,7 +286,17 @@ func parseAIEntry(text string) AIEntryResponse {
 			continue
 		}
 		out.Examples = append(out.Examples, AIExample{HU: hu, TR: strings.TrimSpace(stripTicks(ex.TR))})
-		if len(out.Examples) == 2 {
+		if len(out.Examples) == maxExamples {
+			break
+		}
+	}
+	for _, f := range raw.Forms {
+		hu := strings.TrimSpace(stripTicks(f.HU))
+		if hu == "" {
+			continue
+		}
+		out.Forms = append(out.Forms, AIForm{Label: strings.TrimSpace(stripTicks(f.Label)), HU: hu})
+		if len(out.Forms) == 6 {
 			break
 		}
 	}
@@ -316,6 +384,12 @@ func aiEntryHungarian(out AIEntryResponse, rawAnswer string) []string {
 	add(out.Lemma)
 	for _, ex := range out.Examples {
 		for _, w := range strings.Fields(ex.HU) {
+			add(w)
+		}
+	}
+	// The forms are the model's claim that these words exist: checked like the rest.
+	for _, f := range out.Forms {
+		for _, w := range strings.Fields(f.HU) {
 			add(w)
 		}
 	}

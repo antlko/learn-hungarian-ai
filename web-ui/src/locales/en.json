@@ -13,11 +13,177 @@
     "speak": "Speak",
     "grammar": "Grammar",
     "write": "Write",
+    "exam": "Exam",
     "library": "Library",
     "progress": "Progress",
     "users": "Accounts",
     "settings": "Settings",
     "tutor": "AI Teacher"
+  },
+  "exam": {
+    "title": "Exam preparation",
+    "subtitle": "Tickets by topic: learn the answer, the words and the phrases, then test yourself.",
+    "countdown": {
+      "days": "{n} day to the exam | {n} days to the exam",
+      "today": "The exam is today",
+      "past": "The exam date has passed. You can change it in Settings.",
+      "unset": "No exam date set. If you know it, a day count helps you plan your preparation.",
+      "set": "Set the date",
+      "change": "Change the date"
+    },
+    "todayCard": {
+      "link": "Preparation"
+    },
+    "track": {
+      "label": "Part of the exam",
+      "language": "Language (B1/B2)",
+      "culture": "Culture"
+    },
+    "summary": {
+      "language": "{ready} of {total} tickets ready",
+      "culture": "{ready} of {total} topics ready"
+    },
+    "draw": {
+      "button": "Draw a ticket",
+      "hint": {
+        "language": "A random topic: three questions and a timer.",
+        "culture": "12 questions, 2 from each topic, with a timer."
+      }
+    },
+    "today": {
+      "title": "Review today",
+      "empty": "Everything is reviewed for today. You can draw a ticket and test yourself.",
+      "hint": "A suggestion, not a schedule: tickets you are learning or have not reviewed for over a week."
+    },
+    "topics": {
+      "language": "All tickets",
+      "culture": "All topics"
+    },
+    "state": {
+      "new": "Not started",
+      "learning": "Learning",
+      "ready": "Ready"
+    },
+    "quizBest": "Best quiz: {best} of {total}",
+    "format": {
+      "title": "How the exam goes",
+      "unverified": "unconfirmed"
+    },
+    "honesty": {
+      "language": "The model answers were written by the app's author and have not been checked by a native speaker.",
+      "culture": "The source is the official study guide (BFKH, 2026-07). The quiz questions are written from it and are not questions from the real exam."
+    },
+    "mark": {
+      "label": "Ticket mark",
+      "learning": "Learning",
+      "ready": "Ready"
+    },
+    "level": {
+      "label": "Level"
+    },
+    "tabs": {
+      "label": "Parts of the ticket",
+      "answer": "Answer",
+      "questions": "Questions",
+      "words": "Words",
+      "phrases": "Phrases",
+      "tips": "Tips",
+      "facts": "Facts",
+      "quiz": "Quiz",
+      "timeline": "Dates",
+      "terms": "Terms"
+    },
+    "ladder": {
+      "title": "Memorising steps",
+      "step1": {
+        "title": "1. Read and listen",
+        "body": "Read the answer aloud and listen to how it sounds."
+      },
+      "step2": {
+        "title": "2. Some words hidden",
+        "body": "Recall the missing word. Tap a gap to peek."
+      },
+      "step3": {
+        "title": "3. Only the key cues",
+        "body": "Tell the answer from the outline. The text is hidden."
+      },
+      "step4": {
+        "title": "4. From memory",
+        "body": "Nothing is shown. Say the answer aloud, then check."
+      },
+      "listen": "Listen",
+      "stop": "Stop",
+      "peek": "Show the hidden word",
+      "translation": "Show translation",
+      "next": "Next step",
+      "restart": "Start again from step 1",
+      "fromMemory": "Say the answer aloud without looking.",
+      "showPlan": "Show the outline",
+      "showAnswer": "Show the answer"
+    },
+    "questions": {
+      "counter": "Question {n} of {total}",
+      "translate": "Translation",
+      "think": "Think and answer aloud. Then you can open the outline of the answer.",
+      "showHints": "Show the outline",
+      "ok": "Got it",
+      "again": "Again",
+      "done": "Round finished: {ok} of {total} went well.",
+      "restart": "Go through again"
+    },
+    "cards": {
+      "counter": "Card {n} of {total}",
+      "flip": "Show the answer",
+      "known": "I know it",
+      "again": "Again",
+      "done": "Deck finished: {known} known, {again} to repeat.",
+      "repeatMissed": "Repeat the missed ones",
+      "restart": "Start over",
+      "sessionNote": "Marks last only for this sitting: this is not a review schedule.",
+      "b1Only": "For B1, only B1 words are shown.",
+      "reverse": "Translation first"
+    },
+    "quiz": {
+      "counter": "Question {n} of {total}",
+      "translate": "Translation",
+      "correct": "Correct.",
+      "wrong": "Not quite. The right answer is marked.",
+      "next": "Next",
+      "finish": "Show the result",
+      "result": "Result: {score} of {total}",
+      "missed": "Where the mistakes were",
+      "yourAnswer": "Your answer",
+      "correctAnswer": "Correct answer",
+      "unanswered": "Not answered",
+      "perfect": "No mistakes.",
+      "again": "Try again"
+    },
+    "mock": {
+      "title": "A drawn ticket",
+      "guide": {
+        "language": "A guide: two minutes to prepare, three to answer. Your exam may time it differently.",
+        "culture": "A guide: 12 questions and 60 minutes, according to third-party sites and not officially confirmed. Check with the organiser."
+      },
+      "cultureIntro": "2 questions from each topic.",
+      "topic": "Ticket topic",
+      "questions": "Your questions",
+      "startPrepare": "Start preparing",
+      "prepare": "Preparation",
+      "speak": "Answer",
+      "toSpeak": "Go to the answer",
+      "finish": "Finish and check myself",
+      "timeLeft": "Time left",
+      "timeUp": "Time is up. You can carry on at your own pace.",
+      "outline": "Answer outline",
+      "selfCheck": "Compare with the outline: what did you forget to say?",
+      "retry": "Answer again",
+      "another": "Draw another",
+      "endNow": "Finish now"
+    },
+    "errors": {
+      "notFound": "There is no such ticket.",
+      "badProgress": "Could not save the mark."
+    }
   },
   "common": {
     "help": "Help",
@@ -822,7 +988,8 @@
       "all": "all words",
       "course": "words from the plan",
       "reader": "words from texts",
-      "trash": "known words"
+      "trash": "known words",
+      "words": "plain words"
     },
     "paceDone": "That's the new material for today",
     "paceDoneBody": "Everything due has been reviewed and today's ration of new words is used up. The rest is queued — that is the design.",
@@ -847,7 +1014,8 @@
       "all": "All",
       "course": "Plan",
       "reader": "Texts",
-      "trash": "Trash"
+      "trash": "Trash",
+      "words": "Words"
     },
     "scopeLabel": "where the cards came from",
     "scopeCount": "{due} due, {new} new",
@@ -911,7 +1079,30 @@
       "goRead": "Read something",
       "tune": "Adjust",
       "pile": "What to review",
+      "addWords": "Make cards from my words ({n})",
+      "addWordsHint": "One card per word you already study: the word on one side, its meaning on the other. Words marked as known are left out, and the daily limit of new words still applies.",
+      "addedWords": "Cards made: {n}",
+      "addMoreWords": "{n} more words are waiting; press again to add them.",
+      "wordsEmpty": "No word cards yet.",
       "practiceTip": "Random words, settled ones included. Answers count as a review; before a word is due memory grows less, so it takes more answers."
+    },
+    "plain": {
+      "label": "Learn words in plain form",
+      "hint": "The review opens on single words in their dictionary form, like flashcards: the word and its meaning, no sentences. Only chooses which cards are shown; the schedule and the daily limit are the same.",
+      "on": "on",
+      "off": "off"
+    },
+    "words": {
+      "add": "Add to word cards",
+      "added": "Added to word cards"
+    },
+    "breakdown": {
+      "ask": "Break this word down",
+      "asking": "Asking…",
+      "caveat": "Written by {model} on request: examples and other forms of the word. It can be wrong; nothing is saved to a card.",
+      "formsTitle": "Other forms",
+      "examplesTitle": "Examples",
+      "retry": "Ask again"
     },
     "order": {
       "label": "Order",

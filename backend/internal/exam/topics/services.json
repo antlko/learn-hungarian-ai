@@ -1,0 +1,99 @@
+{
+  "code": "services",
+  "order": 20,
+  "title": {"hu": "Pénz, bank, ügyintézés", "ru": "Деньги, банк, оформление документов", "en": "Money, bank, official matters"},
+  "hint": {
+    "ru": "Экзаменатор спрашивает, как вы платите, бывали ли на почте, в банке или в учреждении и как решаете официальные дела; на B2 — рассуждение о наличных и онлайн-услугах и советы по обращению с деньгами.",
+    "en": "Examiners ask how you pay, whether you have been to the post office, bank or an office and how you handle paperwork; at B2, cash versus digital, online versus in person, and money advice."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Van bankszámlád? Hogyan fizetsz általában: készpénzzel vagy kártyával?", "ru": "У тебя есть банковский счёт? Как ты обычно платишь: наличными или картой?"},
+    {"level": "B1", "hu": "Voltál már a postán? Mit intéztél ott?", "ru": "Ты бывал на почте? Что ты там оформлял?"},
+    {"level": "B1", "hu": "Hogyan szoktad intézni a hivatalos ügyeket?", "ru": "Как ты обычно решаешь официальные дела?"},
+    {"level": "B1", "hu": "Mire költöd a legtöbb pénzt?", "ru": "На что ты тратишь больше всего денег?"},
+    {"level": "B2", "hu": "Szerinted a készpénz hamarosan eltűnik? Miért?", "ru": "Как ты думаешь, наличные скоро исчезнут? Почему?"},
+    {"level": "B2", "hu": "Miben különbözik az ügyintézés Magyarországon és az országodban?", "ru": "Чем отличается оформление документов в Венгрии и в твоей стране?"},
+    {"level": "B2", "hu": "Szerinted jobb az ügyeket online intézni, vagy személyesen?", "ru": "Как ты думаешь, лучше решать дела онлайн или лично?"},
+    {"level": "B2", "hu": "Mit tanácsolnál egy fiatalnak, hogyan bánjon okosan a pénzzel?", "ru": "Что бы ты посоветовал молодому человеку, как разумно обращаться с деньгами?"}
+  ],
+  "vocab": [
+    {"hu": "pénz", "ru": "деньги", "en": "money", "ex": "Nincs nálam elég pénz.", "exRu": "У меня с собой недостаточно денег.", "level": "B1"},
+    {"hu": "bankszámla", "ru": "банковский счёт", "en": "bank account", "ex": "Nyitottam egy bankszámlát.", "exRu": "Я открыл банковский счёт.", "level": "B1"},
+    {"hu": "bankkártya", "ru": "банковская карта", "en": "bank card", "ex": "Általában bankkártyával fizetek.", "exRu": "Обычно я плачу банковской картой.", "level": "B1"},
+    {"hu": "készpénz", "ru": "наличные", "en": "cash", "ex": "A piacon készpénzzel fizetek.", "exRu": "На рынке я плачу наличными.", "level": "B1"},
+    {"hu": "bankautomata", "ru": "банкомат", "en": "ATM", "ex": "A bankautomata a sarkon van.", "exRu": "Банкомат на углу.", "level": "B1"},
+    {"hu": "számla", "ru": "счёт (за услуги), квитанция", "en": "bill, invoice", "ex": "A villanyszámlát minden hónapban kifizetem.", "exRu": "Счёт за электричество я оплачиваю каждый месяц.", "level": "B1"},
+    {"hu": "posta", "ru": "почта", "en": "post office", "ex": "A postán feladok egy csomagot.", "exRu": "На почте я отправляю посылку.", "level": "B1"},
+    {"hu": "csomag", "ru": "посылка", "en": "parcel", "ex": "Ma érkezett egy csomagom.", "exRu": "Сегодня мне пришла посылка.", "level": "B1"},
+    {"hu": "levél", "ru": "письмо", "en": "letter", "ex": "Ajánlott levelet kaptam.", "exRu": "Я получил заказное письмо.", "level": "B1"},
+    {"hu": "hivatal", "ru": "учреждение, ведомство", "en": "office, authority", "ex": "Holnap el kell mennem a hivatalba.", "exRu": "Завтра мне нужно сходить в учреждение.", "level": "B1"},
+    {"hu": "igazolvány", "ru": "удостоверение личности", "en": "ID card", "ex": "Vidd magaddal az igazolványodat!", "exRu": "Возьми с собой удостоверение личности!", "level": "B1"},
+    {"hu": "időpont", "ru": "назначенное время, запись", "en": "appointment", "ex": "Időpontot kell foglalnom az ügyintézéshez.", "exRu": "Мне нужно записаться на приём для оформления.", "level": "B1"},
+    {"hu": "kitölteni", "ru": "заполнить", "en": "to fill in", "ex": "Kitöltöttem az űrlapot.", "exRu": "Я заполнил бланк.", "level": "B1"},
+    {"hu": "aláírni", "ru": "подписать", "en": "to sign", "ex": "Itt kell aláírnia.", "exRu": "Здесь вам нужно расписаться.", "level": "B1"},
+    {"hu": "felvenni", "ru": "снимать (деньги); брать", "en": "to withdraw (money)", "ex": "Pénzt veszek fel a bankautomatából.", "exRu": "Я снимаю деньги в банкомате.", "level": "B1"},
+    {"hu": "befizetni", "ru": "оплатить, внести платёж", "en": "to pay in", "ex": "Befizettem a számlát a postán.", "exRu": "Я оплатил счёт на почте.", "level": "B1"},
+    {"hu": "ügyintézés", "ru": "оформление, решение официальных дел", "en": "handling official matters, paperwork", "ex": "Az ügyintézés néha sok időt vesz igénybe.", "exRu": "Оформление иногда занимает много времени.", "level": "B2"},
+    {"hu": "űrlap", "ru": "бланк, форма", "en": "form", "ex": "Ki kell töltenem egy űrlapot.", "exRu": "Мне нужно заполнить бланк.", "level": "B2"},
+    {"hu": "igazolás", "ru": "справка", "en": "certificate, confirmation", "ex": "Az orvostól igazolást kértem.", "exRu": "Я попросил у врача справку.", "level": "B2"},
+    {"hu": "határidő", "ru": "срок", "en": "deadline", "ex": "A határidő jövő péntek.", "exRu": "Срок — следующая пятница.", "level": "B2"},
+    {"hu": "díj", "ru": "плата, сбор", "en": "fee", "ex": "Az útlevél kiállításáért díjat kell fizetni.", "exRu": "За выдачу паспорта нужно платить сбор.", "level": "B2"},
+    {"hu": "átutalás", "ru": "банковский перевод", "en": "bank transfer", "ex": "Az átutalás egy-két munkanapig tart.", "exRu": "Перевод занимает один-два рабочих дня.", "level": "B2"},
+    {"hu": "hitel", "ru": "кредит", "en": "loan, credit", "ex": "Sokan hitelt vesznek fel a lakásvásárláshoz.", "exRu": "Многие берут кредит на покупку квартиры.", "level": "B2"},
+    {"hu": "kamat", "ru": "процент (по кредиту, вкладу)", "en": "interest", "ex": "A hitel kamata nagyon magas.", "exRu": "Процент по кредиту очень высокий.", "level": "B2"}
+  ],
+  "phrases": [
+    {"hu": "Szeretnék egy bankszámlát nyitni.", "ru": "Я хотел бы открыть банковский счёт."},
+    {"hu": "Kártyával is lehet fizetni?", "ru": "Можно ли заплатить картой?"},
+    {"hu": "Pénzt szeretnék felvenni.", "ru": "Я хотел бы снять деньги."},
+    {"hu": "Szeretném feladni ezt a csomagot.", "ru": "Я хотел бы отправить эту посылку."},
+    {"hu": "Milyen iratokra van szükségem?", "ru": "Какие документы мне нужны?"},
+    {"hu": "Hol kell kitölteni ezt az űrlapot?", "ru": "Где нужно заполнить этот бланк?"},
+    {"hu": "Időpontot szeretnék foglalni.", "ru": "Я хотел бы записаться на приём."},
+    {"hu": "Mikor van a határidő?", "ru": "Когда срок?"},
+    {"hu": "Elnézést, melyik ablaknál intézhetem ezt az ügyet?", "ru": "Извините, у какого окошка я могу решить этот вопрос?"},
+    {"hu": "Átutalással szeretném kifizetni a számlát.", "ru": "Я хотел бы оплатить счёт банковским переводом."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Van bankszámlám egy magyar banknál, és a bankkártyámat majdnem mindenhol használom. Boltban és étteremben általában kártyával fizetek, de a piacon inkább készpénzzel. A villanyszámlát és az internetet átutalással fizetem ki. A telefonomon van egy bankalkalmazás, ezért nem kell minden hónapban bankba mennem. Tavaly egyszer a postán voltam, mert csomagot kaptam, és el kellett mennem érte. Megmutattam az igazolványomat, aláírtam egy papírt, és megkaptam a csomagot. Egyszer a hivatalban is intéztem egy ügyet. Időpontot foglaltam, mert nem akartam sokáig várni. Kitöltöttem egy űrlapot, és kérdeztem is a hivatalnoktól, mert nem mindent értettem. Ő nagyon segítőkész volt. A legtöbb pénzt a lakásra és az ételre költöm.",
+      "ru": "У меня есть счёт в венгерском банке, и банковской картой я пользуюсь почти везде. В магазине и в ресторане я обычно плачу картой, а на рынке скорее наличными. Счёт за электричество и интернет я оплачиваю банковским переводом. В телефоне у меня есть банковское приложение, поэтому мне не нужно каждый месяц ходить в банк. В прошлом году я один раз был на почте, потому что мне пришла посылка и за ней нужно было идти. Я показал удостоверение личности, подписал бумагу и получил посылку. Один раз я решал вопрос и в учреждении. Я записался заранее, потому что не хотел долго ждать. Я заполнил бланк и ещё задавал вопросы сотруднику, потому что не всё понял. Он был очень отзывчивым. Больше всего денег я трачу на жильё и еду.",
+      "outline": [
+        {"hu": "bankszámla, bankkártya", "ru": "банковский счёт, карта"},
+        {"hu": "bolt: kártya, piac: készpénz", "ru": "магазин: карта, рынок: наличные"},
+        {"hu": "számlák: átutalás, bankalkalmazás", "ru": "счета: перевод, банковское приложение"},
+        {"hu": "posta: csomag, igazolvány, aláírás", "ru": "почта: посылка, удостоверение, подпись"},
+        {"hu": "hivatal: időpont, űrlap", "ru": "учреждение: запись, бланк"},
+        {"hu": "a hivatalnok segítőkész volt", "ru": "сотрудник был отзывчив"},
+        {"hu": "mire költöm a pénzt: lakás, étel", "ru": "на что трачу деньги: жильё, еда"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a készpénz nem tűnik el teljesen, de egyre kevésbé lesz fontos. Ma már sok helyen telefonnal vagy kártyával fizetünk, ami gyorsabb és kényelmesebb. Ugyanakkor úgy gondolom, hogy a készpénznek is van előnye: segít átlátni, mennyit költünk, és nem kell hozzá internet vagy áram. Ezért szerintem mindkettőre szükség van.\n\nAz ügyintézésről azt tapasztalom, hogy sok minden online is megoldható, de a papírmunka még mindig sok időt vesz igénybe. Ha összehasonlítom a hivatalokat az országomban és Magyarországon, azt látom, hogy mindenhol hosszú az út egy ügy elintézéséig, bár a digitális lehetőségek már sokat segítenek. Én általában az online ügyintézést választom, mert nem kell sorban állnom, és bármikor elintézhetem a dolgokat. Ha viszont bonyolult az ügy, inkább személyesen megyek, mert egy hivatalnokkal könnyebb tisztázni a kérdéseket.\n\nHa egy fiatal tanácsot kérne tőlem a pénzről, azt mondanám neki, hogy minden hónapban tegyen félre egy kis összeget, még akkor is, ha csak keveset tud. Érdemes felírni a kiadásokat, és csak azt megvenni, amire valóban szükség van. Nem ajánlanám, hogy hitelt vegyen fel olyasmire, amit nem tud visszafizetni. Szerintem a pénz nem cél, hanem eszköz, amely szabadságot adhat, ha okosan bánunk vele.",
+      "ru": "Я думаю, что наличные полностью не исчезнут, но будут играть всё меньшую роль. Сегодня во многих местах мы платим телефоном или картой, это быстрее и удобнее. Вместе с тем я считаю, что и у наличных есть преимущество: они помогают видеть, сколько мы тратим, и для них не нужны ни интернет, ни электричество. Поэтому, по-моему, нужно и то и другое.\n\nЧто касается оформления дел, я замечаю, что многое можно решить онлайн, но бумажная работа всё ещё занимает много времени. Если сравнить учреждения в моей стране и в Венгрии, везде путь до решения вопроса долгий, хотя цифровые возможности уже сильно помогают. Обычно я выбираю онлайн, потому что не нужно стоять в очереди и можно решить дела в любое время. Но если вопрос сложный, я лучше пойду лично, потому что с сотрудником проще прояснить вопросы.\n\nЕсли бы молодой человек попросил у меня совета о деньгах, я сказал бы ему каждый месяц откладывать небольшую сумму, пусть даже совсем немного. Стоит записывать расходы и покупать только то, что действительно нужно. Я не советовал бы брать кредит на то, что невозможно вернуть. По-моему, деньги — не цель, а средство, которое может дать свободу, если с ним разумно обращаться.",
+      "outline": [
+        {"hu": "a készpénz nem tűnik el, de kevésbé fontos", "ru": "наличные не исчезнут, но станут менее важны"},
+        {"hu": "kártya, telefon: gyors; készpénz: áttekinthető", "ru": "карта, телефон: быстро; наличные: контроль трат"},
+        {"hu": "ügyintézés: online és papírmunka", "ru": "оформление: онлайн и бумажная работа"},
+        {"hu": "összehasonlítás: az országom és Magyarország", "ru": "сравнение: моя страна и Венгрия"},
+        {"hu": "online: nincs sor; bonyolult ügy: személyesen", "ru": "онлайн: нет очереди; сложное дело: лично"},
+        {"hu": "tanács fiatalnak: félretenni, kiadások", "ru": "совет молодому: откладывать, учёт расходов"},
+        {"hu": "a pénz eszköz, nem cél", "ru": "деньги — средство, а не цель"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Опирайтесь на повседневные ситуации: оплата картой, посылка на почте, запись в учреждение.",
+      "Выучите вежливые формулы для учреждений: «Szeretnék…», «Elnézést…», «Milyen iratokra van szükségem?».",
+      "На B2 сравнивайте онлайн и личное обращение: плюсы и минусы каждого, затем ваш вывод."
+    ],
+    "en": [
+      "Draw on everyday situations: paying by card, a parcel at the post office, booking an appointment at an office.",
+      "Learn polite formulas for offices: \"Szeretnék…\", \"Elnézést…\", \"Milyen iratokra van szükségem?\".",
+      "At B2 compare online and in person: pros and cons of each, then your conclusion."
+    ]
+  }
+}

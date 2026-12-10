@@ -32,12 +32,23 @@ const (
 	// the opposite of what the button promised. Getting a word back into
 	// review is one explicit action — restore.
 	ScopeTrash Scope = "trash"
+	// ScopeWords is the plain-word deck: notes of kind 'vocab', one card per
+	// direction (recognize + produce) on a lemma in dictionary form, never a
+	// sentence. It is a FOURTH pile outside the arithmetic: `all == course +
+	// reader` still holds because the three exclude vocab notes, so adding a
+	// word card never changes a sentence number. One FSRS state space, the
+	// daily new budget stays global (ADR-095).
+	ScopeWords Scope = "words"
 )
+
+// NotVocab keeps plain-word notes out of the sentence piles.
+const NotVocab = ` AND n.kind <> 'vocab'`
 
 // Scopes in the order the UI draws them. The trash is absent on purpose: it has
 // its own screen, and a tab strip whose numbers must add up cannot carry a pile
 // that is outside the arithmetic.
-var Scopes = []Scope{ScopeAll, ScopeCourse, ScopeReader}
+// The plain-word pile is last and outside `all == course + reader`.
+var Scopes = []Scope{ScopeAll, ScopeCourse, ScopeReader, ScopeWords}
 
 // ParseScope maps a query parameter to a Scope.
 //
@@ -58,7 +69,7 @@ func ParseScope(s string) (Scope, bool) {
 	switch Scope(s) {
 	case "":
 		return ScopeAll, true
-	case ScopeAll, ScopeCourse, ScopeReader, ScopeTrash:
+	case ScopeAll, ScopeCourse, ScopeReader, ScopeTrash, ScopeWords:
 		return Scope(s), true
 	}
 	if rest, ok := strings.CutPrefix(s, "text:"); ok {
@@ -106,16 +117,18 @@ func (s Scope) filter() string {
 	switch s {
 	case ScopeTrash:
 		return ` AND n.trashed_at IS NOT NULL`
+	case ScopeWords:
+		return NotTrashed + ` AND n.kind = 'vocab'`
 	case ScopeCourse:
-		return NotTrashed + ` AND n.source LIKE 'course:%'`
+		return NotTrashed + NotVocab + ` AND n.source LIKE 'course:%'`
 	case ScopeReader:
-		return NotTrashed + ` AND n.source NOT LIKE 'course:%'`
+		return NotTrashed + NotVocab + ` AND n.source NOT LIKE 'course:%'`
 	}
 	if id, ok := s.TextID(); ok {
-		return NotTrashed + ` AND n.id IN (SELECT note_id FROM note_origin WHERE text_id = ` +
+		return NotTrashed + NotVocab + ` AND n.id IN (SELECT note_id FROM note_origin WHERE text_id = ` +
 			strconv.FormatInt(id, 10) + `)`
 	}
-	return NotTrashed
+	return NotTrashed + NotVocab
 }
 
 // NotTrashed is the clause every deck query needs, exported for the handful

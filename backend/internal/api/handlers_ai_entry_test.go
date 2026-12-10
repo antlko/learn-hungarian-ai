@@ -217,3 +217,29 @@ func TestAskingForAnEntryStoresNothing(t *testing.T) {
 		}
 	}
 }
+
+// The full breakdown (`?detail=full`, ADR-095) keeps three examples and reads
+// the other forms; the default entry still caps at two and ignores none.
+func TestParseAIEntryBreakdown(t *testing.T) {
+	t.Parallel()
+	answer := "{\"lemma\":\"`ház`\",\"meanings\":[\"дом\"]," +
+		"\"examples\":[{\"hu\":\"`A ház nagy.`\",\"tr\":\"a\"},{\"hu\":\"b\",\"tr\":\"b\"},{\"hu\":\"c\",\"tr\":\"c\"}]," +
+		"\"forms\":[{\"label\":\"мн. ч.\",\"hu\":\"`házak`\"},{\"label\":\"empty\",\"hu\":\"\"}]}"
+	full := parseAIEntryN(answer, 3)
+	if len(full.Examples) != 3 || len(full.Forms) != 1 || full.Forms[0].HU != "házak" {
+		t.Fatalf("breakdown = %+v", full)
+	}
+	if got := parseAIEntry(answer); len(got.Examples) != 2 {
+		t.Errorf("default entry kept %d examples, want 2", len(got.Examples))
+	}
+	words := aiEntryHungarian(full, answer)
+	found := false
+	for _, w := range words {
+		if w == "házak" {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("forms are not attestation-checked: %v", words)
+	}
+}

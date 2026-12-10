@@ -1,6 +1,9 @@
 package api
 
-import "tanulom/internal/drill"
+import (
+	"tanulom/internal/drill"
+	"tanulom/internal/exam"
+)
 
 // Data-transfer objects. These are the wire contract; web-ui/src/types mirrors
 // them in camelCase. Change both together, and update docs/API.md in the same
@@ -501,4 +504,81 @@ type TopicExamplesResponse struct {
 type FeatureExamplesDTO struct {
 	FeatureID string          `json:"featureId"`
 	Examples  []drill.Example `json:"examples"`
+}
+
+// ── «Подготовка к экзамену» (ADR-096) ─────────────────────────────────────
+// Authored content is returned as the embedded catalogue has it (exam.Topic,
+// exam.CultureTopic). Progress is the learner's own marks; "due" is a plain
+// suggestion rule, not a schedule.
+
+// ExamProgressDTO is the learner's mark on one ticket. State is "new" when the
+// learner has no row yet.
+type ExamProgressDTO struct {
+	State       string `json:"state"` // new | learning | ready
+	Step        int    `json:"step"`  // 0..4, the memorising ladder (language)
+	QuizBest    *int   `json:"quizBest"`
+	QuizTotal   *int   `json:"quizTotal"`
+	RehearsedAt string `json:"rehearsedAt"` // RFC 3339, empty when never
+	Due         bool   `json:"due"`         // not ready, or not rehearsed for 7+ days
+}
+
+// ExamTopicSummaryDTO is one ticket in the list.
+type ExamTopicSummaryDTO struct {
+	Code     string          `json:"code"`
+	Order    int             `json:"order"`
+	Title    exam.Text       `json:"title"`
+	Progress ExamProgressDTO `json:"progress"`
+}
+
+// ExamTrackDTO is one track: its tickets, the readiness count and the few
+// codes suggested for today (most overdue first).
+type ExamTrackDTO struct {
+	Topics []ExamTopicSummaryDTO `json:"topics"`
+	Ready  int                   `json:"ready"`
+	Total  int                   `json:"total"`
+	Today  []string              `json:"today"`
+}
+
+// ExamResponse is GET /api/exam.
+type ExamResponse struct {
+	ExamDate string       `json:"examDate"` // YYYY-MM-DD from settings, "" when unset
+	DaysLeft *int         `json:"daysLeft"` // null when unset or past
+	Past     bool         `json:"past"`     // the date is behind us
+	Language ExamTrackDTO `json:"language"`
+	Culture  ExamTrackDTO `json:"culture"`
+	Formats  exam.Formats `json:"formats"`
+}
+
+// ExamLanguageTopicResponse is GET /api/exam/language/:code.
+type ExamLanguageTopicResponse struct {
+	Topic    exam.Topic      `json:"topic"`
+	Progress ExamProgressDTO `json:"progress"`
+}
+
+// ExamCultureTopicResponse is GET /api/exam/culture/:code.
+type ExamCultureTopicResponse struct {
+	Topic    exam.CultureTopic `json:"topic"`
+	Progress ExamProgressDTO   `json:"progress"`
+}
+
+// ExamProgressRequest is PUT /api/exam/:track/:code/progress. Every field is
+// optional; an absent one is left as it was. Rehearsed stamps "now".
+type ExamProgressRequest struct {
+	State     *string `json:"state"` // learning | ready
+	Step      *int    `json:"step"`  // 0..4
+	QuizBest  *int    `json:"quizBest"`
+	QuizTotal *int    `json:"quizTotal"`
+	Rehearsed bool    `json:"rehearsed"`
+}
+
+// ExamMockQuestionDTO is one question of the culture mock, with its topic.
+type ExamMockQuestionDTO struct {
+	Topic string            `json:"topic"`
+	Quiz  exam.QuizQuestion `json:"quiz"`
+}
+
+// ExamCultureMockResponse is GET /api/exam/culture/mock: two random questions
+// from each topic, shuffled within the topic order.
+type ExamCultureMockResponse struct {
+	Questions []ExamMockQuestionDTO `json:"questions"`
 }

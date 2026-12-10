@@ -1,0 +1,379 @@
+{
+  "code": "hobby",
+  "order": 11,
+  "title": {
+    "hu": "Szabadidő, hobbi",
+    "ru": "Свободное время и хобби",
+    "en": "Free time and hobbies"
+  },
+  "hint": {
+    "ru": "Расскажите, чем вы занимаетесь в свободное время, что делали в выходные и почему это вам нравится. На B2 рассуждайте о роли хобби и о времени, проведённом с телефоном.",
+    "en": "Tell what you do in your free time, what you did at the weekend and why you enjoy it. At B2 discuss the role of hobbies and time spent on the phone."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Mit csinálsz a szabadidődben?",
+      "ru": "Что ты делаешь в свободное время?"
+    },
+    {
+      "level": "B1",
+      "hu": "Van valamilyen hobbid?",
+      "ru": "Есть ли у тебя хобби?"
+    },
+    {
+      "level": "B1",
+      "hu": "Mit csináltál a múlt hétvégén?",
+      "ru": "Что ты делал(а) в прошлые выходные?"
+    },
+    {
+      "level": "B1",
+      "hu": "Szoktál sorozatot nézni vagy könyvet olvasni?",
+      "ru": "Ты смотришь сериалы или читаешь книги?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted miért fontos, hogy az embernek legyen hobbija?",
+      "ru": "Как ты думаешь, почему важно, чтобы у человека было хобби?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mit gondolsz, a mai emberek több vagy kevesebb szabadidővel rendelkeznek, mint régen?",
+      "ru": "Как ты думаешь, у людей сегодня больше или меньше свободного времени, чем раньше?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mi a véleményed arról, hogy sokan a szabadidejüket a telefonjukon töltik?",
+      "ru": "Что ты думаешь о том, что многие проводят свободное время в телефоне?"
+    },
+    {
+      "level": "B2",
+      "hu": "Ha lenne egy szabad éved, mivel töltenéd?",
+      "ru": "Если бы у тебя был свободный год, чем бы ты его заполнил(а)?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "szabadidő",
+      "ru": "свободное время",
+      "en": "free time",
+      "ex": "A szabadidőmben szeretek olvasni.",
+      "exRu": "В свободное время я люблю читать.",
+      "level": "B1"
+    },
+    {
+      "hu": "hobbi",
+      "ru": "хобби",
+      "en": "hobby",
+      "ex": "A hobbim a fényképezés.",
+      "exRu": "Моё хобби — фотография.",
+      "level": "B1"
+    },
+    {
+      "hu": "olvasni",
+      "ru": "читать",
+      "en": "to read",
+      "ex": "Este szívesen olvasok egy órát.",
+      "exRu": "Вечером я с удовольствием читаю час.",
+      "level": "B1"
+    },
+    {
+      "hu": "könyv",
+      "ru": "книга",
+      "en": "book",
+      "ex": "Most egy érdekes magyar könyvet olvasok.",
+      "exRu": "Сейчас я читаю интересную венгерскую книгу.",
+      "level": "B1"
+    },
+    {
+      "hu": "film",
+      "ru": "фильм",
+      "en": "film",
+      "ex": "Tegnap megnéztünk egy jó filmet.",
+      "exRu": "Вчера мы посмотрели хороший фильм.",
+      "level": "B1"
+    },
+    {
+      "hu": "sorozat",
+      "ru": "сериал",
+      "en": "series",
+      "ex": "Este szeretek sorozatot nézni.",
+      "exRu": "Вечером я люблю смотреть сериал.",
+      "level": "B1"
+    },
+    {
+      "hu": "zene",
+      "ru": "музыка",
+      "en": "music",
+      "ex": "Munka közben zenét hallgatok.",
+      "exRu": "Во время работы я слушаю музыку.",
+      "level": "B1"
+    },
+    {
+      "hu": "főzni",
+      "ru": "готовить (еду)",
+      "en": "to cook",
+      "ex": "Hétvégén szeretek főzni.",
+      "exRu": "По выходным я люблю готовить.",
+      "level": "B1"
+    },
+    {
+      "hu": "kertészkedés",
+      "ru": "садоводство, возня в саду",
+      "en": "gardening",
+      "ex": "A kertészkedés megnyugtat.",
+      "exRu": "Работа в саду меня успокаивает.",
+      "level": "B1"
+    },
+    {
+      "hu": "fényképezni",
+      "ru": "фотографировать",
+      "en": "to take photos",
+      "ex": "A kirándulásokon sokat fényképezek.",
+      "exRu": "В походах я много фотографирую.",
+      "level": "B1"
+    },
+    {
+      "hu": "rajzolni",
+      "ru": "рисовать",
+      "en": "to draw",
+      "ex": "Gyerekkoromban sokat rajzoltam.",
+      "exRu": "В детстве я много рисовал(а).",
+      "level": "B1"
+    },
+    {
+      "hu": "gyűjteni",
+      "ru": "собирать, коллекционировать",
+      "en": "to collect",
+      "ex": "A nagyapám régi bélyegeket gyűjtött.",
+      "exRu": "Мой дедушка собирал старые марки.",
+      "level": "B1"
+    },
+    {
+      "hu": "társasjáték",
+      "ru": "настольная игра",
+      "en": "board game",
+      "ex": "Karácsonyra egy új társasjátékot kaptam.",
+      "exRu": "На Рождество мне подарили новую настольную игру.",
+      "level": "B1"
+    },
+    {
+      "hu": "koncert",
+      "ru": "концерт",
+      "en": "concert",
+      "ex": "Jövő héten koncertre megyünk.",
+      "exRu": "На следующей неделе мы идём на концерт.",
+      "level": "B1"
+    },
+    {
+      "hu": "múzeum",
+      "ru": "музей",
+      "en": "museum",
+      "ex": "Vasárnap a múzeumba megyünk.",
+      "exRu": "В воскресенье мы идём в музей.",
+      "level": "B1"
+    },
+    {
+      "hu": "kiállítás",
+      "ru": "выставка",
+      "en": "exhibition",
+      "ex": "A kiállítás ingyenes.",
+      "exRu": "Выставка бесплатная.",
+      "level": "B1"
+    },
+    {
+      "hu": "barkácsolni",
+      "ru": "мастерить",
+      "en": "to do DIY, to tinker",
+      "ex": "Az apám szeret barkácsolni.",
+      "exRu": "Мой отец любит мастерить.",
+      "level": "B1"
+    },
+    {
+      "hu": "séta",
+      "ru": "прогулка",
+      "en": "walk",
+      "ex": "Vacsora után mindig teszünk egy sétát.",
+      "exRu": "После ужина мы всегда выходим погулять.",
+      "level": "B1"
+    },
+    {
+      "hu": "pihenni",
+      "ru": "отдыхать",
+      "en": "to rest",
+      "ex": "Hétvégén szeretek otthon pihenni.",
+      "exRu": "По выходным я люблю отдыхать дома.",
+      "level": "B1"
+    },
+    {
+      "hu": "unatkozni",
+      "ru": "скучать",
+      "en": "to be bored",
+      "ex": "Soha nem unatkozom, mert mindig van mit csinálni.",
+      "exRu": "Мне никогда не скучно, потому что всегда есть чем заняться.",
+      "level": "B1"
+    },
+    {
+      "hu": "szórakozás",
+      "ru": "развлечение",
+      "en": "entertainment, fun",
+      "ex": "A mozi jó szórakozás.",
+      "exRu": "Кино — хорошее развлечение.",
+      "level": "B2"
+    },
+    {
+      "hu": "érdeklődés",
+      "ru": "интерес",
+      "en": "interest",
+      "ex": "Nagy az érdeklődésem a történelem iránt.",
+      "exRu": "У меня большой интерес к истории.",
+      "level": "B2"
+    },
+    {
+      "hu": "hangszer",
+      "ru": "музыкальный инструмент",
+      "en": "musical instrument",
+      "ex": "Szeretnék megtanulni egy új hangszeren játszani.",
+      "exRu": "Я хотел(а) бы научиться играть на новом инструменте.",
+      "level": "B2"
+    },
+    {
+      "hu": "találkozni",
+      "ru": "встречаться",
+      "en": "to meet",
+      "ex": "Hétvégén a barátaimmal találkozom.",
+      "exRu": "В выходные я встречаюсь с друзьями.",
+      "level": "B1"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "A szabadidőmben szívesen olvasok vagy sétálok.",
+      "ru": "В свободное время я с удовольствием читаю или гуляю."
+    },
+    {
+      "hu": "Már évek óta gitározom.",
+      "ru": "Я играю на гитаре уже несколько лет."
+    },
+    {
+      "hu": "Hétvégén általában a barátaimmal találkozom.",
+      "ru": "В выходные я обычно встречаюсь с друзьями."
+    },
+    {
+      "hu": "Múlt vasárnap moziban voltunk.",
+      "ru": "В прошлое воскресенье мы были в кино."
+    },
+    {
+      "hu": "Nagyon érdekel a fényképezés.",
+      "ru": "Меня очень интересует фотография."
+    },
+    {
+      "hu": "Ha unatkozom, főzök vagy zenét hallgatok.",
+      "ru": "Когда мне скучно, я готовлю или слушаю музыку."
+    },
+    {
+      "hu": "Szerintem a hobbi segít kikapcsolódni a munka után.",
+      "ru": "По-моему, хобби помогает отвлечься после работы."
+    },
+    {
+      "hu": "Sokan túl sok időt töltenek a telefonjukkal.",
+      "ru": "Многие проводят слишком много времени с телефоном."
+    },
+    {
+      "hu": "Ha lenne több szabadidőm, megtanulnék zongorázni.",
+      "ru": "Если бы у меня было больше свободного времени, я бы научился (научилась) играть на пианино."
+    },
+    {
+      "hu": "Az ember akkor tud igazán pihenni, ha néha kikapcsolja a telefonját.",
+      "ru": "По-настоящему отдохнуть можно, только если иногда выключаешь телефон."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "A szabadidőmben a legszívesebben olvasok és főzök. Hétköznap sajnos kevés időm van, de este általában olvasok egy keveset, vagy megnézek egy sorozatot. Hétvégén gyakran találkozom a barátaimmal, együtt kávézunk vagy sétálunk a Duna-parton. Múlt szombaton elmentünk egy kiállításra a belvárosban, utána pedig vacsoráztunk egy kis étteremben. A hobbim a fényképezés is: kirándulásokon mindig viszem magammal a fényképezőgépemet. Régen gitároztam, de már nincs rá időm. Szeretném újra elkezdeni, mert nagyon szerettem. Nem szeretek otthon unatkozni, ezért mindig próbálok csinálni valami érdekeset. Szeretem a természetet is, ezért nyáron gyakran kirándulunk a Budai-hegységben. Ilyenkor órákig sétálunk, és én fényképezek.",
+      "ru": "В свободное время я больше всего люблю читать и готовить. В будни, к сожалению, у меня мало времени, но вечером я обычно немного читаю или смотрю сериал. В выходные я часто встречаюсь с друзьями, мы вместе пьём кофе или гуляем по набережной Дуная. В прошлую субботу мы сходили на выставку в центре города, а потом поужинали в небольшом ресторане. Моё хобби — ещё и фотография: в походы я всегда беру с собой фотоаппарат. Раньше я играл(а) на гитаре, но теперь на это нет времени. Я хотел(а) бы начать снова, потому что мне это очень нравилось. Я не люблю скучать дома, поэтому всегда стараюсь делать что-нибудь интересное. Я также люблю природу, поэтому летом мы часто ходим в походы в Будайские горы. Мы гуляем по нескольку часов, а я фотографирую.",
+      "outline": [
+        {
+          "hu": "olvasás és főzés",
+          "ru": "чтение и готовка"
+        },
+        {
+          "hu": "hétköznap: olvasás, sorozat",
+          "ru": "в будни: чтение, сериал"
+        },
+        {
+          "hu": "hétvége: barátok, séta",
+          "ru": "выходные: друзья, прогулки"
+        },
+        {
+          "hu": "múlt szombat: kiállítás",
+          "ru": "прошлая суббота: выставка"
+        },
+        {
+          "hu": "fényképezés",
+          "ru": "фотография"
+        },
+        {
+          "hu": "régi hobbi: gitár",
+          "ru": "прежнее хобби: гитара"
+        },
+        {
+          "hu": "nem szeretek unatkozni",
+          "ru": "не люблю скучать"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem nagyon fontos, hogy az embernek legyen hobbija, mert ez segít kikapcsolódni a munka vagy a tanulás után. Aki csak dolgozik, az hosszú távon kiég, és a hobbi ilyenkor jó ellenszer. Ráadásul új embereket is megismerhetünk, akik hasonló dolgok iránt érdeklődnek.\n\nSokan úgy érzik, hogy manapság kevesebb szabadidejük van, mint régen. Ez részben igaz, hiszen a munka gyakran hazáig is elkísér minket az e-mailek és az üzenetek miatt. Ugyanakkor úgy gondolom, hogy a szabadidő egy részét mi magunk pazaroljuk el. Sokan órákat töltenek a telefonjukon, és utána azt mondják, hogy nem volt idejük semmire. Bár a közösségi média szórakoztató, szerintem nem pihentet igazán, inkább elfárasztja az embert. Én például akkor érzem magam igazán jól, ha hétvégén kikapcsolom az értesítéseket, és elmegyek sétálni.\n\nHa lenne egy szabad évem, először is utaznék, és megtanulnék egy új hangszeren játszani. Szeretnék önkénteskedni is, mert úgy érezném, hogy hasznos dolgot csinálok. Egy év alatt szerintem sokat fejlődnék, és új szokásokat alakítanék ki. Úgy gondolom, hogy az igazi pihenés az, amikor az ember olyasmivel foglalkozik, amit szeret, és közben nem a telefonját nézi.",
+      "ru": "По-моему, очень важно, чтобы у человека было хобби, потому что оно помогает отвлечься после работы или учёбы. Кто только работает, тот со временем выгорает, и хобби в такой момент — хорошее противоядие. К тому же мы можем познакомиться с новыми людьми, которых интересует то же, что и нас.\n\nМногие чувствуют, что сегодня у них меньше свободного времени, чем раньше. Отчасти это правда, ведь из-за электронных писем и сообщений работа часто провожает нас до самого дома. Но я думаю, что часть свободного времени мы тратим впустую сами. Многие часами сидят в телефоне, а потом говорят, что ни на что не было времени. Хотя социальные сети развлекают, по-моему, они не дают настоящего отдыха, а скорее утомляют. Я, например, чувствую себя по-настоящему хорошо, когда в выходные отключаю уведомления и иду гулять.\n\nЕсли бы у меня был свободный год, я бы прежде всего попутешествовал(а) и научился (научилась) играть на новом инструменте. Я хотел(а) бы также заняться волонтёрством, потому что чувствовал(а) бы, что делаю полезное дело. За год, по-моему, я бы многому научился (научилась) и выработал(а) бы новые привычки. Я думаю, настоящий отдых — это когда человек занимается тем, что любит, и при этом не смотрит в телефон.",
+      "outline": [
+        {
+          "hu": "miért kell hobbi: kikapcsolódás",
+          "ru": "зачем хобби: отвлечься"
+        },
+        {
+          "hu": "új emberek, közös érdeklődés",
+          "ru": "новые люди, общие интересы"
+        },
+        {
+          "hu": "több vagy kevesebb szabadidő?",
+          "ru": "больше или меньше свободного времени?"
+        },
+        {
+          "hu": "a munka hazáig elkísér",
+          "ru": "работа провожает до дома"
+        },
+        {
+          "hu": "telefon: elpazarolt idő",
+          "ru": "телефон: потерянное время"
+        },
+        {
+          "hu": "szabad év: utazás, hangszer",
+          "ru": "свободный год: путешествия, инструмент"
+        },
+        {
+          "hu": "önkéntesség",
+          "ru": "волонтёрство"
+        },
+        {
+          "hu": "igazi pihenés telefon nélkül",
+          "ru": "настоящий отдых без телефона"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Не перечисляйте хобби списком: к каждому добавьте одно предложение «как давно» или «почему мне это нравится».",
+      "Рассказывая о выходных, используйте прошедшее время: «elmentünk», «megnéztünk», «találkoztam».",
+      "На B2 выскажите мнение о телефоне и социальных сетях и приведите причину, а не просто «это плохо»."
+    ],
+    "en": [
+      "Do not just list hobbies: add one sentence to each, such as how long you have done it or why you like it.",
+      "When telling about the weekend, use the past tense: «elmentünk», «megnéztünk», «találkoztam».",
+      "At B2, give an opinion on phones and social media with a reason, not just «it is bad»."
+    ]
+  }
+}

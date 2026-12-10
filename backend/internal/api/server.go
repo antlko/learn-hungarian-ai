@@ -434,6 +434,8 @@ func (s *Server) buildApp() *fiber.App {
 	api.Get("/review/queue", s.requireAuth, s.handleQueue)
 	api.Post("/review/answer", s.requireAuth, s.handleAnswer)
 	api.Post("/review/undo", s.requireAuth, s.handleUndo)
+	api.Get("/review/words", s.requireAuth, s.handleVocabStatus)
+	api.Post("/review/words", s.requireAuth, s.handleAddVocab)
 	// Free practice is a separate mode, not a second queue: it schedules
 	// nothing. Its own routes so that can never be confused. See ADR-019.
 	api.Get("/practice/queue", s.requireAuth, s.handlePracticeQueue)
@@ -523,6 +525,13 @@ func (s *Server) buildApp() *fiber.App {
 	api.Post("/writing/:id/checks/local", s.requireAuth, s.handleWritingCheckLocal)
 	api.Get("/writing/:id/checks/:checkId", s.requireAuth, s.handleWritingCheckGet)
 	api.Delete("/writing/:id/checks/:checkId", s.requireAuth, s.handleWritingCheckDelete)
+
+	// «Подготовка к экзамену» (ADR-096): an embedded catalogue plus the
+	// learner's own marks. The culture mock route precedes the :code route.
+	api.Get("/exam", s.requireAuth, s.handleExam)
+	api.Get("/exam/culture/mock", s.requireAuth, s.handleExamCultureMock)
+	api.Get("/exam/:track/:code", s.requireAuth, s.handleExamTopic)
+	api.Put("/exam/:track/:code/progress", s.requireAuth, s.handleExamProgress)
 
 	// Listening.
 	api.Post("/listen/material", s.requireAuth, s.handleListenUpload)

@@ -1,0 +1,99 @@
+{
+  "code": "culture",
+  "order": 17,
+  "title": {"hu": "Kultúra, Magyarország", "ru": "Культура, Венгрия", "en": "Culture and Hungary"},
+  "hint": {
+    "ru": "Экзаменатор ждёт простых, проверенных фактов о Венгрии (Будапешт, Балатон, кухня, музыка, язык) и ваших впечатлений; на B2 — сравнение культур и рассуждение о том, зачем знать чужую культуру.",
+    "en": "Examiners expect simple, safe facts about Hungary (Budapest, Balaton, food, music, language) and your impressions; at B2, a comparison of cultures and why knowing other cultures matters."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Mit tudsz Magyarországról?", "ru": "Что ты знаешь о Венгрии?"},
+    {"level": "B1", "hu": "Voltál már Budapesten? Mi tetszett ott a legjobban?", "ru": "Ты уже бывал в Будапеште? Что тебе там понравилось больше всего?"},
+    {"level": "B1", "hu": "Milyen magyar ételeket ismersz, vagy kóstoltál már?", "ru": "Какие венгерские блюда ты знаешь или уже пробовал?"},
+    {"level": "B1", "hu": "Szoktál múzeumba vagy színházba járni?", "ru": "Ты ходишь в музеи или в театр?"},
+    {"level": "B2", "hu": "Szerinted miért különleges a magyar nyelv Európában?", "ru": "Как ты думаешь, чем венгерский язык особенный в Европе?"},
+    {"level": "B2", "hu": "Miben különbözik a magyar kultúra a te országod kultúrájától?", "ru": "Чем венгерская культура отличается от культуры твоей страны?"},
+    {"level": "B2", "hu": "Miért fontos, hogy ismerjük más országok kultúráját?", "ru": "Почему важно знать культуру других стран?"},
+    {"level": "B2", "hu": "Mit ajánlanál egy külföldi turistának Magyarországon, és miért?", "ru": "Что бы ты посоветовал иностранному туристу в Венгрии и почему?"}
+  ],
+  "vocab": [
+    {"hu": "főváros", "ru": "столица", "en": "capital city", "ex": "Budapest Magyarország fővárosa.", "exRu": "Будапешт — столица Венгрии.", "level": "B1"},
+    {"hu": "Duna", "ru": "Дунай", "en": "the Danube", "ex": "A Duna két részre osztja Budapestet.", "exRu": "Дунай делит Будапешт на две части.", "level": "B1"},
+    {"hu": "Balaton", "ru": "Балатон", "en": "Lake Balaton", "ex": "Nyáron sokan mennek a Balatonhoz.", "exRu": "Летом многие едут на Балатон.", "level": "B1"},
+    {"hu": "gulyásleves", "ru": "суп-гуляш", "en": "goulash soup", "ex": "A gulyásleves a legismertebb magyar ételek egyike.", "exRu": "Суп-гуляш — одно из самых известных венгерских блюд.", "level": "B1"},
+    {"hu": "paprika", "ru": "паприка, перец", "en": "paprika, pepper", "ex": "A magyar konyhában sokat használnak paprikát.", "exRu": "В венгерской кухне много используют паприку.", "level": "B1"},
+    {"hu": "fürdő", "ru": "купальня, термы", "en": "bath, spa", "ex": "Budapesten sok híres fürdő van.", "exRu": "В Будапеште много знаменитых купален.", "level": "B1"},
+    {"hu": "vár", "ru": "замок, крепость", "en": "castle, fortress", "ex": "Felmentünk a budai várhoz.", "exRu": "Мы поднялись к Будайской крепости.", "level": "B1"},
+    {"hu": "nevezetesség", "ru": "достопримечательность", "en": "landmark, sight", "ex": "A Parlament Budapest egyik nevezetessége.", "exRu": "Парламент — одна из достопримечательностей Будапешта.", "level": "B1"},
+    {"hu": "látnivaló", "ru": "что посмотреть, достопримечательность", "en": "sight, thing to see", "ex": "Budapesten rengeteg látnivaló van.", "exRu": "В Будапеште очень много того, что стоит посмотреть.", "level": "B1"},
+    {"hu": "múzeum", "ru": "музей", "en": "museum", "ex": "Vasárnap múzeumba megyünk.", "exRu": "В воскресенье мы идём в музей.", "level": "B1"},
+    {"hu": "színház", "ru": "театр", "en": "theatre", "ex": "Tegnap este színházban voltunk.", "exRu": "Вчера вечером мы были в театре.", "level": "B1"},
+    {"hu": "kiállítás", "ru": "выставка", "en": "exhibition", "ex": "Megnéztem egy érdekes kiállítást.", "exRu": "Я посмотрел интересную выставку.", "level": "B1"},
+    {"hu": "fesztivál", "ru": "фестиваль", "en": "festival", "ex": "Nyáron sok zenei fesztivál van.", "exRu": "Летом проходит много музыкальных фестивалей.", "level": "B1"},
+    {"hu": "nyelv", "ru": "язык", "en": "language", "ex": "A magyar nyelv nem hasonlít a szomszédos nyelvekre.", "exRu": "Венгерский язык не похож на соседние языки.", "level": "B1"},
+    {"hu": "megismerni", "ru": "познакомиться, узнать", "en": "to get to know", "ex": "Szeretném megismerni az országot.", "exRu": "Я хотел бы познакомиться со страной.", "level": "B1"},
+    {"hu": "ajánlani", "ru": "советовать, рекомендовать", "en": "to recommend", "ex": "Ajánlok neked egy jó éttermet.", "exRu": "Рекомендую тебе хороший ресторан.", "level": "B1"},
+    {"hu": "kultúra", "ru": "культура", "en": "culture", "ex": "Szeretem megismerni más országok kultúráját.", "exRu": "Я люблю знакомиться с культурой других стран.", "level": "B1"},
+    {"hu": "különleges", "ru": "особенный", "en": "special, unique", "ex": "A magyar nyelv különleges és nehéz.", "exRu": "Венгерский язык особенный и трудный.", "level": "B1"},
+    {"hu": "irodalom", "ru": "литература", "en": "literature", "ex": "Az iskolában szerettem az irodalmat.", "exRu": "В школе я любил литературу.", "level": "B2"},
+    {"hu": "költő", "ru": "поэт", "en": "poet", "ex": "Petőfi Sándor ismert magyar költő.", "exRu": "Шандор Петёфи — известный венгерский поэт.", "level": "B2"},
+    {"hu": "zeneszerző", "ru": "композитор", "en": "composer", "ex": "Liszt Ferenc híres magyar zeneszerző volt.", "exRu": "Ференц Лист был знаменитым венгерским композитором.", "level": "B2"},
+    {"hu": "népzene", "ru": "народная музыка", "en": "folk music", "ex": "A magyar népzene nagyon különleges.", "exRu": "Венгерская народная музыка очень особенная.", "level": "B2"},
+    {"hu": "néptánc", "ru": "народный танец", "en": "folk dance", "ex": "A gyerekek néptáncot tanulnak.", "exRu": "Дети учат народные танцы.", "level": "B2"},
+    {"hu": "finnugor", "ru": "финно-угорский", "en": "Finno-Ugric", "ex": "A magyar a finnugor nyelvcsaládba tartozik.", "exRu": "Венгерский относится к финно-угорской языковой семье.", "level": "B2"}
+  ],
+  "phrases": [
+    {"hu": "Budapest Magyarország fővárosa, és a Duna két részre osztja.", "ru": "Будапешт — столица Венгрии, и Дунай делит его на две части."},
+    {"hu": "Szerintem a magyar nyelv különleges, mert nem rokon a szomszédos nyelvekkel.", "ru": "По-моему, венгерский язык особенный, потому что не родствен соседним языкам."},
+    {"hu": "Szívesen kipróbálnám az igazi magyar gulyáslevest.", "ru": "Я бы с удовольствием попробовал настоящий венгерский суп-гуляш."},
+    {"hu": "A Balaton nyáron nagyon népszerű.", "ru": "Балатон летом очень популярен."},
+    {"hu": "Szeretek múzeumba és kiállításokra járni.", "ru": "Я люблю ходить в музеи и на выставки."},
+    {"hu": "Liszt Ferenc és Kodály Zoltán híres magyar zeneszerzők.", "ru": "Ференц Лист и Золтан Кодай — знаменитые венгерские композиторы."},
+    {"hu": "Ha Magyarországra jössz, mindenképpen menj el egy fürdőbe!", "ru": "Если приедешь в Венгрию, обязательно сходи в купальню!"},
+    {"hu": "A magyar konyhában sok a paprikás étel.", "ru": "В венгерской кухне много блюд с паприкой."},
+    {"hu": "Szerintem a kultúra segít megérteni egy ország embereit.", "ru": "По-моему, культура помогает понять людей страны."},
+    {"hu": "Még sok mindent szeretnék megismerni az országból.", "ru": "Мне бы хотелось узнать о стране ещё очень многое."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Magyarországról tudom, hogy a fővárosa Budapest, és hogy a Duna folyik át rajta. Tavaly egy hétig Budapesten voltam. Megnéztem a Parlamentet, felmentem a budai várhoz, és sétáltam a Duna partján. Nagyon tetszett a város hangulata. Ettem gulyáslevest és lángost is, és mindkettő nagyon finom volt. A magyar konyha sok paprikát használ, de nem minden étel csípős. Voltam egy híres fürdőben is, ahol jól kipihentem magam. Nyáron szívesen mennék a Balatonhoz is, mert sokan mondják, hogy gyönyörű. Szeretem a múzeumokat, ezért egyszer meg szeretném nézni a Nemzeti Múzeumot is. A magyar nyelv nehéz, de nagyon érdekes, és örülök, hogy most már egy kicsit beszélek magyarul.",
+      "ru": "О Венгрии я знаю, что её столица — Будапешт и что через него протекает Дунай. В прошлом году я неделю был в Будапеште. Я посмотрел Парламент, поднялся к Будайской крепости и гулял по набережной Дуная. Мне очень понравилась атмосфера города. Я ел суп-гуляш и лангош, и то и другое было очень вкусно. В венгерской кухне много паприки, но не все блюда острые. Я был и в одной знаменитой купальне, где хорошо отдохнул. Летом я бы с удовольствием поехал на Балатон, потому что многие говорят, что там великолепно. Я люблю музеи, поэтому когда-нибудь хотел бы посмотреть и Национальный музей. Венгерский язык трудный, но очень интересный, и я рад, что теперь немного говорю по-венгерски.",
+      "outline": [
+        {"hu": "főváros: Budapest, a Duna", "ru": "столица: Будапешт, Дунай"},
+        {"hu": "tavaly egy hét Budapesten", "ru": "в прошлом году неделя в Будапеште"},
+        {"hu": "mit néztem meg: Parlament, vár", "ru": "что посмотрел: Парламент, крепость"},
+        {"hu": "ételek: gulyásleves, lángos", "ru": "еда: суп-гуляш, лангош"},
+        {"hu": "fürdő, pihenés", "ru": "купальня, отдых"},
+        {"hu": "terv: Balaton, múzeum", "ru": "планы: Балатон, музей"},
+        {"hu": "a magyar nyelv: nehéz, de érdekes", "ru": "венгерский язык: трудный, но интересный"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a magyar kultúra azért különleges, mert a magyarok Európa közepén is megőrizték a saját nyelvüket és hagyományaikat. A magyar nyelv például nem indoeurópai, hanem a finnugor nyelvcsaládba tartozik, ezért nagyon más, mint a szomszédos nyelvek. Tanulóként ez nehéz, ugyanakkor izgalmas is.\n\nHa összehasonlítom a magyar kultúrát az enyémmel, sok hasonlóságot látok, például a családi ünnepekben és a vendégszeretetben. A különbségek inkább a konyhában, a zenében és a mindennapi szokásokban vannak. A magyar népzene és a néptánc például nagyon sajátos, és úgy tudom, hogy Bartók és Kodály is gyűjtötték a népdalokat. Liszt Ferenc pedig a világ egyik leghíresebb zongoraművésze és zeneszerzője volt.\n\nSzerintem nagyon fontos, hogy megismerjük más országok kultúráját, mert így kevesebb az előítélet, és jobban megértjük egymást. Aki utazik és nyitott, az gazdagabb lesz. Ez a nyitottság szerintem az egyik legfontosabb tulajdonság a mai világban.\n\nHa egy külföldi turista azt kérdezné tőlem, mit ajánlanék neki Magyarországon, először Budapestet mondanám a Dunával, a fürdőkkel és a múzeumokkal. Ezután azt javasolnám, hogy menjen el a Balatonhoz is, és kóstoljon meg néhány hagyományos ételt. Szerintem így kapna a legjobb képet az országról.",
+      "ru": "По-моему, венгерская культура особенная потому, что венгры сохранили свой язык и традиции даже в самом центре Европы. Венгерский язык, например, не индоевропейский, а относится к финно-угорской семье, поэтому он сильно отличается от соседних языков. Для изучающего это трудно, но и увлекательно.\n\nЕсли сравнить венгерскую культуру с моей, я вижу много сходства, например в семейных праздниках и гостеприимстве. Различия скорее в кухне, музыке и повседневных обычаях. Венгерская народная музыка и народные танцы, например, очень своеобразны, и, насколько я знаю, Барток и Кодай собирали народные песни. А Ференц Лист был одним из самых знаменитых пианистов и композиторов мира.\n\nЯ считаю очень важным знакомиться с культурой других стран, потому что так меньше предрассудков и мы лучше понимаем друг друга. Кто путешествует и открыт, тот становится богаче. Такая открытость, по-моему, одно из важнейших качеств в современном мире.\n\nЕсли бы иностранный турист спросил меня, что я посоветую ему в Венгрии, я бы сначала назвал Будапешт с Дунаем, купальнями и музеями. Потом я посоветовал бы поехать на Балатон и попробовать несколько традиционных блюд. По-моему, так у него сложилось бы лучшее представление о стране.",
+      "outline": [
+        {"hu": "miért különleges a magyar kultúra", "ru": "чем особенна венгерская культура"},
+        {"hu": "nyelv: finnugor, más, mint a szomszédok", "ru": "язык: финно-угорский, не как у соседей"},
+        {"hu": "összehasonlítás: hasonlóságok és különbségek", "ru": "сравнение: сходства и различия"},
+        {"hu": "népzene, néptánc; Bartók, Kodály", "ru": "народная музыка и танцы; Барток, Кодай"},
+        {"hu": "Liszt Ferenc", "ru": "Ференц Лист"},
+        {"hu": "miért fontos más kultúrákat ismerni", "ru": "зачем знать другие культуры"},
+        {"hu": "ajánlat turistának: Budapest, Balaton, ételek", "ru": "совет туристу: Будапешт, Балатон, еда"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Говорите только о том, в чём уверены: Будапешт, Дунай, Балатон, гуляш, Лист. Точные цифры и даты лучше не называть.",
+      "Если вы не были в Венгрии, расскажите, что хотели бы увидеть, и используйте условное наклонение (szívesen megnéznék…).",
+      "На B2 сравнивайте с родной страной: сходства, различия, личное впечатление."
+    ],
+    "en": [
+      "Talk only about what you are sure of: Budapest, the Danube, Balaton, goulash, Liszt. Avoid exact figures and dates.",
+      "If you have not been to Hungary, say what you would like to see and use the conditional (szívesen megnéznék…).",
+      "At B2, compare with your home country: similarities, differences, a personal impression."
+    ]
+  }
+}

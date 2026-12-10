@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
   ArrowRight,
+  BookPlus,
   CircleCheck,
   Clock,
   Eye,
@@ -26,6 +27,7 @@ import KeyBar, { type KeyHint } from '@/components/common/KeyBar.vue'
 import Note from '@/components/common/Note.vue'
 import HungarianText from '@/components/common/HungarianText.vue'
 import SpeakButton from '@/components/common/SpeakButton.vue'
+import AiWordPanel from '@/components/common/AiWordPanel.vue'
 import WordInspector from '@/components/common/WordInspector.vue'
 import AnswerOptions from '@/components/review/AnswerOptions.vue'
 import AccentStrip from '@/components/review/AccentStrip.vue'
@@ -39,6 +41,9 @@ import TutorAside from '@/components/review/TutorAside.vue'
 import { untilInterval } from '@/lib/interval'
 import { showAccentKeys } from '@/lib/accentKeys'
 import { answerMode } from '@/lib/answerMode'
+import { plainForms } from '@/lib/sets'
+import { describeError } from '@/lib/errors'
+import { api } from '@/api'
 import { useKeyboardInset } from '@/composables/useKeyboardInset'
 import { useAnswerFeedback } from '@/composables/useAnswerFeedback'
 import { pickGloss } from '@/lib/gloss'
@@ -154,8 +159,14 @@ const audioHasSentence = computed(() => !!store.current && audioWord.value !== s
  * broken.
  */
 const showsFullSentenceOnReveal = computed(
-  () => store.current?.direction === 'produce' || isAudioDirection.value,
+  () => !isVocab.value && (store.current?.direction === 'produce' || isAudioDirection.value),
 )
+
+/**
+ * A plain word in dictionary form (ADR-095): no sentence to print, translate or
+ * blank, so every sentence-only block below stays off for it.
+ */
+const isVocab = computed(() => store.current?.kind === 'vocab')
 
 /**
  * What the whole sentence means, in the UI locale.
@@ -205,8 +216,9 @@ const sentenceTranslation = computed(() =>
  */
 const showsSentenceTranslation = computed(
   () =>
-    store.current?.direction === 'cloze' ||
-    (store.phase === 'answer' && !showsFullSentenceOnReveal.value),
+    !isVocab.value &&
+    (store.current?.direction === 'cloze' ||
+      (store.phase === 'answer' && !showsFullSentenceOnReveal.value)),
 )
 
 /**
@@ -336,6 +348,27 @@ const dictForm = computed(() => {
   if (!c) return ''
   return (c.direction === 'cloze' && c.expected) || c.targetForm
 })
+
+/** The sentence card whose word was just handed to the plain-word pile. */
+const vocabAdded = ref<number | null>(null)
+const vocabError = ref('')
+async function addToWords() {
+  const c = store.current
+  if (!c?.lemmaId) return
+  vocabError.value = ''
+  try {
+    await api.addVocab(c.lemmaId)
+    vocabAdded.value = c.noteId
+  } catch (e) {
+    vocabError.value = describeError(e)
+  }
+}
+watch(
+  () => store.current?.cardId,
+  () => {
+    vocabError.value = ''
+  },
+)
 
 const clozeCue = computed(() => {
   const c = store.current
@@ -605,7 +638,7 @@ const DIRECTION_ICON = {
  * own Breakdowns (ADR-021), never arithmetic over card counts.
  */
 const otherPiles = computed(() => {
-  if (store.mode !== 'review' || store.scope === 'all') return null
+  if (store.mode !== 'review' || store.scope === 'all' || store.scope === 'words') return null
   const all = store.scopes.find((s) => s.scope === 'all')
   const here = currentBreakdown.value
   if (!all || !here) return null
@@ -993,8 +1026,8 @@ function onKey(e: KeyboardEvent) {
  * stays `trash` — it is the server's wire contract from ADR-025, and only the
  * learner-facing name changed.
  */
-const REVIEW_SCOPE = /^(all|course|reader|text:\d+)$/
-const PRACTICE_SCOPE = /^(all|course|reader|trash|text:\d+)$/
+const REVIEW_SCOPE = /^(all|course|reader|words|text:\d+)$/
+const PRACTICE_SCOPE = /^(all|course|reader|words|trash|text:\d+)$/
 
 function startFrom(query: LocationQuery) {
   const practice = String(query.practice ?? '')
@@ -1009,7 +1042,13 @@ function startFrom(query: LocationQuery) {
     return
   }
   const wanted = String(query.scope ?? '')
-  const scope = REVIEW_SCOPE.test(wanted) ? (wanted as QueueScope) : 'all'
+  // «Учить слова в обычной форме» makes the plain-word pile the default one;
+  // an explicit `?scope=` still wins (ADR-095).
+  const scope = REVIEW_SCOPE.test(wanted)
+    ? (wanted as QueueScope)
+    : plainForms.value
+      ? 'words'
+      : 'all'
   if (store.canResume('review', scope) || store.canContinueSet('review', scope)) {
     store.resume()
     void focusAnswer()
@@ -1569,10 +1608,13 @@ const ratingKeys = [
           v-if="store.current.direction !== 'produce' && gloss.text && store.phase === 'answer'"
           class="mt-3 text-center text-sm leading-relaxed text-muted-foreground"
         >
-          <span v-if="dictForm" class="font-medium text-foreground" lang="hu">
-            {{ dictForm }}
-          </span>
-          <span class="mx-1">—</span>{{ gloss.text }}
+          <template v-if="!isVocab">
+            <span v-if="dictForm" class="font-medium text-foreground" lang="hu">
+              {{ dictForm }}
+            </span>
+            <span class="mx-1">—</span>
+          </template>
+          <span :class="isVocab ? 'text-lg text-foreground' : ''">{{ gloss.text }}</span>
           <span v-if="gloss.isFallback" class="ml-1 text-xs text-uncertain">
             {{ $t('review.glossFallback') }}
           </span>
@@ -1752,6 +1794,36 @@ const ratingKeys = [
             />
           </div>
         </div>
+
+        <!--
+          «Разобрать слово» (ADR-095): on a plain-word card, after the answer, an
+          on-demand breakdown by the model — examples and other forms, labelled,
+          never a card or a gloss. Offered only while the model answers.
+        -->
+        <div
+          v-if="store.phase === 'answer' && isVocab && tutorAvailable && store.mode === 'review'"
+          :key="`bd-${store.current.cardId}`"
+          class="mt-5 border-t border-border-subtle pt-4"
+        >
+          <AiWordPanel :word="store.current.lemma || store.current.hu" :has-pack-entry="true" breakdown />
+        </div>
+
+        <!-- A sentence card can hand its word to the plain-word pile (ADR-095). -->
+        <p
+          v-if="store.phase === 'answer' && !isVocab && store.current.lemmaId && store.mode === 'review'"
+          class="mt-4 flex flex-col items-center gap-1 text-center"
+        >
+          <button
+            type="button"
+            class="inline-flex min-h-11 cursor-pointer items-center gap-1 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:cursor-default disabled:no-underline"
+            :disabled="vocabAdded === store.current.noteId"
+            @click="addToWords"
+          >
+            <BookPlus class="size-3" aria-hidden="true" />
+            {{ vocabAdded === store.current.noteId ? $t('review.words.added') : $t('review.words.add') }}
+          </button>
+          <span v-if="vocabError" class="text-xs text-error">{{ vocabError }}</span>
+        </p>
 
         <!-- Secondary, quiet, in the card and far from «Дальше»/«Знаю» (ADR-063). -->
         <p v-if="store.phase === 'answer' && store.current.unit" class="mt-4 text-center">

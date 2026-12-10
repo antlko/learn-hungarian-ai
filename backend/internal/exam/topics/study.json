@@ -1,0 +1,383 @@
+{
+  "code": "study",
+  "order": 10,
+  "title": {
+    "hu": "Tanulás, nyelvtanulás",
+    "ru": "Учёба и изучение языков",
+    "en": "Studying and language learning"
+  },
+  "hint": {
+    "ru": "Экзаменатор спрашивает, что и как вы учите, зачем вам венгерский и что даётся трудно. На уровне B2 нужно рассуждать о методах обучения и роли школы.",
+    "en": "Examiners ask what and how you study, why you learn Hungarian and what is hard. At B2 you should discuss learning methods and the role of school."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Mit tanulsz most?",
+      "ru": "Что ты сейчас изучаешь?"
+    },
+    {
+      "level": "B1",
+      "hu": "Miért tanulsz magyarul?",
+      "ru": "Почему ты учишь венгерский?"
+    },
+    {
+      "level": "B1",
+      "hu": "Hogyan tanulsz a legszívesebben?",
+      "ru": "Как ты больше всего любишь учиться?"
+    },
+    {
+      "level": "B1",
+      "hu": "Hol tanultál korábban, és mit?",
+      "ru": "Где и чему ты учился (училась) раньше?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted mi a leghatékonyabb módja egy nyelv elsajátításának?",
+      "ru": "Как ты думаешь, какой способ освоить язык самый эффективный?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mit gondolsz, szükség van még iskolára, ha az interneten bármit meg lehet tanulni?",
+      "ru": "Как ты думаешь, нужна ли ещё школа, если в интернете можно выучить что угодно?"
+    },
+    {
+      "level": "B2",
+      "hu": "Milyen előnyei és hátrányai vannak az online tanulásnak?",
+      "ru": "Какие у онлайн-обучения плюсы и минусы?"
+    },
+    {
+      "level": "B2",
+      "hu": "Ha újrakezdhetnéd a tanulmányaidat, mit csinálnál másképp?",
+      "ru": "Если бы ты мог(ла) начать учёбу заново, что бы ты сделал(а) иначе?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "tanulni",
+      "ru": "учиться, учить",
+      "en": "to learn, to study",
+      "ex": "Már két éve tanulok magyarul.",
+      "exRu": "Я уже два года учу венгерский.",
+      "level": "B1"
+    },
+    {
+      "hu": "tanár",
+      "ru": "учитель, преподаватель",
+      "en": "teacher",
+      "ex": "A tanárom nagyon türelmes.",
+      "exRu": "Мой преподаватель очень терпеливый.",
+      "level": "B1"
+    },
+    {
+      "hu": "diák",
+      "ru": "ученик, студент",
+      "en": "student, pupil",
+      "ex": "Egyetemi diák vagyok.",
+      "exRu": "Я студент (студентка) университета.",
+      "level": "B1"
+    },
+    {
+      "hu": "egyetem",
+      "ru": "университет",
+      "en": "university",
+      "ex": "Az egyetemen közgazdaságtant tanultam.",
+      "exRu": "В университете я изучал(а) экономику.",
+      "level": "B1"
+    },
+    {
+      "hu": "óra",
+      "ru": "урок, занятие",
+      "en": "lesson, class",
+      "ex": "Hetente kétszer van magyaróránk.",
+      "exRu": "Два раза в неделю у нас урок венгерского.",
+      "level": "B1"
+    },
+    {
+      "hu": "házi feladat",
+      "ru": "домашнее задание",
+      "en": "homework",
+      "ex": "Minden este megcsinálom a házi feladatot.",
+      "exRu": "Каждый вечер я делаю домашнее задание.",
+      "level": "B1"
+    },
+    {
+      "hu": "vizsga",
+      "ru": "экзамен",
+      "en": "exam",
+      "ex": "Holnap van a vizsgám, ezért izgulok.",
+      "exRu": "Завтра у меня экзамен, поэтому я волнуюсь.",
+      "level": "B1"
+    },
+    {
+      "hu": "nyelvtan",
+      "ru": "грамматика",
+      "en": "grammar",
+      "ex": "A magyar nyelvtan nehéz, de logikus.",
+      "exRu": "Венгерская грамматика трудная, но логичная.",
+      "level": "B1"
+    },
+    {
+      "hu": "szókincs",
+      "ru": "словарный запас",
+      "en": "vocabulary",
+      "ex": "Minden nap tanulok tíz új szót, hogy bővüljön a szókincsem.",
+      "exRu": "Каждый день я учу десять новых слов, чтобы расширялся мой словарный запас.",
+      "level": "B1"
+    },
+    {
+      "hu": "kiejtés",
+      "ru": "произношение",
+      "en": "pronunciation",
+      "ex": "A kiejtésem még nem tökéletes.",
+      "exRu": "Моё произношение пока не идеально.",
+      "level": "B1"
+    },
+    {
+      "hu": "hiba",
+      "ru": "ошибка",
+      "en": "mistake",
+      "ex": "Sok hibát vétek, de próbálok javítani rajtuk.",
+      "exRu": "Я делаю много ошибок, но стараюсь их исправлять.",
+      "level": "B1"
+    },
+    {
+      "hu": "gyakorolni",
+      "ru": "практиковать, тренировать",
+      "en": "to practise",
+      "ex": "Minden nap gyakorolom a beszédet.",
+      "exRu": "Каждый день я тренирую разговорную речь.",
+      "level": "B1"
+    },
+    {
+      "hu": "megérteni",
+      "ru": "понять",
+      "en": "to understand",
+      "ex": "Nem értettem meg a kérdést.",
+      "exRu": "Я не понял(а) вопрос.",
+      "level": "B1"
+    },
+    {
+      "hu": "megtanulni",
+      "ru": "выучить",
+      "en": "to learn (to completion)",
+      "ex": "Szeretném megtanulni az összes ragot.",
+      "exRu": "Я хотел(а) бы выучить все суффиксы.",
+      "level": "B1"
+    },
+    {
+      "hu": "szótár",
+      "ru": "словарь",
+      "en": "dictionary",
+      "ex": "Online szótárt használok.",
+      "exRu": "Я пользуюсь онлайн-словарём.",
+      "level": "B1"
+    },
+    {
+      "hu": "tankönyv",
+      "ru": "учебник",
+      "en": "textbook",
+      "ex": "A tankönyvben sok jó gyakorlat van.",
+      "exRu": "В учебнике много хороших упражнений.",
+      "level": "B1"
+    },
+    {
+      "hu": "nyelvvizsga",
+      "ru": "языковой экзамен (сертификат)",
+      "en": "language exam",
+      "ex": "Szeretnék nyelvvizsgát tenni.",
+      "exRu": "Я хотел(а) бы сдать языковой экзамен.",
+      "level": "B1"
+    },
+    {
+      "hu": "tanfolyam",
+      "ru": "курсы",
+      "en": "course",
+      "ex": "Esti tanfolyamra járok.",
+      "exRu": "Я хожу на вечерние курсы.",
+      "level": "B1"
+    },
+    {
+      "hu": "előadás",
+      "ru": "лекция",
+      "en": "lecture",
+      "ex": "Az előadás kilenckor kezdődik.",
+      "exRu": "Лекция начинается в девять.",
+      "level": "B1"
+    },
+    {
+      "hu": "diploma",
+      "ru": "диплом",
+      "en": "degree, diploma",
+      "ex": "Tavaly kaptam meg a diplomámat.",
+      "exRu": "Диплом я получил(а) в прошлом году.",
+      "level": "B1"
+    },
+    {
+      "hu": "emlékezni",
+      "ru": "помнить, вспоминать",
+      "en": "to remember",
+      "ex": "Nehezen emlékszem a szavakra.",
+      "exRu": "Я плохо помню слова.",
+      "level": "B2"
+    },
+    {
+      "hu": "fordítani",
+      "ru": "переводить",
+      "en": "to translate",
+      "ex": "Szeretek szövegeket fordítani.",
+      "exRu": "Я люблю переводить тексты.",
+      "level": "B2"
+    },
+    {
+      "hu": "szakma",
+      "ru": "профессия, специальность",
+      "en": "trade, profession",
+      "ex": "Szeretnék egy jó szakmát tanulni.",
+      "exRu": "Я хотел(а) бы выучиться на хорошую специальность.",
+      "level": "B2"
+    },
+    {
+      "hu": "fejlődni",
+      "ru": "развиваться, делать успехи",
+      "en": "to improve, to develop",
+      "ex": "Érzem, hogy fejlődöm.",
+      "exRu": "Я чувствую, что делаю успехи.",
+      "level": "B2"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "Magyarul tanulok, mert Magyarországon szeretnék élni.",
+      "ru": "Я учу венгерский, потому что хочу жить в Венгрии."
+    },
+    {
+      "hu": "Hetente kétszer járok nyelvórára.",
+      "ru": "Два раза в неделю я хожу на урок языка."
+    },
+    {
+      "hu": "Elnézést, megismételné, kérem?",
+      "ru": "Простите, не могли бы вы повторить?"
+    },
+    {
+      "hu": "Nem értem pontosan, mit jelent ez a szó.",
+      "ru": "Я не совсем понимаю, что значит это слово."
+    },
+    {
+      "hu": "Beszélhetne egy kicsit lassabban?",
+      "ru": "Не могли бы вы говорить немного медленнее?"
+    },
+    {
+      "hu": "A legnehezebb számomra a ragozás.",
+      "ru": "Для меня самое трудное — это спряжение и склонение."
+    },
+    {
+      "hu": "Úgy tanulok a legjobban, ha sokat beszélek.",
+      "ru": "Лучше всего я учусь, когда много говорю."
+    },
+    {
+      "hu": "Szerintem a nyelvtanulásban a rendszeresség fontosabb a tehetségnél.",
+      "ru": "По-моему, в изучении языка регулярность важнее таланта."
+    },
+    {
+      "hu": "Ha több időm lenne, naponta gyakorolnék.",
+      "ru": "Если бы у меня было больше времени, я бы занимался (занималась) каждый день."
+    },
+    {
+      "hu": "Egy nyelv nemcsak szavak és szabályok, hanem kultúra is.",
+      "ru": "Язык — это не только слова и правила, но и культура."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Jelenleg magyarul tanulok, mert Magyarországon élek és dolgozom. Hetente kétszer járok esti tanfolyamra. A tanárunk nagyon kedves és türelmes, és mindig elmagyarázza, amit nem értünk. Az órán sokat beszélgetünk, otthon pedig megcsinálom a házi feladatot. Nekem a legnehezebb a nyelvtan, különösen a ragok és az igeragozás. A szavakat egy telefonos alkalmazással tanulom, minden nap tízet. Szeretek magyar sorozatokat nézni felirattal, mert így hallom a helyes kiejtést. Korábban az iskolában angolul is tanultam, de ott kevesebbet beszéltünk. Szeretnék nyelvvizsgát tenni, ezért még sokat kell gyakorolnom. Hétvégén néha egy magyar barátommal beszélgetek kávézás közben, és ő kijavítja a hibáimat. Ez nagyon sokat segít nekem.",
+      "ru": "Сейчас я учу венгерский, потому что живу и работаю в Венгрии. Два раза в неделю я хожу на вечерние курсы. Наш преподаватель очень добрый и терпеливый и всегда объясняет то, чего мы не понимаем. На занятиях мы много разговариваем, а дома я делаю домашнее задание. Для меня самое трудное — грамматика, особенно суффиксы и спряжение глаголов. Слова я учу в приложении на телефоне, по десять каждый день. Я люблю смотреть венгерские сериалы с субтитрами, потому что так слышу правильное произношение. Раньше в школе я изучал(а) и английский, но там мы меньше говорили. Я хотел(а) бы сдать языковой экзамен, поэтому мне ещё нужно много заниматься. По выходным я иногда разговариваю за кофе с венгерским другом, и он исправляет мои ошибки. Это мне очень помогает.",
+      "outline": [
+        {
+          "hu": "miért tanulok magyarul",
+          "ru": "почему я учу венгерский"
+        },
+        {
+          "hu": "esti tanfolyam, tanár",
+          "ru": "вечерние курсы, преподаватель"
+        },
+        {
+          "hu": "óra és házi feladat",
+          "ru": "урок и домашнее задание"
+        },
+        {
+          "hu": "nehézség: nyelvtan, ragok",
+          "ru": "трудность: грамматика, суффиксы"
+        },
+        {
+          "hu": "szavak: alkalmazás",
+          "ru": "слова: приложение"
+        },
+        {
+          "hu": "sorozatok felirattal",
+          "ru": "сериалы с субтитрами"
+        },
+        {
+          "hu": "korábbi nyelvtanulás: angol",
+          "ru": "прежнее изучение языков: английский"
+        },
+        {
+          "hu": "cél: nyelvvizsga",
+          "ru": "цель: языковой экзамен"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a nyelvtanulás leghatékonyabb módja a rendszeres gyakorlás és a valódi helyzetekben való beszéd. Egy tankönyv és egy jó tanár természetesen sokat segít, ugyanakkor ha az ember soha nem használja a nyelvet, a tudása nem fejlődik. Ezért én igyekszem minden nap magyarul beszélni, még akkor is, ha hibázom. A hibák nem tragédiák, hanem a tanulás természetes részei. Nekem sokat segít, hogy sorozatokat nézek és magyar podcastokat hallgatok, mert így természetes mondatokat tanulok.\n\nAz online tanulásnak megvannak az előnyei: rugalmas, olcsó, és bárhol lehet tanulni. Hátránya viszont, hogy sokaknak hiányzik a személyes kapcsolat, és könnyebb abbahagyni. Bár az interneten szinte bármit meg lehet tanulni, szerintem az iskolára és az egyetemre még mindig szükség van, mert ott az ember nemcsak tudást szerez, hanem megtanul másokkal együtt dolgozni, és visszajelzést is kap.\n\nHa újrakezdhetném a tanulmányaimat, valószínűleg korábban kezdenék el idegen nyelveket tanulni, és kevesebbet foglalkoznék a jegyekkel. Úgy gondolom, hogy a legfontosabb az, hogy az ember szeresse, amit tanul, mert az érdeklődés a legjobb motiváció. Aki élvezi a tanulást, az hosszú távon sokkal többet ér el, mint aki csak a vizsga miatt tanul.",
+      "ru": "По-моему, самый эффективный способ учить язык — регулярная практика и разговор в настоящих жизненных ситуациях. Учебник и хороший преподаватель, конечно, очень помогают, но если человек никогда не пользуется языком, его знания не растут. Поэтому я стараюсь каждый день говорить по-венгерски, даже если делаю ошибки. Ошибки — не трагедия, а естественная часть обучения. Мне очень помогает то, что я смотрю сериалы и слушаю венгерские подкасты, потому что так я усваиваю естественные фразы.\n\nУ онлайн-обучения есть свои плюсы: оно гибкое, недорогое, и учиться можно где угодно. Минус же в том, что многим не хватает личного общения и такое обучение проще бросить. Хотя в интернете можно выучить почти что угодно, школа и университет, по-моему, всё ещё нужны, потому что там человек не только получает знания, но и учится работать с другими и получает обратную связь.\n\nЕсли бы я мог(ла) начать учёбу заново, я, вероятно, раньше начал(а) бы учить иностранные языки и меньше занимался (занималась) бы оценками. Я думаю, самое главное — чтобы человеку нравилось то, что он учит, потому что интерес — лучшая мотивация. Кто получает удовольствие от учёбы, тот в долгосрочной перспективе достигает гораздо большего, чем тот, кто учится только ради экзамена.",
+      "outline": [
+        {
+          "hu": "leghatékonyabb mód: rendszeres beszéd",
+          "ru": "самый эффективный способ: регулярная речь"
+        },
+        {
+          "hu": "tankönyv, tanár, de használni kell",
+          "ru": "учебник, преподаватель, но язык нужно использовать"
+        },
+        {
+          "hu": "a hibák a tanulás részei",
+          "ru": "ошибки — часть обучения"
+        },
+        {
+          "hu": "online tanulás: előnyök",
+          "ru": "онлайн-обучение: плюсы"
+        },
+        {
+          "hu": "online tanulás: hátrányok",
+          "ru": "онлайн-обучение: минусы"
+        },
+        {
+          "hu": "miért kell még iskola",
+          "ru": "зачем всё ещё нужна школа"
+        },
+        {
+          "hu": "mit csinálnék másképp",
+          "ru": "что бы я сделал(а) иначе"
+        },
+        {
+          "hu": "érdeklődés, motiváció",
+          "ru": "интерес, мотивация"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Тема близка вам лично: расскажите реальные примеры (приложение, сериал, преподаватель). Конкретика звучит убедительнее общих фраз.",
+      "Если не поняли вопрос, переспросите: «Elnézést, megismételné, kérem?». Это нормально и не снижает оценку.",
+      "На B2 рассуждайте о методах: что работает, что нет и почему."
+    ],
+    "en": [
+      "This topic is personal: give real examples (an app, a series, a teacher). Concrete detail is more convincing than general phrases.",
+      "If you did not understand the question, ask: «Elnézést, megismételné, kérem?». It is normal and does not lower your mark.",
+      "At B2, reason about methods: what works, what does not and why."
+    ]
+  }
+}

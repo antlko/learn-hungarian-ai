@@ -1,0 +1,101 @@
+{
+  "code": "city",
+  "order": 4,
+  "title": {"hu": "A lakóhelyem, a város", "ru": "Моё место жительства, город", "en": "Where I live, my city"},
+  "hint": {
+    "ru": "Опишите город или район: что там есть, как добираться, что посоветовать туристу. На B2 сравнивают город и деревню, говорят о проблемах города и о том, что бы вы изменили.",
+    "en": "Describe your town or district: what is there, how to get around, what to recommend to a tourist. At B2 compare city and countryside, discuss urban problems and what you would change."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Hol laksz, és milyen a környék?", "ru": "Где ты живёшь и какой там район?"},
+    {"level": "B1", "hu": "Mit lehet csinálni a városodban?", "ru": "Чем можно заняться в твоём городе?"},
+    {"level": "B1", "hu": "Hogyan jutsz el a munkahelyedre?", "ru": "Как ты добираешься до работы?"},
+    {"level": "B1", "hu": "Mit ajánlanál egy turistának a városodban?", "ru": "Что бы ты посоветовал(а) туристу в твоём городе?"},
+    {"level": "B2", "hu": "Szerinted jobb a nagyvárosban vagy vidéken élni?", "ru": "Как ты думаешь, лучше жить в большом городе или в сельской местности?"},
+    {"level": "B2", "hu": "Milyen problémákkal küzdenek a nagyvárosok?", "ru": "С какими проблемами сталкиваются большие города?"},
+    {"level": "B2", "hu": "Mit változtatnál a városodon, ha te lennél a polgármester?", "ru": "Что бы ты изменил(а) в своём городе, если бы был(а) мэром?"},
+    {"level": "B2", "hu": "Mit gondolsz, a tömegközlekedés vagy az autó a jobb megoldás a városokban?", "ru": "Как ты считаешь, что лучше для городов: общественный транспорт или автомобиль?"}
+  ],
+  "vocab": [
+    {"hu": "város", "ru": "город", "en": "city, town", "ex": "Budapest nagyon szép város.", "exRu": "Будапешт — очень красивый город.", "level": "B1"},
+    {"hu": "falu", "ru": "деревня, село", "en": "village", "ex": "A nagyszüleim egy kis faluban élnek.", "exRu": "Мои бабушка и дедушка живут в маленькой деревне.", "level": "B1"},
+    {"hu": "környék", "ru": "окрестности, район", "en": "area, neighbourhood", "ex": "Zöld és csendes a környék, ahol lakom.", "exRu": "Район, где я живу, зелёный и тихий.", "level": "B1"},
+    {"hu": "utca", "ru": "улица", "en": "street", "ex": "Az utcánkban sok fa van.", "exRu": "На нашей улице много деревьев.", "level": "B1"},
+    {"hu": "tér", "ru": "площадь", "en": "square", "ex": "A főtéren van egy szép szökőkút.", "exRu": "На главной площади есть красивый фонтан.", "level": "B1"},
+    {"hu": "park", "ru": "парк", "en": "park", "ex": "Hétvégén a parkban futok.", "exRu": "По выходным я бегаю в парке.", "level": "B1"},
+    {"hu": "belváros", "ru": "центр города", "en": "city centre", "ex": "A belvárosban sok kávézó van.", "exRu": "В центре города много кафе.", "level": "B1"},
+    {"hu": "lakos", "ru": "житель", "en": "inhabitant", "ex": "A városnak körülbelül százezer lakosa van.", "exRu": "В городе около ста тысяч жителей.", "level": "B1"},
+    {"hu": "tömegközlekedés", "ru": "общественный транспорт", "en": "public transport", "ex": "A tömegközlekedés nálunk jól működik.", "exRu": "Общественный транспорт у нас работает хорошо.", "level": "B1"},
+    {"hu": "megálló", "ru": "остановка", "en": "stop (bus, tram)", "ex": "A buszmegálló a ház előtt van.", "exRu": "Автобусная остановка находится перед домом.", "level": "B1"},
+    {"hu": "forgalom", "ru": "движение, трафик", "en": "traffic", "ex": "Reggel nagy a forgalom.", "exRu": "Утром интенсивное движение.", "level": "B1"},
+    {"hu": "dugó", "ru": "пробка", "en": "traffic jam", "ex": "Csúcsidőben mindig dugó van.", "exRu": "В час пик всегда пробки.", "level": "B1"},
+    {"hu": "zaj", "ru": "шум", "en": "noise", "ex": "A forgalom miatt sok a zaj.", "exRu": "Из-за движения много шума.", "level": "B1"},
+    {"hu": "levegő", "ru": "воздух", "en": "air", "ex": "A nagyvárosban rosszabb a levegő.", "exRu": "В большом городе воздух хуже.", "level": "B1"},
+    {"hu": "látnivaló", "ru": "достопримечательность", "en": "sight, attraction", "ex": "Sok érdekes látnivaló van a városban.", "exRu": "В городе много интересных достопримечательностей.", "level": "B1"},
+    {"hu": "múzeum", "ru": "музей", "en": "museum", "ex": "Szívesen megnéznék egy új múzeumot.", "exRu": "Я бы с удовольствием посмотрел(а) новый музей.", "level": "B1"},
+    {"hu": "híd", "ru": "мост", "en": "bridge", "ex": "Gyalog is átmehetünk a hídon.", "exRu": "Мы можем перейти мост и пешком.", "level": "B1"},
+    {"hu": "folyó", "ru": "река", "en": "river", "ex": "A város közepén egy folyó folyik át.", "exRu": "Через центр города протекает река.", "level": "B1"},
+    {"hu": "bevásárlóközpont", "ru": "торговый центр", "en": "shopping centre", "ex": "A bevásárlóközpont a város szélén van.", "exRu": "Торговый центр находится на окраине города.", "level": "B1"},
+    {"hu": "kerékpárút", "ru": "велодорожка", "en": "cycle path", "ex": "Kevés a kerékpárút a városban.", "exRu": "В городе мало велодорожек.", "level": "B2"},
+    {"hu": "gyalogos", "ru": "пешеход", "en": "pedestrian", "ex": "A gyalogosoknak sétálóutca van a belvárosban.", "exRu": "Для пешеходов в центре есть пешеходная улица.", "level": "B2"},
+    {"hu": "szennyezett", "ru": "загрязнённый", "en": "polluted", "ex": "A nagyvárosi levegő gyakran szennyezett.", "exRu": "Воздух в больших городах часто загрязнён.", "level": "B2"},
+    {"hu": "nyüzsgő", "ru": "оживлённый, кипящий жизнью", "en": "bustling", "ex": "Szeretem a nyüzsgő nagyvárosi életet.", "exRu": "Я люблю оживлённую жизнь большого города.", "level": "B2"},
+    {"hu": "nyugodt", "ru": "спокойный", "en": "calm, peaceful", "ex": "A falu nyugodt és csendes.", "exRu": "Деревня спокойная и тихая.", "level": "B1"}
+  ],
+  "phrases": [
+    {"hu": "Egy közepes méretű városban lakom, egy folyó mellett.", "ru": "Я живу в городе среднего размера на берегу реки."},
+    {"hu": "A városunk nem túl nagy, de sok látnivaló van benne.", "ru": "Наш город не слишком большой, но в нём много достопримечательностей."},
+    {"hu": "A belvárosban mindent el lehet érni gyalog.", "ru": "В центре города всё доступно пешком."},
+    {"hu": "A tömegközlekedés megbízható, és nem túl drága.", "ru": "Общественный транспорт надёжный и не слишком дорогой."},
+    {"hu": "Reggelente nagy a forgalom, ezért inkább metróval járok.", "ru": "По утрам большое движение, поэтому я предпочитаю ездить на метро."},
+    {"hu": "Aki ide látogat, mindenképpen nézze meg a főteret.", "ru": "Тому, кто приедет сюда, обязательно стоит посмотреть главную площадь."},
+    {"hu": "Szeretem a környékemet, mert zöld és nyugodt.", "ru": "Я люблю свой район, потому что он зелёный и спокойный."},
+    {"hu": "Több parkra és kerékpárútra lenne szükség.", "ru": "Нужно было бы больше парков и велодорожек."},
+    {"hu": "Ha polgármester lennék, kevesebb autót engednék be a belvárosba.", "ru": "Если бы я был(а) мэром, я пускал(а) бы в центр меньше машин."},
+    {"hu": "Nem cserélném el a városomat semmiért.", "ru": "Я бы не променял(а) свой город ни на что."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Egy közepes méretű városban élek, amely egy folyó mellett fekszik. Nagyjából százezer ember lakik itt. A környékem nyugodt és zöld, a közelben van egy nagy park, ahol hétvégén sétálni szoktam.\n\nA városban sok látnivaló van: van egy szép főtér, egy régi templom és néhány múzeum. A belvárosban sok kávézó és étterem is található. A munkahelyemre busszal járok, mert az út nem túl hosszú, és a járatok gyakran közlekednek. Reggel néha nagy a forgalom, de ez nem a legnagyobb gond.\n\nHa egy turista meglátogatna, azt ajánlanám neki, hogy sétáljon a belvárosban, aztán üljön be egy kávézóba a főtéren. Nagyon szeretek itt lakni, mert minden közel van, mégis nyugodt az élet.",
+      "ru": "Я живу в городе среднего размера, который стоит на реке. Здесь живёт примерно сто тысяч человек. Мой район спокойный и зелёный, рядом большой парк, где я люблю гулять по выходным.\n\nВ городе много достопримечательностей: красивая главная площадь, старая церковь и несколько музеев. В центре есть много кафе и ресторанов. На работу я езжу на автобусе, потому что дорога недолгая, а автобусы ходят часто. Утром иногда большое движение, но это не самая большая проблема.\n\nЕсли бы ко мне приехал турист, я посоветовал(а) бы ему прогуляться по центру, а потом зайти в кафе на главной площади. Мне очень нравится здесь жить, потому что всё рядом, и всё же жизнь спокойная.",
+      "outline": [
+        {"hu": "milyen városban élek", "ru": "в каком городе живу"},
+        {"hu": "hányan laknak itt", "ru": "сколько здесь жителей"},
+        {"hu": "a környékem és a park", "ru": "мой район и парк"},
+        {"hu": "látnivalók", "ru": "достопримечательности"},
+        {"hu": "kávézók, éttermek", "ru": "кафе, рестораны"},
+        {"hu": "munkába járás busszal", "ru": "дорога на работу автобусом"},
+        {"hu": "tipp egy turistának", "ru": "совет туристу"},
+        {"hu": "miért szeretek itt lakni", "ru": "почему мне здесь нравится"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Úgy gondolom, hogy a nagyvárosnak és a vidéknek is megvan a maga varázsa, és a választás attól függ, hogy ki mire vágyik. A nagyvárosban több a munkalehetőség, a kulturális program és a kényelem, ugyanakkor szennyezettebb a levegő, nagyobb a forgalom, és minden sokkal drágább. Vidéken viszont nyugodtabb az élet, kevesebb a stressz, de sokszor hiányzik a jó tömegközlekedés, és kevesebb a szórakozási lehetőség. Én most egy közepes méretű városban élek, és szerintem ez a legjobb kompromisszum.\n\nHa én lennék a polgármester, először a közlekedéssel foglalkoznék. Sok városban az autók elfoglalják a belvárost, ezért kevesebb hely marad a gyalogosoknak és a biciklistáknak. Több kerékpárutat építenék, és olcsóbbá tenném a bérletet, hogy többen válasszák a buszt vagy a villamost. Ezenkívül több fát ültetnék, mert a zöldterületek nemcsak szépek, hanem a nyári hőségben is segítenek.\n\nBár sokan az autót tartják kényelmesebbnek, szerintem hosszú távon a tömegközlekedés a jobb megoldás. Kevésbé szennyezi a környezetet, és nem kell parkolóhelyet keresni. Ugyanakkor ehhez az kell, hogy a járatok megbízhatóak, tiszták és gyakoriak legyenek. Ha ez megvalósulna, szerintem az emberek szívesen otthagynák az autójukat. Ezért érdemes befektetni a közösségi közlekedés fejlesztésébe.",
+      "ru": "Я думаю, что у большого города и у деревни есть своё очарование, и выбор зависит от того, чего человек хочет. В большом городе больше возможностей для работы, культурных мероприятий и удобств, но при этом воздух грязнее, движение интенсивнее, а всё намного дороже. В сельской местности жизнь спокойнее, меньше стресса, но часто не хватает хорошего общественного транспорта и меньше развлечений. Сейчас я живу в городе среднего размера, и, по-моему, это лучший компромисс.\n\nЕсли бы я был(а) мэром, то в первую очередь занялся(ась) бы транспортом. Во многих городах машины заполонили центр, поэтому пешеходам и велосипедистам остаётся меньше места. Я построил(а) бы больше велодорожек и сделал(а) бы проездные дешевле, чтобы больше людей выбирало автобус или трамвай. Кроме того, я посадил(а) бы больше деревьев, потому что зелёные зоны не только красивы, но и помогают в летнюю жару.\n\nХотя многие считают машину более удобной, я думаю, что в долгосрочной перспективе общественный транспорт — лучшее решение. Он меньше загрязняет окружающую среду, и не нужно искать парковку. Но для этого нужно, чтобы транспорт был надёжным, чистым и ходил часто. Если бы это удалось, люди, по-моему, охотно оставляли бы машины дома. Поэтому стоит вкладываться в развитие общественного транспорта.",
+      "outline": [
+        {"hu": "nagyváros és vidék: mindkettőnek van varázsa", "ru": "город и деревня: у обоих есть своё очарование"},
+        {"hu": "a nagyváros előnyei és hátrányai", "ru": "плюсы и минусы большого города"},
+        {"hu": "a vidék előnyei és hátrányai", "ru": "плюсы и минусы деревни"},
+        {"hu": "ha polgármester lennék", "ru": "если бы я был(а) мэром"},
+        {"hu": "kerékpárutak, olcsóbb bérlet", "ru": "велодорожки, дешёвые проездные"},
+        {"hu": "több fa, zöldterület", "ru": "больше деревьев, зелёных зон"},
+        {"hu": "tömegközlekedés vagy autó", "ru": "общественный транспорт или машина"},
+        {"hu": "mit kell fejleszteni", "ru": "что нужно развивать, вывод"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Не называйте точных цифр и фактов, в которых не уверены: «nagyjából», «körülbelül» помогут.",
+      "Для совета туристу используйте условное наклонение: «azt ajánlanám, hogy…», «érdemes megnézni…».",
+      "На B2 подготовьте по два довода «за» и «против» и связки «bár», «ugyanakkor», «viszont»."
+    ],
+    "en": [
+      "Do not give exact figures you are unsure of: nagyjából and körülbelül help.",
+      "For tourist advice use the conditional: azt ajánlanám, hogy... and érdemes megnézni...",
+      "At B2 prepare two arguments for and against, with the linkers bár, ugyanakkor, viszont."
+    ]
+  }
+}

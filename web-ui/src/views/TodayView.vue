@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowRight, Library } from '@lucide/vue'
+import { ArrowRight, CalendarClock, Library } from '@lucide/vue'
 import { Illustration } from '@/components/art'
 import { buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -10,6 +10,7 @@ import RoadmapPath, { type Milestone } from '@/components/roadmap/RoadmapPath.vu
 import TodayStats from '@/components/roadmap/TodayStats.vue'
 import { UNLOCK_SHARE, computeGate, sumCounts, isSideUnit, settledShare, TIERS } from '@/components/roadmap/unitPhase'
 import { cn } from '@/lib/utils'
+import { daysUntil } from '@/lib/exam'
 import { describeError } from '@/lib/errors'
 import { api, ApiError } from '@/api'
 import { useAuthStore } from '@/stores/auth'
@@ -45,6 +46,8 @@ const planLoading = ref(true)
 const planError = ref('')
 const noCourse = ref(false)
 
+/** Days to the booked exam (Settings → curriculum.examDate); null when unset or past (ADR-096). */
+const examDays = computed(() => daysUntil(auth.settings?.curriculum?.examDate))
 const packMissing = computed(() => auth.bootstrap?.packPresent === false)
 
 /** The server's totals when it sends them, otherwise summed from the core units. */
@@ -253,6 +256,18 @@ onMounted(async () => {
       </aside>
 
       <div class="mx-auto flex w-full min-w-0 max-w-[640px] flex-col gap-4 lg:col-start-1 lg:row-start-1">
+        <!-- The booked exam, as one calm line that leads to the preparation screen. -->
+        <RouterLink
+          v-if="examDays !== null"
+          to="/exam"
+          class="flex min-h-11 items-center gap-3 rounded-xl border border-border-subtle px-3 py-2 text-sm hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <CalendarClock class="size-5 shrink-0 text-primary" aria-hidden="true" />
+          <span class="min-w-0 flex-1 font-medium">
+            {{ examDays === 0 ? $t('exam.countdown.today') : $t('exam.countdown.days', examDays) }}
+          </span>
+          <span class="flex items-center gap-1 text-primary">{{ $t('exam.todayCard.link') }}<ArrowRight class="size-4" aria-hidden="true" /></span>
+        </RouterLink>
         <template v-if="planLoading">
           <Skeleton class="h-16 w-full" />
           <Skeleton class="h-12 w-full" />

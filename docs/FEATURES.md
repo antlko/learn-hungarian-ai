@@ -37,6 +37,11 @@ Cards come in five directions per word: recognise, produce, listen, cloze (fill 
 real sentence) and spell. A wrong suffix is highlighted, not the whole word. Scheduling is
 FSRS-6, unmodified.
 
+- **Words only.** A «Слова» pile reviews single words in dictionary form, like flashcards (the
+  word and its meaning, typed or chosen), no sentences. You make the cards from the words you
+  already study; words marked «Знаю» are left out. A per-device switch «Учить слова в обычной
+  форме» opens the review on that pile, and after an answer «Разобрать слово» shows examples and
+  other forms from the model, labelled, saved nowhere.
 - **How a card works.** A new or forgotten card goes through short learning steps (about 1 and
   10 minutes), then graduates to days. The card tells you which stage it is in and what each
   answer would schedule. **There is no "N correct in a row" rule**, because FSRS has none: a
@@ -137,6 +142,20 @@ same screen, labelled with who checked it. The check is a marking, **not a sourc
 nothing from it enters your reviews. Drafts autosave; old checks are kept and deletable.
 
 Optional: the AI teacher needs a model ([TUTOR.md](TUTOR.md)); the external-chat path needs nothing.
+
+## Exam preparation
+
+«Экзамен»: a calm section for someone who must prepare for an exam in a few months. It shows the
+days left (from the exam date in Settings; Today carries the same line), which tickets are ready,
+and a short list to repeat today. **Language (B1/B2):** 20 oral-exam tickets; each has a model
+answer at B1 and at B2 to memorise in four steps (read and listen, some words hidden, only the
+outline, from memory), the questions one by one, 24 words as flip cards, 10 ready phrases and tips.
+**Culture:** the six topics of the Hungarian cultural knowledge exam, from the official study guide
+(BFKH, 2026-07): facts, a quiz with instant explanations, dates and terms. «Вытянуть билет» runs a
+mock: three questions with a prepare/speak timer, or a 12-question quiz. Honest about itself: the
+model answers are the app author's and not checked by a native speaker, and every exam figure from
+third-party sites is marked unconfirmed, with the official links. It makes no cards and has no
+points or streak; your marks (learning / ready, best quiz score) travel with the profile export.
 
 ## Progress
 

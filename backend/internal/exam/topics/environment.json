@@ -1,0 +1,379 @@
+{
+  "code": "environment",
+  "order": 14,
+  "title": {
+    "hu": "Környezetvédelem",
+    "ru": "Охрана окружающей среды",
+    "en": "Environmental protection"
+  },
+  "hint": {
+    "ru": "На B1 расскажите, что лично вы делаете для природы: сортировка мусора, транспорт, экономия. На B2 главное — аргументированно рассуждать об ответственности человека и государства, о запретах и пользе переработки.",
+    "en": "At B1 say what you personally do for nature: sorting waste, transport, saving resources. At B2 the main task is to argue about the responsibility of individuals and the state, bans and the value of recycling."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Szoktál szelektíven gyűjteni a hulladékot?",
+      "ru": "Ты сортируешь мусор?"
+    },
+    {
+      "level": "B1",
+      "hu": "Mit teszel azért, hogy kevesebb szemetet termelj?",
+      "ru": "Что ты делаешь, чтобы производить меньше мусора?"
+    },
+    {
+      "level": "B1",
+      "hu": "Tiszta a levegő a lakóhelyeden?",
+      "ru": "Чистый ли воздух там, где ты живёшь?"
+    },
+    {
+      "level": "B1",
+      "hu": "Hogyan próbálsz vigyázni a környezetre a mindennapokban?",
+      "ru": "Как ты стараешься беречь природу в повседневной жизни?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted ki felelős a környezetszennyezésért: az egyének vagy a vállalatok és az állam?",
+      "ru": "Как ты думаешь, кто отвечает за загрязнение окружающей среды: отдельные люди или компании и государство?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mi a véleményed az eldobható műanyagok betiltásáról?",
+      "ru": "Что ты думаешь о запрете одноразового пластика?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mit gondolsz, hatékony az újrahasznosítás, vagy inkább csak megnyugtatja a lelkiismeretünket?",
+      "ru": "Как ты думаешь, переработка действительно эффективна или она лишь успокаивает нашу совесть?"
+    },
+    {
+      "level": "B2",
+      "hu": "Ha te lennél a polgármester, mit tennél a város levegőjének tisztaságáért?",
+      "ru": "Если бы ты был(а) мэром, что бы ты сделал(а) для чистоты воздуха в городе?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "környezet",
+      "ru": "окружающая среда, окружение",
+      "en": "environment, surroundings",
+      "ex": "Fontos, hogy vigyázzunk a környezetre.",
+      "exRu": "Важно беречь окружающую среду.",
+      "level": "B1"
+    },
+    {
+      "hu": "környezetszennyezés",
+      "ru": "загрязнение окружающей среды",
+      "en": "pollution",
+      "ex": "A környezetszennyezés komoly probléma a nagyvárosokban.",
+      "exRu": "Загрязнение окружающей среды — серьёзная проблема больших городов.",
+      "level": "B1"
+    },
+    {
+      "hu": "szemét",
+      "ru": "мусор",
+      "en": "rubbish, litter",
+      "ex": "A szemetet a kukába dobom.",
+      "exRu": "Мусор я выбрасываю в мусорный бак.",
+      "level": "B1"
+    },
+    {
+      "hu": "hulladék",
+      "ru": "отходы",
+      "en": "waste",
+      "ex": "A háztartási hulladék nagy részét újra lehet hasznosítani.",
+      "exRu": "Большую часть бытовых отходов можно переработать.",
+      "level": "B1"
+    },
+    {
+      "hu": "újrahasznosítás",
+      "ru": "переработка (вторичное использование)",
+      "en": "recycling",
+      "ex": "Az újrahasznosítás sokat segít.",
+      "exRu": "Переработка очень помогает.",
+      "level": "B1"
+    },
+    {
+      "hu": "műanyag",
+      "ru": "пластик",
+      "en": "plastic",
+      "ex": "Nem szeretem a műanyag palackokat.",
+      "exRu": "Я не люблю пластиковые бутылки.",
+      "level": "B1"
+    },
+    {
+      "hu": "levegő",
+      "ru": "воздух",
+      "en": "air",
+      "ex": "Télen sokszor szennyezett a levegő.",
+      "exRu": "Зимой воздух часто загрязнён.",
+      "level": "B1"
+    },
+    {
+      "hu": "energia",
+      "ru": "энергия",
+      "en": "energy",
+      "ex": "Igyekszem kevés energiát használni.",
+      "exRu": "Я стараюсь расходовать мало энергии.",
+      "level": "B1"
+    },
+    {
+      "hu": "napenergia",
+      "ru": "солнечная энергия",
+      "en": "solar energy",
+      "ex": "A napenergia tiszta energiaforrás.",
+      "exRu": "Солнечная энергия — чистый источник энергии.",
+      "level": "B2"
+    },
+    {
+      "hu": "klímaváltozás",
+      "ru": "изменение климата",
+      "en": "climate change",
+      "ex": "A klímaváltozás mindenkit érint.",
+      "exRu": "Изменение климата касается всех.",
+      "level": "B1"
+    },
+    {
+      "hu": "természet",
+      "ru": "природа",
+      "en": "nature",
+      "ex": "Szeretek a természetben lenni.",
+      "exRu": "Я люблю бывать на природе.",
+      "level": "B1"
+    },
+    {
+      "hu": "erdő",
+      "ru": "лес",
+      "en": "forest",
+      "ex": "A város mellett nagy erdő van.",
+      "exRu": "Рядом с городом есть большой лес.",
+      "level": "B1"
+    },
+    {
+      "hu": "kipufogógáz",
+      "ru": "выхлопные газы",
+      "en": "exhaust fumes",
+      "ex": "A kipufogógáz rontja a levegő minőségét.",
+      "exRu": "Выхлопные газы ухудшают качество воздуха.",
+      "level": "B2"
+    },
+    {
+      "hu": "felelősség",
+      "ru": "ответственность",
+      "en": "responsibility",
+      "ex": "Mindenkinek felelőssége van a környezetünk védelmében.",
+      "exRu": "У каждого есть ответственность за защиту нашей среды.",
+      "level": "B2"
+    },
+    {
+      "hu": "fenntartható",
+      "ru": "устойчивый",
+      "en": "sustainable",
+      "ex": "A fenntartható fejlődés fontos cél.",
+      "exRu": "Устойчивое развитие — важная цель.",
+      "level": "B2"
+    },
+    {
+      "hu": "védeni",
+      "ru": "защищать, охранять",
+      "en": "to protect",
+      "ex": "Meg kell védenünk a természetet.",
+      "exRu": "Мы должны защищать природу.",
+      "level": "B1"
+    },
+    {
+      "hu": "szennyezni",
+      "ru": "загрязнять",
+      "en": "to pollute",
+      "ex": "A gyárak szennyezik a folyókat.",
+      "exRu": "Заводы загрязняют реки.",
+      "level": "B2"
+    },
+    {
+      "hu": "újrahasznosítani",
+      "ru": "перерабатывать",
+      "en": "to recycle",
+      "ex": "Az üveget könnyű újrahasznosítani.",
+      "exRu": "Стекло легко переработать.",
+      "level": "B2"
+    },
+    {
+      "hu": "pazarolni",
+      "ru": "тратить впустую",
+      "en": "to waste",
+      "ex": "Nem szabad pazarolni a vizet.",
+      "exRu": "Нельзя тратить воду впустую.",
+      "level": "B1"
+    },
+    {
+      "hu": "takarékoskodni",
+      "ru": "экономить",
+      "en": "to economise, to save",
+      "ex": "Igyekszem takarékoskodni az árammal.",
+      "exRu": "Я стараюсь экономить электричество.",
+      "level": "B2"
+    },
+    {
+      "hu": "betiltani",
+      "ru": "запретить",
+      "en": "to ban",
+      "ex": "Egyes országokban betiltották a műanyag szívószálakat.",
+      "exRu": "В некоторых странах запретили пластиковые трубочки.",
+      "level": "B2"
+    },
+    {
+      "hu": "eldobható",
+      "ru": "одноразовый",
+      "en": "disposable",
+      "ex": "Kerülöm az eldobható poharakat.",
+      "exRu": "Я избегаю одноразовых стаканчиков.",
+      "level": "B2"
+    },
+    {
+      "hu": "szabályozás",
+      "ru": "регулирование, правила",
+      "en": "regulation",
+      "ex": "Szigorúbb szabályozásra lenne szükség.",
+      "exRu": "Потребовалось бы более строгое регулирование.",
+      "level": "B2"
+    },
+    {
+      "hu": "gyár",
+      "ru": "завод, фабрика",
+      "en": "factory",
+      "ex": "A gyár a város szélén van.",
+      "exRu": "Завод находится на окраине города.",
+      "level": "B1"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "Otthon külön gyűjtöm a papírt, az üveget és a műanyagot.",
+      "ru": "Дома я отдельно собираю бумагу, стекло и пластик."
+    },
+    {
+      "hu": "Mindig viszek magammal bevásárlótáskát.",
+      "ru": "Я всегда беру с собой сумку для покупок."
+    },
+    {
+      "hu": "Igyekszem kevesebb szemetet termelni.",
+      "ru": "Я стараюсь производить меньше мусора."
+    },
+    {
+      "hu": "A munkába biciklivel megyek, hogy ne szennyezzem a levegőt.",
+      "ru": "На работу я езжу на велосипеде, чтобы не загрязнять воздух."
+    },
+    {
+      "hu": "A klímaváltozás ellen mindenkinek tennie kell valamit.",
+      "ru": "Против изменения климата каждый должен что-то делать."
+    },
+    {
+      "hu": "Szerintem az egyén felelőssége fontos, de az állam szerepe nagyobb.",
+      "ru": "По-моему, ответственность отдельного человека важна, но роль государства больше."
+    },
+    {
+      "hu": "Hiába szelektálunk, ha a gyárak továbbra is szennyeznek.",
+      "ru": "Бесполезно сортировать мусор, если заводы продолжают загрязнять."
+    },
+    {
+      "hu": "Ha szigorúbb szabályok lennének, kevesebb lenne a hulladék.",
+      "ru": "Если бы правила были строже, отходов было бы меньше."
+    },
+    {
+      "hu": "Az újrahasznosítás ugyan hasznos, de a legjobb az, ha kevesebbet vásárolunk.",
+      "ru": "Переработка, конечно, полезна, но лучше всего покупать меньше."
+    },
+    {
+      "hu": "Egy jobb jövő érdekében most kell változtatnunk.",
+      "ru": "Ради лучшего будущего мы должны меняться уже сейчас."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Fontosnak tartom a környezetvédelmet, ezért otthon próbálok odafigyelni. Külön gyűjtöm a papírt, az üveget és a műanyagot, és a házunk előtt vannak szelektív kukák. Mindig viszek magammal bevásárlótáskát, és igyekszem nem venni eldobható zacskót. Munkába általában biciklivel vagy metróval megyek, mert nem szeretném szennyezni a levegőt. Sajnos Budapesten télen néha nagyon rossz a levegő, főleg a sok autó miatt. Szerintem a legnagyobb probléma a sok szemét és a műanyag. Ezért az üvegpalackos italokat választom a műanyag helyett. Nyáron a nagyapám kertjében zöldséget termesztünk, így kevesebbet kell vásárolnunk. A barátaimat is megkérem, hogy ők is figyeljenek erre. Szerintem a kis dolgok is számítanak, ha sokan csinálják.",
+      "ru": "Я считаю охрану окружающей среды важной, поэтому дома стараюсь быть внимательным (внимательной). Я отдельно собираю бумагу, стекло и пластик, а перед нашим домом стоят контейнеры для раздельного сбора. Я всегда беру с собой сумку для покупок и стараюсь не брать одноразовые пакеты. На работу я обычно езжу на велосипеде или на метро, потому что не хочу загрязнять воздух. К сожалению, в Будапеште зимой воздух иногда очень плохой, в основном из-за большого числа машин. По-моему, самая большая проблема — огромное количество мусора и пластика. Поэтому я выбираю напитки в стеклянных бутылках, а не в пластиковых. Летом в саду моего дедушки мы выращиваем овощи, так что покупать нужно меньше. Я прошу и друзей обратить на это внимание. По-моему, даже мелочи имеют значение, если их делает много людей.",
+      "outline": [
+        {
+          "hu": "fontos a környezetvédelem",
+          "ru": "охрана природы важна"
+        },
+        {
+          "hu": "szelektív gyűjtés otthon",
+          "ru": "раздельный сбор дома"
+        },
+        {
+          "hu": "bevásárlótáska, nincs zacskó",
+          "ru": "сумка для покупок, без пакетов"
+        },
+        {
+          "hu": "bicikli, metró munkába",
+          "ru": "велосипед, метро на работу"
+        },
+        {
+          "hu": "rossz levegő télen",
+          "ru": "плохой воздух зимой"
+        },
+        {
+          "hu": "szemét és műanyag a probléma",
+          "ru": "проблема: мусор и пластик"
+        },
+        {
+          "hu": "zöldség a nagyapám kertjében",
+          "ru": "овощи в саду у дедушки"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a környezetszennyezés elleni küzdelemben mind az egyének, mind az állam felelős, de a felelősség nem egyenlően oszlik meg. Az egyén sokat tehet: szelektíven gyűjtheti a hulladékot, kevesebb húst fogyaszthat, és tömegközlekedéssel járhat. Szerintem a példamutatás is sokat számít: ha a szomszédaim látják, hogy én szelektálok, talán ők is elkezdik. Ugyanakkor a szennyezés nagy része a gyárakból és az energiatermelésből származik, ezért véleményem szerint az államnak és a nagyvállalatoknak kell megtenniük a legfontosabb lépéseket.\n\nAz eldobható műanyagok betiltása szerintem helyes döntés, bár önmagában nem elég. Ha nincsenek olcsó alternatívák, az emberek nehezen alkalmazkodnak. Az újrahasznosítás hasznos, de néha csak megnyugtatja a lelkiismeretünket, mert a hulladék sokszor mégis a szeméttelepen végzi. A legjobb az lenne, ha eleve kevesebb csomagolóanyagot használnánk. Az adók és a támogatások is segíthetnének abban, hogy a környezetbarát termékek olcsóbbak legyenek.\n\nHa polgármester lennék, először is fejlesztenék a tömegközlekedést, és olcsóbbá tenném a bérletet, hogy kevesebben járjanak autóval. Emellett több fát ültetnék, és szigorúbban ellenőrizném a gyárakat. Úgy gondolom, hogy a változás csak akkor lehetséges, ha az emberek érzik, hogy a környezetvédelem nem áldozat, hanem hosszú távú befektetés a saját életminőségükbe.",
+      "ru": "По-моему, в борьбе с загрязнением окружающей среды ответственны и отдельные люди, и государство, но ответственность распределена неравномерно. Человек может многое: сортировать отходы, меньше есть мяса и пользоваться общественным транспортом. По-моему, пример тоже многое значит: если соседи увидят, что я сортирую мусор, возможно, они тоже начнут. Но основная часть загрязнения исходит от заводов и производства энергии, поэтому, на мой взгляд, самые важные шаги должны сделать государство и крупные компании.\n\nЗапрет одноразового пластика, по-моему, правильное решение, хотя сам по себе он недостаточен. Если нет дешёвых альтернатив, людям трудно приспособиться. Переработка полезна, но порой лишь успокаивает нашу совесть, потому что отходы нередко всё равно оказываются на свалке. Лучше всего было бы изначально использовать меньше упаковки. Налоги и субсидии тоже могли бы помочь сделать экологичные товары дешевле.\n\nЕсли бы я был(а) мэром, я прежде всего развивал(а) бы общественный транспорт и сделал(а) бы проездной дешевле, чтобы меньше людей ездило на машинах. Кроме того, я сажал(а) бы больше деревьев и строже проверял(а) заводы. Я думаю, что перемены возможны, только если люди почувствуют: охрана природы — это не жертва, а долгосрочная инвестиция в качество их собственной жизни.",
+      "outline": [
+        {
+          "hu": "egyén és állam felelőssége",
+          "ru": "ответственность человека и государства"
+        },
+        {
+          "hu": "mit tehet az egyén",
+          "ru": "что может сделать человек"
+        },
+        {
+          "hu": "gyárak, energiatermelés: a fő szennyezők",
+          "ru": "заводы, энергетика: главные загрязнители"
+        },
+        {
+          "hu": "műanyagtiltás: jó, de kevés",
+          "ru": "запрет пластика: хорошо, но мало"
+        },
+        {
+          "hu": "újrahasznosítás és lelkiismeret",
+          "ru": "переработка и совесть"
+        },
+        {
+          "hu": "kevesebb csomagolás",
+          "ru": "меньше упаковки"
+        },
+        {
+          "hu": "ha polgármester lennék: tömegközlekedés, fák",
+          "ru": "если бы я был мэром: транспорт, деревья"
+        },
+        {
+          "hu": "hosszú távú befektetés",
+          "ru": "долгосрочная инвестиция"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "На B1 говорите о том, что делаете сами: конкретные привычки (szelektív gyűjtés, bevásárlótáska, bicikli) звучат лучше общих слов о «спасении планеты».",
+      "На B2 это главный билет для аргументации: используйте «egyrészt… másrészt», «bár», «ugyanakkor» и условное наклонение (Ha polgármester lennék…).",
+      "Не обвиняйте и не морализируйте: покажите, что вы видите обе стороны (личная ответственность и роль государства), и затем назовите свою позицию."
+    ],
+    "en": [
+      "At B1, talk about what you do yourself: concrete habits (szelektív gyűjtés, bevásárlótáska, bicikli) sound better than general talk of «saving the planet».",
+      "At B2 this is the ticket where you argue: use «egyrészt… másrészt», «bár», «ugyanakkor» and the conditional (Ha polgármester lennék…).",
+      "Do not preach: show you see both sides (personal responsibility and the role of the state), then state your own position."
+    ]
+  }
+}

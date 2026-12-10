@@ -5,6 +5,20 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.10.0] — 2026-12-10 — Exam preparation; word-only review; learn words in plain form
+
+### Added
+- **«Экзамен» — exam preparation** (ADR-096). A new sidebar section with a countdown to `curriculum.examDate` (also a calm card on Today), two tracks and a «draw a ticket» mock.
+  - **Language (B1/B2)**: 20 oral-exam tickets (family, home, daily life, city, shopping, food, health, travel, work, study, hobby, sport, weather, environment, holidays, media, culture, friends, plans, services). Each has 8 examiner questions, 24 words and 10 phrases with examples, a model answer for B1 and for B2 with an outline, and tips. A four-step memorising ladder (read and listen → key words hidden → outline only → from memory), flip cards for words, and a question drill.
+  - **Cultural knowledge exam** (Magyar kulturális ismereti vizsga): the 6 topics of the official study guide (BFKH, 2026-07) as flip-card facts, terms, a timeline and a 16–24 question quiz with explanations per topic; a mock of 12 questions (2 per topic) with a timer.
+  - Per-user progress (`exam_progress`, migration 00027, included in the profile export/import). No cards, no FSRS, no scores or levels. Exam figures that could not be confirmed from an official page (durations, number of questions, pass mark) are labelled «не подтверждено». The model answers were written for the app and have not been checked by a native speaker; this is stated on the screen.
+- **Words-only review** (ADR-095). A «Слова» pile on the review start screen: one card per word in dictionary form (Hungarian → Russian, and Russian → Hungarian typed), real FSRS reviews, no morphology writes. «Сделать карточки из моих слов» adds a card for every word you already learn (never «Знаю»); a single word can be added from a sentence card's answer («В карточки слов»).
+- **«Учить слова в обычной форме»**: a per-device setting under «Настроить» that makes a plain review open the words pile. On a word card, «Разобрать слово» gives, on demand and labelled with the model, the meanings, three examples and the other forms (`POST /api/words/:form/entry?detail=full`, prompt `word-entry` v3); nothing is saved unless you press save.
+
+### Changed
+- The streak's «queue cleared» now also counts due word cards.
+- `docs/PEDAGOGY.md`: the exam countdown is now actually shown (Exam screen and Today).
+
 ## [1.9.0] — 2026-12-09 — Review: a word typed without marks is not a mistake; why progress moved; «New first» order
 
 ### Fixed

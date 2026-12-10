@@ -31,6 +31,9 @@ type QueueItem struct {
 	Memory     *Memory `json:"memory,omitempty"`
 	HU         string  `json:"hu"`
 	TargetForm string  `json:"targetForm"`
+	// Kind is the note kind: "sentence" or "vocab" (a plain word in dictionary
+	// form, ADR-095). A vocab card has no sentence, no cloze and no crib.
+	Kind string `json:"kind"`
 	// Unit is the course unit code when the note came from enrolling a unit
 	// (note.source = 'course:<code>'), empty otherwise. Display-only: it lets the
 	// card say where the word was met and has no effect on scheduling.
@@ -246,7 +249,7 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 	// Breakdown.DueNow, so the tab strip, Today and the session cannot disagree
 	// the way the old pre-burial counts did.
 	var extras []Scope
-	if scope != ScopeAll && scope != ScopeCourse && scope != ScopeReader {
+	if scope != ScopeAll && scope != ScopeCourse && scope != ScopeReader && scope != ScopeWords {
 		extras = append(extras, scope)
 	}
 	bds, err := s.Breakdowns(userID, burySiblings, now, extras...)
@@ -467,7 +470,7 @@ func (s *Store) selectQueue(userID int64, scope Scope, where string, args ...any
 		       n.hu, n.target_form, n.target_start, n.target_end, n.target_feats,
 		       n.gloss_ru, n.gloss_en, n.lemma_id, n.sentence_id,
 		       c.stability, c.difficulty, c.scheduled_days, c.reps, c.lapses,
-		       c.last_review, c.remaining_steps, n.source
+		       c.last_review, c.remaining_steps, n.source, n.kind
 		  FROM card c JOIN note n ON n.id = c.note_id
 		 WHERE n.user_id = ? AND c.suspended = 0 ` + scope.filter() + where
 
@@ -487,7 +490,7 @@ func (s *Store) selectQueue(userID int64, scope Scope, where string, args ...any
 			&it.HU, &it.TargetForm, &it.TargetStart, &it.TargetEnd, &feats,
 			&it.GlossRU, &it.GlossEN, &it.LemmaID, &it.SentenceID,
 			&it.fsrs.Stability, &it.fsrs.Difficulty, &it.fsrs.ScheduledDays,
-			&it.fsrs.Reps, &it.fsrs.Lapses, &last, &it.fsrs.RemainingSteps, &source); err != nil {
+			&it.fsrs.Reps, &it.fsrs.Lapses, &last, &it.fsrs.RemainingSteps, &source, &it.Kind); err != nil {
 			return nil, fmt.Errorf("scan queue item: %w", err)
 		}
 		it.Unit = strings.TrimPrefix(source.String, "course:")

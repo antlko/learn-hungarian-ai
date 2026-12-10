@@ -1,0 +1,657 @@
+{
+  "code": "symbols",
+  "order": 1,
+  "title": {
+    "hu": "Magyarország nemzeti jelképei és ünnepei",
+    "ru": "Национальные символы и праздники Венгрии",
+    "en": "National symbols and holidays of Hungary"
+  },
+  "summary": {
+    "ru": "Тема охватывает флаг, герб, Священную корону с регалиями, Гимн и «Szózat», а также три национальных праздника. Нужно помнить значения цветов флага, авторов и годы текстов и музыки, города коронации и даты праздников.",
+    "en": "This topic covers the flag, coat of arms, Holy Crown and regalia, the Himnusz and the Szózat, and the three national holidays. Know the meaning of the flag colours, authors and years of lyrics and music, coronation cities and holiday dates."
+  },
+  "facts": [
+    {
+      "hu": "A legfontosabb nemzeti jelképeink: zászló, Szent Korona, Himnusz, Magyarország címere.",
+      "ru": "Главные национальные символы: флаг, Священная корона, гимн, герб Венгрии."
+    },
+    {
+      "hu": "A piros sáv az „erőt” jelképezi.",
+      "ru": "Красная полоса символизирует «силу»."
+    },
+    {
+      "hu": "A fehér a „hűséget” jelképezi.",
+      "ru": "Белая — «верность»."
+    },
+    {
+      "hu": "A zöld a „reményt” jelképezi.",
+      "ru": "Зелёная — «надежду»."
+    },
+    {
+      "hu": "A magyar zászló három színe: piros, fehér, zöld.",
+      "ru": "Три цвета венгерского флага: красный, белый, зелёный."
+    },
+    {
+      "hu": "Magyarország lobogóját nemzeti ünnepeken felvonják az Országház előtt.",
+      "ru": "В национальные праздники флаг Венгрии поднимают перед Парламентом (Országház)."
+    },
+    {
+      "hu": "A címer: vörössel és ezüsttel hétszer vágott mező.",
+      "ru": "Герб: щит, семь раз разделённый красным и серебряным."
+    },
+    {
+      "hu": "A címer része a kettős kereszt.",
+      "ru": "В гербе есть двойной крест."
+    },
+    {
+      "hu": "A címer része a hármas halom, rajta korona.",
+      "ru": "В гербе есть тройной холм с короной на нём."
+    },
+    {
+      "hu": "A koronázási jelvények az egykori királyi hatalom jelképei, jelenleg nemzeti jelképeink részei.",
+      "ru": "Коронационные регалии — символы прежней королевской власти, ныне часть национальных символов."
+    },
+    {
+      "hu": "Koronázási jelvények: Szent Korona, koronázási jogar, országalma, koronázási kard, koronázási palást.",
+      "ru": "Регалии: Священная корона, скипетр, держава (országalma), меч, мантия."
+    },
+    {
+      "hu": "A Szent Korona az Országházban tekinthető meg.",
+      "ru": "Священную корону можно увидеть в Парламенте (Országház)."
+    },
+    {
+      "hu": "Egykori magyar koronázó városok: Buda, Esztergom, Pozsony, Sopron, Székesfehérvár.",
+      "ru": "Бывшие города коронации: Буда, Эстергом, Пожонь (Братислава), Шопрон, Секешфехервар."
+    },
+    {
+      "hu": "A Szent Korona megtestesíti Magyarország alkotmányos állami folytonosságát és a nemzet egységét (Alaptörvény).",
+      "ru": "Священная корона воплощает конституционную государственную преемственность и единство нации (Основной закон)."
+    },
+    {
+      "hu": "A Himnusz Kölcsey Ferenc költeménye.",
+      "ru": "Гимн — стихотворение Ференца Кёльчеи."
+    },
+    {
+      "hu": "A Himnusz 1823-ban íródott.",
+      "ru": "Гимн написан в 1823 году."
+    },
+    {
+      "hu": "A Himnuszt Erkel Ferenc zenésítette meg.",
+      "ru": "Музыку к гимну написал Ференц Эркель."
+    },
+    {
+      "hu": "A Szózatot Vörösmarty Mihály 1836-ban írta.",
+      "ru": "«Szózat» Михай Вёрёшмарти написал в 1836 году."
+    },
+    {
+      "hu": "A Szózatot Egressy Béni zenésítette meg.",
+      "ru": "Музыку к «Szózat» написал Бени Эгрешши."
+    },
+    {
+      "hu": "A Szózatot a Himnusz mellett gyakran énekeljük nemzeti ünnepeken.",
+      "ru": "«Szózat» часто поют рядом с гимном на национальных праздниках."
+    },
+    {
+      "hu": "Szózat: „Hazádnak rendületlenűl légy híve, oh magyar.”",
+      "ru": "«Szózat»: «Hazádnak rendületlenűl / Légy híve, oh magyar» — «Будь неколебимо предан родине, о венгр»."
+    },
+    {
+      "hu": "Szózat: „Bölcsőd az s majdan sírod is.”",
+      "ru": "«Szózat»: родина — твоя колыбель и будущая могила."
+    },
+    {
+      "hu": "Szózat: „Itt élned, halnod kell.”",
+      "ru": "«Szózat»: «Здесь тебе жить и умереть»."
+    },
+    {
+      "hu": "Három nemzeti ünnep van: március 15., augusztus 20., október 23.",
+      "ru": "Три национальных праздника: 15 марта, 20 августа, 23 октября."
+    },
+    {
+      "hu": "Március 15.: az 1848–49-es forradalom és szabadságharc emlékére.",
+      "ru": "15 марта — в память о революции и войне за свободу 1848–49 гг."
+    },
+    {
+      "hu": "Augusztus 20.: az államalapítás és az államalapító Szent István király emlékére.",
+      "ru": "20 августа — в память об основании государства и его основателе, короле св. Иштване."
+    },
+    {
+      "hu": "Október 23.: az 1956. évi forradalom és szabadságharc emlékére.",
+      "ru": "23 октября — в память о революции и войне за свободу 1956 г."
+    },
+    {
+      "hu": "Augusztus 20-án kerül sor a Szent Jobb-körmenetre a király ereklyéjével, majd esti tűzijáték következik.",
+      "ru": "20 августа проходит шествие со Святой десницей (реликвия короля), затем вечером — фейерверк."
+    }
+  ],
+  "terms": [
+    {
+      "hu": "zászló / lobogó",
+      "ru": "флаг; красно-бело-зелёный триколор"
+    },
+    {
+      "hu": "Szent Korona",
+      "ru": "Священная корона — символ государственной преемственности и единства нации"
+    },
+    {
+      "hu": "címer",
+      "ru": "герб; щит с семью полосами, двойной крест, тройной холм с короной"
+    },
+    {
+      "hu": "Himnusz",
+      "ru": "Гимн: слова Кёльчеи (1823), музыка Эркеля"
+    },
+    {
+      "hu": "Szózat",
+      "ru": "«Призыв» — второй гимн-песня, слова Вёрёшмарти (1836), музыка Эгрешши"
+    },
+    {
+      "hu": "Kölcsey Ferenc",
+      "ru": "Ференц Кёльчеи — автор текста гимна (1823)"
+    },
+    {
+      "hu": "Erkel Ferenc",
+      "ru": "Ференц Эркель — композитор гимна"
+    },
+    {
+      "hu": "Vörösmarty Mihály",
+      "ru": "Михай Вёрёшмарти — автор «Szózat» (1836)"
+    },
+    {
+      "hu": "Egressy Béni",
+      "ru": "Бени Эгрешши — композитор «Szózat»"
+    },
+    {
+      "hu": "koronázási jogar",
+      "ru": "коронационный скипетр"
+    },
+    {
+      "hu": "országalma",
+      "ru": "держава (коронационная регалия)"
+    },
+    {
+      "hu": "koronázási kard",
+      "ru": "коронационный меч"
+    },
+    {
+      "hu": "koronázási palást",
+      "ru": "коронационная мантия"
+    },
+    {
+      "hu": "kettős kereszt",
+      "ru": "двойной крест — элемент герба"
+    },
+    {
+      "hu": "hármas halom",
+      "ru": "тройной холм — элемент герба"
+    },
+    {
+      "hu": "nemzeti ünnep",
+      "ru": "национальный праздник (их три: 15.03, 20.08, 23.10)"
+    },
+    {
+      "hu": "Országház",
+      "ru": "Здание Парламента: перед ним поднимают флаг, там хранится Священная корона"
+    },
+    {
+      "hu": "koronázó város",
+      "ru": "город коронации: Буда, Эстергом, Пожонь, Шопрон, Секешфехервар"
+    }
+  ],
+  "timeline": [],
+  "quiz": [
+    {
+      "q": {
+        "hu": "Mit jelképez a magyar zászló piros sávja?",
+        "ru": "Что символизирует красная полоса венгерского флага?"
+      },
+      "options": [
+        {
+          "hu": "a hűséget",
+          "ru": "a hűséget"
+        },
+        {
+          "hu": "a reményt",
+          "ru": "a reményt"
+        },
+        {
+          "hu": "az erőt",
+          "ru": "az erőt"
+        },
+        {
+          "hu": "a szabadságot",
+          "ru": "a szabadságot"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Красный — сила, белый — верность, зелёный — надежда."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mit jelképez a magyar zászló zöld sávja?",
+        "ru": "Что символизирует зелёная полоса флага?"
+      },
+      "options": [
+        {
+          "hu": "a reményt",
+          "ru": "a reményt"
+        },
+        {
+          "hu": "az erőt",
+          "ru": "az erőt"
+        },
+        {
+          "hu": "a hűséget",
+          "ru": "a hűséget"
+        },
+        {
+          "hu": "a békét",
+          "ru": "a békét"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Зелёный — надежда (remény)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mit jelképez a fehér szín a magyar zászlón?",
+        "ru": "Что означает белый цвет на флаге?"
+      },
+      "options": [
+        {
+          "hu": "az erőt",
+          "ru": "az erőt"
+        },
+        {
+          "hu": "a reményt",
+          "ru": "a reményt"
+        },
+        {
+          "hu": "az egységet",
+          "ru": "az egységet"
+        },
+        {
+          "hu": "a hűséget",
+          "ru": "a hűséget"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Белый — верность (hűség)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hol tekinthető meg a Szent Korona?",
+        "ru": "Где можно увидеть Священную корону?"
+      },
+      "options": [
+        {
+          "hu": "a Budavári Palotában",
+          "ru": "a Budavári Palotában"
+        },
+        {
+          "hu": "az Országházban",
+          "ru": "az Országházban"
+        },
+        {
+          "hu": "a Nemzeti Múzeumban",
+          "ru": "a Nemzeti Múzeumban"
+        },
+        {
+          "hu": "az esztergomi bazilikában",
+          "ru": "az esztergomi bazilikában"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Корона хранится в Парламенте (Országház)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki írta a Himnusz szövegét?",
+        "ru": "Кто написал текст гимна?"
+      },
+      "options": [
+        {
+          "hu": "Vörösmarty Mihály",
+          "ru": "Vörösmarty Mihály"
+        },
+        {
+          "hu": "Kölcsey Ferenc",
+          "ru": "Kölcsey Ferenc"
+        },
+        {
+          "hu": "Petőfi Sándor",
+          "ru": "Petőfi Sándor"
+        },
+        {
+          "hu": "Erkel Ferenc",
+          "ru": "Erkel Ferenc"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Текст гимна — Кёльчеи, музыка — Эркель; Вёрёшмарти написал «Szózat»."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik évben íródott a Himnusz?",
+        "ru": "В каком году написан гимн?"
+      },
+      "options": [
+        {
+          "hu": "1836",
+          "ru": "1836"
+        },
+        {
+          "hu": "1848",
+          "ru": "1848"
+        },
+        {
+          "hu": "1801",
+          "ru": "1801"
+        },
+        {
+          "hu": "1823",
+          "ru": "1823"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Гимн — 1823, «Szózat» — 1836."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki zenésítette meg a Himnuszt?",
+        "ru": "Кто написал музыку к гимну?"
+      },
+      "options": [
+        {
+          "hu": "Erkel Ferenc",
+          "ru": "Erkel Ferenc"
+        },
+        {
+          "hu": "Egressy Béni",
+          "ru": "Egressy Béni"
+        },
+        {
+          "hu": "Liszt Ferenc",
+          "ru": "Liszt Ferenc"
+        },
+        {
+          "hu": "Kodály Zoltán",
+          "ru": "Kodály Zoltán"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Музыка гимна — Ференц Эркель; Эгрешши написал музыку к «Szózat»."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki írta a Szózatot?",
+        "ru": "Кто написал «Szózat»?"
+      },
+      "options": [
+        {
+          "hu": "Kölcsey Ferenc",
+          "ru": "Kölcsey Ferenc"
+        },
+        {
+          "hu": "Arany János",
+          "ru": "Arany János"
+        },
+        {
+          "hu": "Vörösmarty Mihály",
+          "ru": "Vörösmarty Mihály"
+        },
+        {
+          "hu": "Egressy Béni",
+          "ru": "Egressy Béni"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Автор «Szózat» — Вёрёшмарти (1836)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki zenésítette meg a Szózatot?",
+        "ru": "Кто положил «Szózat» на музыку?"
+      },
+      "options": [
+        {
+          "hu": "Erkel Ferenc",
+          "ru": "Erkel Ferenc"
+        },
+        {
+          "hu": "Bartók Béla",
+          "ru": "Bartók Béla"
+        },
+        {
+          "hu": "Vörösmarty Mihály",
+          "ru": "Vörösmarty Mihály"
+        },
+        {
+          "hu": "Egressy Béni",
+          "ru": "Egressy Béni"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Композитор «Szózat» — Бени Эгрешши."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik évben írta Vörösmarty Mihály a Szózatot?",
+        "ru": "В каком году Вёрёшмарти написал «Szózat»?"
+      },
+      "options": [
+        {
+          "hu": "1823",
+          "ru": "1823"
+        },
+        {
+          "hu": "1836",
+          "ru": "1836"
+        },
+        {
+          "hu": "1848",
+          "ru": "1848"
+        },
+        {
+          "hu": "1856",
+          "ru": "1856"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "«Szózat» — 1836; не путать с 1823 (гимн)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik nemzeti ünnep emlékezik az államalapításra?",
+        "ru": "Какой национальный праздник посвящён основанию государства?"
+      },
+      "options": [
+        {
+          "hu": "március 15.",
+          "ru": "március 15."
+        },
+        {
+          "hu": "október 23.",
+          "ru": "október 23."
+        },
+        {
+          "hu": "augusztus 20.",
+          "ru": "augusztus 20."
+        },
+        {
+          "hu": "január 1.",
+          "ru": "január 1."
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "20 августа — основание государства и св. Иштван."
+      }
+    },
+    {
+      "q": {
+        "hu": "Minek az emlékére ünneplik március 15-ét?",
+        "ru": "О чём напоминает праздник 15 марта?"
+      },
+      "options": [
+        {
+          "hu": "az 1848–49-es forradalom és szabadságharc",
+          "ru": "az 1848–49-es forradalom és szabadságharc"
+        },
+        {
+          "hu": "az 1956-os forradalom",
+          "ru": "az 1956-os forradalom"
+        },
+        {
+          "hu": "az államalapítás",
+          "ru": "az államalapítás"
+        },
+        {
+          "hu": "a rendszerváltás",
+          "ru": "a rendszerváltás"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "15 марта — революция 1848–49; 23 октября — 1956."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik ünnep az 1956. évi forradalom emlékére van?",
+        "ru": "Какой праздник — в память о революции 1956 года?"
+      },
+      "options": [
+        {
+          "hu": "október 23.",
+          "ru": "október 23."
+        },
+        {
+          "hu": "március 15.",
+          "ru": "március 15."
+        },
+        {
+          "hu": "augusztus 20.",
+          "ru": "augusztus 20."
+        },
+        {
+          "hu": "december 25.",
+          "ru": "december 25."
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "23 октября — 1956 год."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik város NEM volt egykori magyar koronázó város?",
+        "ru": "Какой город НЕ был прежним городом коронации?"
+      },
+      "options": [
+        {
+          "hu": "Esztergom",
+          "ru": "Esztergom"
+        },
+        {
+          "hu": "Székesfehérvár",
+          "ru": "Székesfehérvár"
+        },
+        {
+          "hu": "Debrecen",
+          "ru": "Debrecen"
+        },
+        {
+          "hu": "Pozsony",
+          "ru": "Pozsony"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Города коронации: Буда, Эстергом, Пожонь, Шопрон, Секешфехервар."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik NEM koronázási jelvény?",
+        "ru": "Что НЕ является коронационной регалией?"
+      },
+      "options": [
+        {
+          "hu": "a jogar",
+          "ru": "a jogar"
+        },
+        {
+          "hu": "a zászló",
+          "ru": "a zászló"
+        },
+        {
+          "hu": "az országalma",
+          "ru": "az országalma"
+        },
+        {
+          "hu": "a palást",
+          "ru": "a palást"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Регалии: корона, скипетр, держава, меч, мантия; флаг — отдельный символ."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mi látható a magyar címeren a vörös-ezüst mezők mellett?",
+        "ru": "Что изображено на гербе Венгрии помимо красно-серебряных полос?"
+      },
+      "options": [
+        {
+          "hu": "kétfejű sas és oroszlán",
+          "ru": "kétfejű sas és oroszlán"
+        },
+        {
+          "hu": "csillagok és félhold",
+          "ru": "csillagok és félhold"
+        },
+        {
+          "hu": "kard és mérleg",
+          "ru": "kard és mérleg"
+        },
+        {
+          "hu": "kettős kereszt és hármas halom, rajta korona",
+          "ru": "kettős kereszt és hármas halom, rajta korona"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Герб: красно-серебряные полосы, двойной крест, тройной холм с короной."
+      }
+    }
+  ],
+  "mnemonics": [
+    "Флаг: красный-сила, белый-верность, зелёный-надежда (К-Б-З = сила-верность-надежда).",
+    "Гимн = 1823 (Кёльчеи + Эркель); «Szózat» = 1836 (Вёрёшмарти + Эгрешши): Кёльчеи–Эркель (Гимн), Вёрёшмарти–Эгрешши («Szózat»).",
+    "Праздники по порядку: 15.03 — 1848, 20.08 — Иштван, 23.10 — 1956."
+  ]
+}

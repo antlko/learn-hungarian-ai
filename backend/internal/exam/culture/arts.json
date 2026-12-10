@@ -1,0 +1,757 @@
+{
+  "code": "arts",
+  "order": 3,
+  "title": {
+    "hu": "Az európai és a magyar irodalom és zenetörténet meghatározó személyiségei",
+    "ru": "Выдающиеся деятели европейской и венгерской литературы и музыки",
+    "en": "Key figures of European and Hungarian literature and music"
+  },
+  "summary": {
+    "ru": "Раздел сводится к парам «автор — произведение»: композиторы и писатели Венгрии по эпохам (ренессанс, барокко, Просвещение, классицизм, романтизм, XX век) и несколько европейских имён. Выучите каждую пару в обе стороны: по автору назвать произведение и наоборот. Отдельно запомните Бетховена и «Оду к радости» как музыку гимна ЕС.",
+    "en": "This section is author-and-work pairs: Hungarian composers and writers by period (Renaissance, Baroque, Enlightenment, Classicism, Romanticism, 20th century) plus a few European names. Learn each pair both ways: author to work and work to author. Remember Beethoven and the Ode to Joy as the EU anthem melody."
+  },
+  "facts": [
+    {
+      "hu": "Kiemelkedő jelentőségű a magyar népzene.",
+      "ru": "Венгерская народная музыка имеет выдающееся значение."
+    },
+    {
+      "hu": "A népdalokat az 1800-as évektől kezdték gyűjteni, dallamukat lekottázni, szövegüket lejegyezni.",
+      "ru": "Народные песни начали собирать с 1800-х годов: записывать ноты и тексты."
+    },
+    {
+      "hu": "Bartók Béla és Kodály Zoltán a magyar népzenekutatás két leghíresebb képviselője.",
+      "ru": "Барток и Кодай — два самых известных исследователя венгерской народной музыки."
+    },
+    {
+      "hu": "Európai színvonalú a magyar opera.",
+      "ru": "Венгерская опера — европейского уровня."
+    },
+    {
+      "hu": "Erkel Ferenc: Bánk bán (opera).",
+      "ru": "Эркель Ференц: «Банк бан» (опера)."
+    },
+    {
+      "hu": "Liszt Ferenc: Magyar rapszódiák.",
+      "ru": "Лист Ференц: «Венгерские рапсодии»."
+    },
+    {
+      "hu": "Bartók Béla: A kékszakállú herceg vára.",
+      "ru": "Барток Бела: «Замок герцога Синяя Борода»."
+    },
+    {
+      "hu": "Kodály Zoltán: Háry János.",
+      "ru": "Кодай Золтан: «Хари Янош»."
+    },
+    {
+      "hu": "Reneszánsz irodalom — Janus Pannonius: Pannónia dicsérete.",
+      "ru": "Ренессанс — Янус Паннониус: «Похвала Паннонии»."
+    },
+    {
+      "hu": "Reneszánsz irodalom — Balassi Bálint: Hogy Júliára talála, így köszöne néki.",
+      "ru": "Ренессанс — Балашши Балинт: «Hogy Júliára talála, így köszöne néki»."
+    },
+    {
+      "hu": "Barokk irodalom — Zrínyi Miklós: Szigeti veszedelem.",
+      "ru": "Барокко — Зрини Миклош: «Сигетская беда»."
+    },
+    {
+      "hu": "Felvilágosodás — Csokonai Vitéz Mihály: A reményhez.",
+      "ru": "Просвещение — Чоконаи Витез Михай: «К надежде»."
+    },
+    {
+      "hu": "Felvilágosodás — Batsányi János: A franciaországi változásokra.",
+      "ru": "Просвещение — Батшани Янош: «На перемены во Франции»."
+    },
+    {
+      "hu": "Klasszicizmus — Kazinczy Ferenc, a hazai nyelvújítás vezéralakja.",
+      "ru": "Классицизм — Казинци Ференц, главная фигура обновления языка в стране."
+    },
+    {
+      "hu": "Klasszicizmus — Berzsenyi Dániel: Az első szerelem.",
+      "ru": "Классицизм — Берженьи Даниел: «Первая любовь»."
+    },
+    {
+      "hu": "Az 1820-as években vált Pest-Buda az ország irodalmi középpontjává.",
+      "ru": "В 1820-е годы Пешт-Буда стал литературным центром страны."
+    },
+    {
+      "hu": "1837-ben megnyitotta kapuit a Nemzeti Színház elődje, a Pesti Magyar Színház.",
+      "ru": "В 1837 году открылся Пештский венгерский театр — предшественник Национального театра."
+    },
+    {
+      "hu": "Romantika — Kölcsey Ferenc: Himnusz.",
+      "ru": "Романтизм — Кёлчеи Ференц: «Гимн»."
+    },
+    {
+      "hu": "Romantika — Vörösmarty Mihály: Szózat.",
+      "ru": "Романтизм — Вёрёшмарти Михай: «Призыв»."
+    },
+    {
+      "hu": "Romantika — Petőfi Sándor: Nemzeti dal.",
+      "ru": "Романтизм — Петёфи Шандор: «Национальная песня»."
+    },
+    {
+      "hu": "Romantika — Jókai Mór: A kőszívű ember fiai.",
+      "ru": "Романтизм — Йокаи Мор: «Сыновья человека с каменным сердцем»."
+    },
+    {
+      "hu": "Romantika — Arany János: A walesi bárdok.",
+      "ru": "Романтизм — Арань Янош: «Валлийские барды»."
+    },
+    {
+      "hu": "Romantika — Katona József: Bánk bán.",
+      "ru": "Романтизм — Катона Йожеф: «Банк бан» (драма)."
+    },
+    {
+      "hu": "Romantika — Madách Imre: Az ember tragédiája.",
+      "ru": "Романтизм — Мадач Имре: «Трагедия человека»."
+    },
+    {
+      "hu": "A 20. század — Ady Endre: Elbocsátó, szép üzenet.",
+      "ru": "XX век — Ади Эндре: «Elbocsátó, szép üzenet»."
+    },
+    {
+      "hu": "A 20. század — Móricz Zsigmond: Rokonok.",
+      "ru": "XX век — Мориц Жигмонд: «Родственники»."
+    },
+    {
+      "hu": "A 20. század — Kosztolányi Dezső: Édes Anna.",
+      "ru": "XX век — Костолани Дежё: «Милая Анна»."
+    },
+    {
+      "hu": "A 20. század — Karinthy Frigyes: Így írtok ti.",
+      "ru": "XX век — Каринти Фридьеш: «Так пишете вы»."
+    },
+    {
+      "hu": "A 20. század — József Attila: Tiszta szívvel.",
+      "ru": "XX век — Йожеф Аттила: «Tiszta szívvel»."
+    },
+    {
+      "hu": "A 20. század — Radnóti Miklós: Nem tudhatom…",
+      "ru": "XX век — Радноти Миклош: «Nem tudhatom…»."
+    },
+    {
+      "hu": "A 20. század — Márai Sándor: Egy polgár vallomása.",
+      "ru": "XX век — Мараи Шандор: «Исповедь буржуа»."
+    },
+    {
+      "hu": "Európai irodalom — William Shakespeare: Rómeó és Júlia.",
+      "ru": "Европейская литература — Шекспир: «Ромео и Джульетта»."
+    },
+    {
+      "hu": "Európai irodalom — Voltaire: Candide.",
+      "ru": "Европейская литература — Вольтер: «Кандид»."
+    },
+    {
+      "hu": "Európai irodalom — Johann Wolfgang von Goethe: Faust.",
+      "ru": "Европейская литература — Гёте: «Фауст»."
+    },
+    {
+      "hu": "Európai zene — Ludwig van Beethoven: IX. szimfónia (az Európai Unió himnusza).",
+      "ru": "Европейская музыка — Бетховен: Девятая симфония (гимн Евросоюза)."
+    },
+    {
+      "hu": "Európai zene — Wolfgang Amadeus Mozart: A varázsfuvola.",
+      "ru": "Европейская музыка — Моцарт: «Волшебная флейта»."
+    },
+    {
+      "hu": "Európai zene — Pjotr Iljics Csajkovszkij: A hattyúk tava.",
+      "ru": "Европейская музыка — Чайковский: «Лебединое озеро»."
+    },
+    {
+      "hu": "Az EU egyik jelképe Beethoven 1824-ben bemutatott IX. szimfóniájának negyedik tétele, Schiller 1785-ös Örömódájának megzenésített változata.",
+      "ru": "Один из символов ЕС — четвёртая часть Девятой симфонии Бетховена (1824), музыка на «Оду к радости» Шиллера (1785)."
+    }
+  ],
+  "terms": [
+    {
+      "hu": "Erkel Ferenc — Bánk bán",
+      "ru": "Эркель — опера «Банк бан»"
+    },
+    {
+      "hu": "Liszt Ferenc — Magyar rapszódiák",
+      "ru": "Лист — «Венгерские рапсодии»"
+    },
+    {
+      "hu": "Bartók Béla — A kékszakállú herceg vára",
+      "ru": "Барток — «Замок герцога Синяя Борода»; вместе с Кодаем — собиратель народной музыки"
+    },
+    {
+      "hu": "Kodály Zoltán — Háry János",
+      "ru": "Кодай — «Хари Янош»; вместе с Бартоком — исследователь народной музыки"
+    },
+    {
+      "hu": "Janus Pannonius — Pannónia dicsérete",
+      "ru": "Янус Паннониус — «Похвала Паннонии» (ренессанс)"
+    },
+    {
+      "hu": "Balassi Bálint — Hogy Júliára talála, így köszöne néki",
+      "ru": "Балашши — стихотворение о встрече с Юлией (ренессанс)"
+    },
+    {
+      "hu": "Zrínyi Miklós — Szigeti veszedelem",
+      "ru": "Зрини — «Сигетская беда» (барокко)"
+    },
+    {
+      "hu": "Csokonai Vitéz Mihály — A reményhez",
+      "ru": "Чоконаи — «К надежде» (Просвещение)"
+    },
+    {
+      "hu": "Batsányi János — A franciaországi változásokra",
+      "ru": "Батшани — «На перемены во Франции» (Просвещение)"
+    },
+    {
+      "hu": "Kazinczy Ferenc",
+      "ru": "Казинци — вождь обновления венгерского языка (классицизм)"
+    },
+    {
+      "hu": "Berzsenyi Dániel — Az első szerelem",
+      "ru": "Берженьи — «Первая любовь» (классицизм)"
+    },
+    {
+      "hu": "Kölcsey Ferenc — Himnusz",
+      "ru": "Кёлчеи — «Гимн» (романтизм)"
+    },
+    {
+      "hu": "Vörösmarty Mihály — Szózat",
+      "ru": "Вёрёшмарти — «Призыв» (романтизм)"
+    },
+    {
+      "hu": "Petőfi Sándor — Nemzeti dal",
+      "ru": "Петёфи — «Национальная песня» (романтизм)"
+    },
+    {
+      "hu": "Jókai Mór — A kőszívű ember fiai",
+      "ru": "Йокаи — «Сыновья человека с каменным сердцем» (романтизм)"
+    },
+    {
+      "hu": "Arany János — A walesi bárdok",
+      "ru": "Арань — «Валлийские барды» (романтизм)"
+    },
+    {
+      "hu": "Katona József — Bánk bán",
+      "ru": "Катона — драма «Бánк бан» (романтизм)"
+    },
+    {
+      "hu": "Madách Imre — Az ember tragédiája",
+      "ru": "Мадач — «Трагедия человека» (романтизм)"
+    },
+    {
+      "hu": "Ady Endre — Elbocsátó, szép üzenet",
+      "ru": "Ади — «Elbocsátó, szép üzenet» (XX век)"
+    },
+    {
+      "hu": "Móricz Zsigmond — Rokonok",
+      "ru": "Мориц — «Родственники» (XX век)"
+    },
+    {
+      "hu": "Kosztolányi Dezső — Édes Anna",
+      "ru": "Костолани — «Милая Анна» (XX век)"
+    },
+    {
+      "hu": "Karinthy Frigyes — Így írtok ti",
+      "ru": "Каринти — «Так пишете вы» (XX век)"
+    },
+    {
+      "hu": "József Attila — Tiszta szívvel",
+      "ru": "Йожеф Аттила — «Tiszta szívvel» (XX век)"
+    },
+    {
+      "hu": "Radnóti Miklós — Nem tudhatom…",
+      "ru": "Радноти — «Nem tudhatom…» (XX век)"
+    },
+    {
+      "hu": "Márai Sándor — Egy polgár vallomása",
+      "ru": "Мараи — «Исповедь буржуа» (XX век)"
+    },
+    {
+      "hu": "William Shakespeare — Rómeó és Júlia",
+      "ru": "Шекспир — «Ромео и Джульетта»"
+    },
+    {
+      "hu": "Voltaire — Candide",
+      "ru": "Вольтер — «Кандид»"
+    },
+    {
+      "hu": "Johann Wolfgang von Goethe — Faust",
+      "ru": "Гёте — «Фауст»"
+    },
+    {
+      "hu": "Ludwig van Beethoven — IX. szimfónia",
+      "ru": "Бетховен — Девятая симфония, гимн Евросоюза"
+    },
+    {
+      "hu": "Wolfgang Amadeus Mozart — A varázsfuvola",
+      "ru": "Моцарт — «Волшебная флейта»"
+    },
+    {
+      "hu": "Pjotr Iljics Csajkovszkij — A hattyúk tava",
+      "ru": "Чайковский — «Лебединое озеро»"
+    },
+    {
+      "hu": "Örömóda",
+      "ru": "«Ода к радости» Шиллера (1785); мелодия Бетховена — символ ЕС"
+    },
+    {
+      "hu": "nyelvújítás",
+      "ru": "обновление языка; вождь — Казинци"
+    }
+  ],
+  "timeline": [],
+  "quiz": [
+    {
+      "q": {
+        "hu": "Ki írta a Himnuszt?",
+        "ru": "Кто написал «Гимн»?"
+      },
+      "options": [
+        {
+          "hu": "Vörösmarty Mihály",
+          "ru": "Вёрёшмарти Михай"
+        },
+        {
+          "hu": "Petőfi Sándor",
+          "ru": "Петёфи Шандор"
+        },
+        {
+          "hu": "Kölcsey Ferenc",
+          "ru": "Кёлчеи Ференц"
+        },
+        {
+          "hu": "Arany János",
+          "ru": "Арань Янош"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "«Гимн» — Кёлчеи; «Призыв» (Szózat) — Вёрёшмарти."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik költő műve a Szózat?",
+        "ru": "Какому поэту принадлежит «Призыв» (Szózat)?"
+      },
+      "options": [
+        {
+          "hu": "Vörösmarty Mihály",
+          "ru": "Вёрёшмарти Михай"
+        },
+        {
+          "hu": "Kölcsey Ferenc",
+          "ru": "Кёлчеи Ференц"
+        },
+        {
+          "hu": "Madách Imre",
+          "ru": "Мадач Имре"
+        },
+        {
+          "hu": "Berzsenyi Dániel",
+          "ru": "Берженьи Даниел"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Szózat — Вёрёшмарти Михай, романтизм."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik Petőfi Sándor jelentős műve?",
+        "ru": "Какое из произведений — значимое произведение Петёфи?"
+      },
+      "options": [
+        {
+          "hu": "A walesi bárdok",
+          "ru": "A walesi bárdok"
+        },
+        {
+          "hu": "Az ember tragédiája",
+          "ru": "Az ember tragédiája"
+        },
+        {
+          "hu": "Szigeti veszedelem",
+          "ru": "Szigeti veszedelem"
+        },
+        {
+          "hu": "Nemzeti dal",
+          "ru": "Nemzeti dal"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Petőfi — «Nemzeti dal»; «A walesi bárdok» — Арань."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik Arany János jelentős műve?",
+        "ru": "Какое произведение принадлежит Аранью Яношу?"
+      },
+      "options": [
+        {
+          "hu": "A kőszívű ember fiai",
+          "ru": "A kőszívű ember fiai"
+        },
+        {
+          "hu": "A walesi bárdok",
+          "ru": "A walesi bárdok"
+        },
+        {
+          "hu": "Nemzeti dal",
+          "ru": "Nemzeti dal"
+        },
+        {
+          "hu": "A reményhez",
+          "ru": "A reményhez"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Арань — «A walesi bárdok»; «A kőszívű ember fiai» — Йокаи."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki írta Az ember tragédiája című művet?",
+        "ru": "Кто автор «Трагедии человека»?"
+      },
+      "options": [
+        {
+          "hu": "Katona József",
+          "ru": "Катона Йожеф"
+        },
+        {
+          "hu": "Jókai Mór",
+          "ru": "Йокаи Мор"
+        },
+        {
+          "hu": "Madách Imre",
+          "ru": "Мадач Имре"
+        },
+        {
+          "hu": "Ady Endre",
+          "ru": "Ади Эндре"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "«Az ember tragédiája» — Мадач Имре."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik mű Jókai Mór jelentős regénye?",
+        "ru": "Какой роман — значимое произведение Йокаи Мора?"
+      },
+      "options": [
+        {
+          "hu": "A kőszívű ember fiai",
+          "ru": "A kőszívű ember fiai"
+        },
+        {
+          "hu": "Édes Anna",
+          "ru": "Édes Anna"
+        },
+        {
+          "hu": "Rokonok",
+          "ru": "Rokonok"
+        },
+        {
+          "hu": "Egy polgár vallomása",
+          "ru": "Egy polgár vallomása"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Йокаи — «A kőszívű ember fiai»; «Édes Anna» — Костолани."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki írta az Édes Anna című regényt?",
+        "ru": "Кто написал роман «Édes Anna»?"
+      },
+      "options": [
+        {
+          "hu": "Móricz Zsigmond",
+          "ru": "Мориц Жигмонд"
+        },
+        {
+          "hu": "Kosztolányi Dezső",
+          "ru": "Костолани Дежё"
+        },
+        {
+          "hu": "Márai Sándor",
+          "ru": "Мараи Шандор"
+        },
+        {
+          "hu": "Karinthy Frigyes",
+          "ru": "Каринти Фридьеш"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "«Édes Anna» — Костолани; «Rokonok» — Мориц."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik Radnóti Miklós jelentős műve?",
+        "ru": "Какое произведение — значимое у Радноти Миклоша?"
+      },
+      "options": [
+        {
+          "hu": "Tiszta szívvel",
+          "ru": "Tiszta szívvel"
+        },
+        {
+          "hu": "Elbocsátó, szép üzenet",
+          "ru": "Elbocsátó, szép üzenet"
+        },
+        {
+          "hu": "Így írtok ti",
+          "ru": "Így írtok ti"
+        },
+        {
+          "hu": "Nem tudhatom…",
+          "ru": "Nem tudhatom…"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Радноти — «Nem tudhatom…»; «Tiszta szívvel» — Йожеф Аттила."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik opera Erkel Ferenc műve?",
+        "ru": "Какая опера принадлежит Эркелю Ференцу?"
+      },
+      "options": [
+        {
+          "hu": "Háry János",
+          "ru": "Háry János"
+        },
+        {
+          "hu": "A kékszakállú herceg vára",
+          "ru": "A kékszakállú herceg vára"
+        },
+        {
+          "hu": "Bánk bán",
+          "ru": "Bánk bán"
+        },
+        {
+          "hu": "A varázsfuvola",
+          "ru": "A varázsfuvola"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Эркель — опера «Bánk bán»; «Háry János» — Кодай."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik mű Bartók Béla jelentős műve?",
+        "ru": "Какое произведение — значимое у Бартока Белы?"
+      },
+      "options": [
+        {
+          "hu": "Magyar rapszódiák",
+          "ru": "Magyar rapszódiák"
+        },
+        {
+          "hu": "Háry János",
+          "ru": "Háry János"
+        },
+        {
+          "hu": "A hattyúk tava",
+          "ru": "A hattyúk tava"
+        },
+        {
+          "hu": "A kékszakállú herceg vára",
+          "ru": "A kékszakállú herceg vára"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Барток — «A kékszakállú herceg vára»; «Magyar rapszódiák» — Лист."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki a Háry János zeneszerzője?",
+        "ru": "Кто композитор «Хари Яноша»?"
+      },
+      "options": [
+        {
+          "hu": "Liszt Ferenc",
+          "ru": "Лист Ференц"
+        },
+        {
+          "hu": "Kodály Zoltán",
+          "ru": "Кодай Золтан"
+        },
+        {
+          "hu": "Erkel Ferenc",
+          "ru": "Эркель Ференц"
+        },
+        {
+          "hu": "Bartók Béla",
+          "ru": "Барток Бела"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "«Háry János» — Кодай Золтан."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki szerezte a Magyar rapszódiákat?",
+        "ru": "Кто сочинил «Венгерские рапсодии»?"
+      },
+      "options": [
+        {
+          "hu": "Liszt Ferenc",
+          "ru": "Лист Ференц"
+        },
+        {
+          "hu": "Erkel Ferenc",
+          "ru": "Эркель Ференц"
+        },
+        {
+          "hu": "Kodály Zoltán",
+          "ru": "Кодай Золтан"
+        },
+        {
+          "hu": "Bartók Béla",
+          "ru": "Барток Бела"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "«Magyar rapszódiák» — Лист Ференц."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik korszak kiemelkedő alakja Zrínyi Miklós (Szigeti veszedelem)?",
+        "ru": "Фигурой какой эпохи назван Зрини Миклош («Сигетская беда»)?"
+      },
+      "options": [
+        {
+          "hu": "reneszánsz",
+          "ru": "ренессанс"
+        },
+        {
+          "hu": "romantika",
+          "ru": "романтизм"
+        },
+        {
+          "hu": "felvilágosodás",
+          "ru": "Просвещение"
+        },
+        {
+          "hu": "barokk",
+          "ru": "барокко"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "ru": "Зрини — барокко; Янус Паннониус и Балашши — ренессанс."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki volt a hazai nyelvújítás vezéralakja?",
+        "ru": "Кто был главной фигурой обновления венгерского языка в стране?"
+      },
+      "options": [
+        {
+          "hu": "Berzsenyi Dániel",
+          "ru": "Берженьи Даниел"
+        },
+        {
+          "hu": "Kazinczy Ferenc",
+          "ru": "Казинци Ференц"
+        },
+        {
+          "hu": "Csokonai Vitéz Mihály",
+          "ru": "Чоконаи Витез Михай"
+        },
+        {
+          "hu": "Batsányi János",
+          "ru": "Батшани Янош"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Вождь nyelvújítás (обновления языка) — Казинци Ференц, классицизм."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki írta az Európai Unió himnuszává vált dallam szövegének alapjául szolgáló Örömódát?",
+        "ru": "Кто написал «Оду к радости», на которой основана мелодия гимна ЕС?"
+      },
+      "options": [
+        {
+          "hu": "Johann Wolfgang von Goethe",
+          "ru": "Иоганн Вольфганг фон Гёте"
+        },
+        {
+          "hu": "Voltaire",
+          "ru": "Вольтер"
+        },
+        {
+          "hu": "Friedrich von Schiller",
+          "ru": "Фридрих фон Шиллер"
+        },
+        {
+          "hu": "William Shakespeare",
+          "ru": "Уильям Шекспир"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Ода написана Шиллером (1785); Бетховен — композитор (1824)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik európai szerző műve a Faust?",
+        "ru": "Кто из европейских авторов написал «Фауста»?"
+      },
+      "options": [
+        {
+          "hu": "Voltaire",
+          "ru": "Вольтер"
+        },
+        {
+          "hu": "Johann Wolfgang von Goethe",
+          "ru": "Иоганн Вольфганг фон Гёте"
+        },
+        {
+          "hu": "William Shakespeare",
+          "ru": "Уильям Шекспир"
+        },
+        {
+          "hu": "Friedrich von Schiller",
+          "ru": "Фридрих фон Шиллер"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "«Faust» — Гёте; «Candide» — Вольтер; «Rómeó és Júlia» — Шекспир."
+      }
+    }
+  ],
+  "mnemonics": [
+    "Kölcsey–Himnusz и Vörösmarty–Szózat: два главных национальных стихотворения, оба автора — романтики.",
+    "Kodály–Háry János, Bartók–Kékszakállú, Liszt–rapszódiák, Erkel–Bánk bán: у каждого композитора своя пара.",
+    "Bánk bán есть и у Эркеля (опера), и у Катоны (драма) — различайте по жанру."
+  ]
+}

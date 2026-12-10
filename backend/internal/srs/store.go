@@ -80,7 +80,7 @@ func (s *Store) FindDuplicate(userID int64, hu, targetForm string) (int64, error
 	var id int64
 	err := s.db.QueryRow(`
 		SELECT id FROM note
-		 WHERE user_id = ? AND hu = ? AND target_form = ?
+		 WHERE user_id = ? AND hu = ? AND target_form = ? AND kind <> 'vocab'
 		 LIMIT 1`, userID, hu, targetForm).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
 		return 0, nil
@@ -94,6 +94,12 @@ func (s *Store) FindDuplicate(userID int64, hu, targetForm string) (int64, error
 // CreateNote inserts a note and its cards in one transaction: a note with no
 // cards is unreviewable and would sit invisible in the database forever.
 func (s *Store) CreateNote(n Note, directions []Direction, now time.Time) (int64, []Card, error) {
+	return s.createNote(n, directions, now, nil)
+}
+
+// createNote is CreateNote with an optional step that runs inside the same
+// transaction, so a caller's follow-up write cannot be left half done.
+func (s *Store) createNote(n Note, directions []Direction, now time.Time, after func(*sql.Tx) error) (int64, []Card, error) {
 	if len(directions) == 0 {
 		return 0, nil, errors.New("a note needs at least one direction")
 	}
@@ -137,6 +143,11 @@ func (s *Store) CreateNote(n Note, directions []Direction, now time.Time) (int64
 		cards = append(cards, Card{ID: id, NoteID: noteID, Direction: d, State: fresh})
 	}
 
+	if after != nil {
+		if err := after(tx); err != nil {
+			return 0, nil, err
+		}
+	}
 	if err := tx.Commit(); err != nil {
 		return 0, nil, err
 	}

@@ -1,0 +1,379 @@
+{
+  "code": "travel",
+  "order": 8,
+  "title": {
+    "hu": "Utazás, közlekedés",
+    "ru": "Путешествия и транспорт",
+    "en": "Travel and transport"
+  },
+  "hint": {
+    "ru": "Экзаменатор хочет услышать, как вы добираетесь на работу, куда ездили в отпуск и как вы относитесь к разным видам транспорта. На уровне B2 нужно сравнивать и аргументировать.",
+    "en": "Examiners want to hear how you get around daily, where you went on holiday and what you think of different kinds of transport. At B2 you are expected to compare and argue."
+  },
+  "questions": [
+    {
+      "level": "B1",
+      "hu": "Szeretsz utazni? Miért?",
+      "ru": "Ты любишь путешествовать? Почему?"
+    },
+    {
+      "level": "B1",
+      "hu": "Hogyan jársz munkába vagy iskolába?",
+      "ru": "Как ты добираешься на работу или учёбу?"
+    },
+    {
+      "level": "B1",
+      "hu": "Hová utaztál utoljára, és kivel?",
+      "ru": "Куда ты ездил(а) в последний раз и с кем?"
+    },
+    {
+      "level": "B1",
+      "hu": "Inkább vonattal vagy autóval szeretsz utazni?",
+      "ru": "На чём ты больше любишь ездить: на поезде или на машине?"
+    },
+    {
+      "level": "B2",
+      "hu": "Szerinted milyen előnyei és hátrányai vannak a tömegközlekedésnek az autózáshoz képest?",
+      "ru": "Как ты думаешь, какие у общественного транспорта плюсы и минусы по сравнению с автомобилем?"
+    },
+    {
+      "level": "B2",
+      "hu": "Mit gondolsz, miért választják sokan inkább a szervezett utat, mint az egyéni utazást?",
+      "ru": "Как ты думаешь, почему многие предпочитают организованный тур самостоятельной поездке?"
+    },
+    {
+      "level": "B2",
+      "hu": "Ha bárhová elutazhatnál, hová mennél, és miért?",
+      "ru": "Если бы ты мог(ла) поехать куда угодно, куда бы ты поехал(а) и почему?"
+    },
+    {
+      "level": "B2",
+      "hu": "Hogyan változtatta meg a turizmus a nagyvárosok életét, és ez szerinted jó vagy rossz?",
+      "ru": "Как туризм изменил жизнь больших городов, и хорошо это или плохо, по-твоему?"
+    }
+  ],
+  "vocab": [
+    {
+      "hu": "utazás",
+      "ru": "поездка, путешествие",
+      "en": "trip, travel",
+      "ex": "Az utazás nagyon fontos nekem.",
+      "exRu": "Путешествия очень важны для меня.",
+      "level": "B1"
+    },
+    {
+      "hu": "jegy",
+      "ru": "билет",
+      "en": "ticket",
+      "ex": "Már megvettem a vonatjegyet.",
+      "exRu": "Я уже купил(а) билет на поезд.",
+      "level": "B1"
+    },
+    {
+      "hu": "vonat",
+      "ru": "поезд",
+      "en": "train",
+      "ex": "A vonat tíz perc múlva indul.",
+      "exRu": "Поезд отправляется через десять минут.",
+      "level": "B1"
+    },
+    {
+      "hu": "repülőtér",
+      "ru": "аэропорт",
+      "en": "airport",
+      "ex": "A repülőtér messze van a várostól.",
+      "exRu": "Аэропорт далеко от города.",
+      "level": "B1"
+    },
+    {
+      "hu": "bőrönd",
+      "ru": "чемодан",
+      "en": "suitcase",
+      "ex": "A bőröndöm nagyon nehéz.",
+      "exRu": "Мой чемодан очень тяжёлый.",
+      "level": "B1"
+    },
+    {
+      "hu": "szálloda",
+      "ru": "гостиница, отель",
+      "en": "hotel",
+      "ex": "A szálloda a tó mellett van.",
+      "exRu": "Гостиница находится рядом с озером.",
+      "level": "B1"
+    },
+    {
+      "hu": "útlevél",
+      "ru": "заграничный паспорт",
+      "en": "passport",
+      "ex": "Nem felejtettem otthon az útlevelemet.",
+      "exRu": "Я не забыл(а) паспорт дома.",
+      "level": "B1"
+    },
+    {
+      "hu": "menetrend",
+      "ru": "расписание",
+      "en": "timetable",
+      "ex": "Megnézem a buszok menetrendjét.",
+      "exRu": "Я посмотрю расписание автобусов.",
+      "level": "B1"
+    },
+    {
+      "hu": "megálló",
+      "ru": "остановка",
+      "en": "stop (bus, tram)",
+      "ex": "A következő megállónál szállok le.",
+      "exRu": "Я выхожу на следующей остановке.",
+      "level": "B1"
+    },
+    {
+      "hu": "állomás",
+      "ru": "вокзал, станция",
+      "en": "station",
+      "ex": "Az állomáson várlak.",
+      "exRu": "Я жду тебя на вокзале.",
+      "level": "B1"
+    },
+    {
+      "hu": "csomag",
+      "ru": "багаж, пакет, посылка",
+      "en": "luggage, parcel",
+      "ex": "Csak egy kis csomagot viszek magammal.",
+      "exRu": "Я беру с собой только небольшой багаж.",
+      "level": "B1"
+    },
+    {
+      "hu": "foglalni",
+      "ru": "бронировать",
+      "en": "to book, to reserve",
+      "ex": "Szobát szeretnék foglalni két éjszakára.",
+      "exRu": "Я хотел(а) бы забронировать номер на две ночи.",
+      "level": "B1"
+    },
+    {
+      "hu": "lekésni",
+      "ru": "опоздать (на транспорт)",
+      "en": "to miss (a train, bus)",
+      "ex": "Lekéstem az utolsó buszt.",
+      "exRu": "Я опоздал(а) на последний автобус.",
+      "level": "B1"
+    },
+    {
+      "hu": "átszállni",
+      "ru": "делать пересадку",
+      "en": "to change (trains, buses)",
+      "ex": "Győrben kell átszállnom.",
+      "exRu": "Мне нужно сделать пересадку в Дьёре.",
+      "level": "B1"
+    },
+    {
+      "hu": "megérkezni",
+      "ru": "прибыть, приехать",
+      "en": "to arrive",
+      "ex": "Este nyolckor megérkezünk.",
+      "exRu": "Мы приедем в восемь вечера.",
+      "level": "B1"
+    },
+    {
+      "hu": "bérelni",
+      "ru": "арендовать, снимать",
+      "en": "to rent, to hire",
+      "ex": "Autót szeretnék bérelni egy hétre.",
+      "exRu": "Я хотел(а) бы взять машину напрокат на неделю.",
+      "level": "B1"
+    },
+    {
+      "hu": "térkép",
+      "ru": "карта",
+      "en": "map",
+      "ex": "A telefonomon van egy jó térkép.",
+      "exRu": "В моём телефоне есть хорошая карта.",
+      "level": "B1"
+    },
+    {
+      "hu": "látnivaló",
+      "ru": "достопримечательность",
+      "en": "sight, attraction",
+      "ex": "A városban sok látnivaló van.",
+      "exRu": "В городе много достопримечательностей.",
+      "level": "B1"
+    },
+    {
+      "hu": "kirándulás",
+      "ru": "поход, экскурсия, прогулка за город",
+      "en": "excursion, hike",
+      "ex": "Vasárnap kirándulásra megyünk.",
+      "exRu": "В воскресенье мы едем на прогулку за город.",
+      "level": "B1"
+    },
+    {
+      "hu": "tömegközlekedés",
+      "ru": "общественный транспорт",
+      "en": "public transport",
+      "ex": "Budapesten jó a tömegközlekedés.",
+      "exRu": "В Будапеште хороший общественный транспорт.",
+      "level": "B1"
+    },
+    {
+      "hu": "élmény",
+      "ru": "впечатление, переживание",
+      "en": "experience",
+      "ex": "Az út felejthetetlen élmény volt.",
+      "exRu": "Поездка стала незабываемым впечатлением.",
+      "level": "B2"
+    },
+    {
+      "hu": "késés",
+      "ru": "опоздание, задержка",
+      "en": "delay",
+      "ex": "A késés miatt lekéstem az átszállást.",
+      "exRu": "Из-за задержки я опоздал(а) на пересадку.",
+      "level": "B2"
+    },
+    {
+      "hu": "költség",
+      "ru": "расходы, стоимость",
+      "en": "cost, expense",
+      "ex": "Az utazás költségei egyre magasabbak.",
+      "exRu": "Расходы на путешествия становятся всё выше.",
+      "level": "B2"
+    },
+    {
+      "hu": "turista",
+      "ru": "турист",
+      "en": "tourist",
+      "ex": "Nyáron sok turista jön Budapestre.",
+      "exRu": "Летом в Будапешт приезжает много туристов.",
+      "level": "B2"
+    }
+  ],
+  "phrases": [
+    {
+      "hu": "Egy jegyet kérek Szegedre, oda-vissza.",
+      "ru": "Один билет до Сегеда, туда и обратно, пожалуйста."
+    },
+    {
+      "hu": "Mikor indul a következő vonat Debrecenbe?",
+      "ru": "Когда отправляется следующий поезд в Дебрецен?"
+    },
+    {
+      "hu": "Mennyi ideig tart az út?",
+      "ru": "Сколько времени занимает дорога?"
+    },
+    {
+      "hu": "Elnézést, hol van a legközelebbi megálló?",
+      "ru": "Извините, где ближайшая остановка?"
+    },
+    {
+      "hu": "Szobát szeretnék foglalni két éjszakára.",
+      "ru": "Я хотел(а) бы забронировать номер на две ночи."
+    },
+    {
+      "hu": "Sajnos lekéstem az átszállást.",
+      "ru": "К сожалению, я опоздал(а) на пересадку."
+    },
+    {
+      "hu": "Szerintem a vonat környezetbarátabb, mint a repülő.",
+      "ru": "По-моему, поезд экологичнее самолёта."
+    },
+    {
+      "hu": "Nem szeretek tömegben utazni, ezért inkább korán indulok.",
+      "ru": "Я не люблю ездить в толпе, поэтому предпочитаю выезжать рано."
+    },
+    {
+      "hu": "Utazás közben az ember megismer más kultúrákat.",
+      "ru": "В путешествии человек знакомится с другими культурами."
+    },
+    {
+      "hu": "Ha tehetném, minden évben külföldre utaznék.",
+      "ru": "Если бы я мог(ла), каждый год ездил(а) бы за границу."
+    }
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Nagyon szeretek utazni, mert szeretem megismerni az új helyeket. Budapesten élek, ezért hétköznap általában metróval vagy busszal járok munkába. Autóm nincs, de a tömegközlekedés itt elég jó. A nyaralásra inkább vonattal vagy repülővel megyek. Tavaly nyáron a barátnőmmel egy hétig Szegeden voltunk. Vonattal utaztunk, az út körülbelül két és fél óráig tartott. Szállodát foglaltunk a belvárosban, és minden nap sétáltunk a Tisza partján. Megnéztük a látnivalókat, és sokat ettünk a helyi éttermekben. Nagyon jó élmény volt. Jövőre szeretnék elutazni Olaszországba, mert még soha nem voltam ott. Ha lesz elég pénzem, repülővel megyek, mert az gyorsabb.",
+      "ru": "Я очень люблю путешествовать, потому что мне нравится знакомиться с новыми местами. Я живу в Будапеште, поэтому в будни обычно езжу на работу на метро или автобусе. Машины у меня нет, но общественный транспорт здесь довольно хороший. В отпуск я предпочитаю ездить на поезде или летать на самолёте. Прошлым летом мы с подругой неделю провели в Сегеде. Мы ехали на поезде, дорога заняла около двух с половиной часов. Мы забронировали гостиницу в центре и каждый день гуляли по берегу Тисы. Мы осмотрели достопримечательности и много ели в местных ресторанах. Это было очень приятное впечатление. В следующем году я хотел(а) бы поехать в Италию, потому что ещё никогда там не был(а). Если у меня будет достаточно денег, я полечу на самолёте, потому что это быстрее.",
+      "outline": [
+        {
+          "hu": "szeretek utazni",
+          "ru": "люблю путешествовать"
+        },
+        {
+          "hu": "munkába járás: metró, busz",
+          "ru": "дорога на работу: метро, автобус"
+        },
+        {
+          "hu": "nyaralás: vonat, repülő",
+          "ru": "отпуск: поезд, самолёт"
+        },
+        {
+          "hu": "tavaly nyáron Szegeden",
+          "ru": "прошлым летом в Сегеде"
+        },
+        {
+          "hu": "szálloda, séta a Tiszánál",
+          "ru": "гостиница, прогулки у Тисы"
+        },
+        {
+          "hu": "látnivalók, étel",
+          "ru": "достопримечательности, еда"
+        },
+        {
+          "hu": "jövőre Olaszország",
+          "ru": "в следующем году Италия"
+        }
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem az utazás az egyik legjobb módja annak, hogy az ember tanuljon, ugyanakkor nem mindegy, hogyan utazunk. Én a tömegközlekedést részesítem előnyben, mert olcsóbb, és nem kell parkolóhelyet keresni. Bár az autó kényelmesebb, különösen ha az ember családdal utazik, a városokban sokszor több bajt okoz, mint hasznot. A dugók, a levegőszennyezés és a magas költségek miatt egyre többen gondolkodnak azon, hogy lemondjanak az autójukról. A vonat szerintem a legjobb választás a középtávú utakra, mert az ember közben olvashat vagy pihenhet. A repülő viszont gyors, ezért hosszabb utaknál nehéz nélküle megoldani, bár a környezetre nagyobb terhet ró.\n\nSokan szívesebben választanak szervezett utat, mert nem kell semmivel foglalkozniuk. Ez kényelmes, de véleményem szerint kevesebb szabadságot ad. Ha egyedül szervezem meg az utat, jobban megismerem a helyieket és a kultúrát, és nem csak a híres látnivalókat látom. Például egy kis faluban egy helyi családnál töltött éjszaka sokkal többet adhat, mint egy luxusszálloda. Ennek az a hátránya, hogy több időt és energiát igényel.\n\nHa bárhová elutazhatnék, szívesen mennék Japánba, mert érdekel a hagyományos és a modern élet keveredése. Úgy gondolom, hogy az utazás nemcsak szórakozás, hanem a gondolkodásmódunkat is megváltoztatja.",
+      "ru": "По-моему, путешествия — один из лучших способов учиться, но при этом не всё равно, как именно мы путешествуем. Я отдаю предпочтение общественному транспорту, потому что он дешевле и не нужно искать парковку. Хотя автомобиль удобнее, особенно если едешь с семьёй, в городах он часто приносит больше вреда, чем пользы. Из-за пробок, загрязнения воздуха и высоких расходов всё больше людей задумываются о том, чтобы отказаться от машины. Поезд, по-моему, лучший выбор для поездок на среднее расстояние, потому что в дороге можно читать или отдыхать. Самолёт же быстрый, поэтому на дальние расстояния без него трудно обойтись, хотя он сильнее нагружает окружающую среду.\n\nМногие охотнее выбирают организованный тур, потому что им ни о чём не нужно заботиться. Это удобно, но, на мой взгляд, даёт меньше свободы. Если я сам(а) организую поездку, я лучше узнаю местных жителей и культуру и вижу не только знаменитые достопримечательности. Например, ночь в маленькой деревне в местной семье может дать гораздо больше, чем роскошный отель. Недостаток в том, что это требует больше времени и сил.\n\nЕсли бы я мог(ла) поехать куда угодно, я с удовольствием поехал(а) бы в Японию, потому что меня интересует сочетание традиционной и современной жизни. Я думаю, что путешествие — это не только развлечение, но и то, что меняет наш образ мышления.",
+      "outline": [
+        {
+          "hu": "az utazás tanít, de a mód számít",
+          "ru": "путешествие учит, но способ важен"
+        },
+        {
+          "hu": "tömegközlekedés: olcsó, nincs parkolás",
+          "ru": "общественный транспорт: дёшево, нет парковки"
+        },
+        {
+          "hu": "autó: kényelmes, de dugó, szennyezés",
+          "ru": "машина: удобно, но пробки, загрязнение"
+        },
+        {
+          "hu": "vonat és repülő összehasonlítva",
+          "ru": "сравнение поезда и самолёта"
+        },
+        {
+          "hu": "szervezett út vagy egyéni út",
+          "ru": "организованный тур или самостоятельная поездка"
+        },
+        {
+          "hu": "az egyéni út előnye és hátránya",
+          "ru": "плюс и минус самостоятельной поездки"
+        },
+        {
+          "hu": "álomút: Japán",
+          "ru": "поездка мечты: Япония"
+        },
+        {
+          "hu": "az utazás megváltoztat",
+          "ru": "путешествие меняет человека"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Если забыли слово, опишите его другими словами, например: «az a hely, ahol a vonatok megállnak». Экзаменатору важно, что вы не замолкаете.",
+      "Рассказывая о поездке, держите в голове прошедшее время и порядок: куда, с кем, на чём, что видели, что понравилось.",
+      "На уровне B2 сравнивайте (bár, ugyanakkor, viszont) и обязательно называйте причину своего мнения."
+    ],
+    "en": [
+      "If you forget a word, describe it in other words, for example: «az a hely, ahol a vonatok megállnak». Examiners value that you keep talking.",
+      "When telling a trip story, stay in the past tense and follow an order: where, with whom, how, what you saw, what you liked.",
+      "At B2, compare things (bár, ugyanakkor, viszont) and always give a reason for your opinion."
+    ]
+  }
+}

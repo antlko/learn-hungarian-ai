@@ -140,6 +140,10 @@ func seed(t *testing.T, d *db.DB, dir string, email string) int64 {
 		               VALUES (?, ?, ?, 'm', 'ru', 1, 'Én vagyok Anna.', 'TANULOM-CHECK 1', ?)`, pieceID, uid, src, i)
 	}
 
+	// A mark on an exam ticket (ADR-096).
+	exec(t, d.DB, `INSERT INTO exam_progress (user_id, track, topic_code, state, step, quiz_best, quiz_total, rehearsed_at)
+	               VALUES (?, 'culture', 'history', 'ready', 3, 14, 16, '2026-12-01T10:00:00.000Z')`, uid)
+
 	return uid
 }
 
@@ -657,6 +661,35 @@ func TestWritingChecksFollowTheirPieceAcrossImport(t *testing.T) {
 	}
 	if pieces != 1 || checks != 2 || orphans != 0 {
 		t.Errorf("pieces=%d checks=%d orphans=%d, want 1/2/0 (import replaces)", pieces, checks, orphans)
+	}
+}
+
+// The learner's marks on exam tickets travel with the profile and replace the
+// destination's own (ADR-096).
+func TestExamProgressRoundTrips(t *testing.T) {
+	src, srcDir := openDB(t)
+	uid := seed(t, src, srcDir, "learner@example.com")
+	var buf bytes.Buffer
+	if err := Export(src.DB, srcDir, uid, "test", &buf); err != nil {
+		t.Fatal(err)
+	}
+	dst, dstDir := openDB(t)
+	dstUID := freshUser(t, dst, "elsewhere@example.com")
+	exec(t, dst.DB, `INSERT INTO exam_progress (user_id, track, topic_code) VALUES (?, 'language', 'family')`, dstUID)
+	mustImport(t, dst, dstDir, dstUID, buf.Bytes())
+
+	var n, best, total, step int
+	var state, at string
+	if err := dst.QueryRow(`SELECT COUNT(*) FROM exam_progress WHERE user_id = ?`, dstUID).Scan(&n); err != nil {
+		t.Fatal(err)
+	}
+	if err := dst.QueryRow(`SELECT state, step, quiz_best, quiz_total, rehearsed_at FROM exam_progress
+	                        WHERE user_id = ? AND track = 'culture' AND topic_code = 'history'`, dstUID).
+		Scan(&state, &step, &best, &total, &at); err != nil {
+		t.Fatal(err)
+	}
+	if n != 1 || state != "ready" || step != 3 || best != 14 || total != 16 || at != "2026-12-01T10:00:00.000Z" {
+		t.Errorf("n=%d state=%s step=%d best=%d/%d at=%s", n, state, step, best, total, at)
 	}
 }
 

@@ -204,7 +204,7 @@ func (s *Server) applySentenceFixes(userID int64, items []srs.QueueItem, withOve
 	for i := range items {
 		it := &items[i]
 		hu := strings.TrimSpace(it.HU)
-		if hu == "" {
+		if hu == "" || it.Kind == "vocab" {
 			continue
 		}
 		// Curated: human-written, both languages, no model label.

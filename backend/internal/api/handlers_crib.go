@@ -52,7 +52,7 @@ func (s *Server) attachCribCache(userID int64, items []srs.QueueItem) error {
 		it := &items[i]
 		// A pack sentence has a human translation or none; either way it is
 		// not the crib's business.
-		if it.SentenceID != nil || strings.TrimSpace(it.HU) == "" {
+		if it.Kind == "vocab" || it.SentenceID != nil || strings.TrimSpace(it.HU) == "" {
 			continue
 		}
 		if it.SentenceRU != "" || it.SentenceEN != "" {
@@ -110,7 +110,7 @@ func (s *Server) warmCribs(userID int64, items []srs.QueueItem) {
 	var texts []string
 	var chars int
 	for _, it := range items {
-		if it.SentenceID != nil || it.SentenceRU != "" || it.SentenceEN != "" {
+		if it.Kind == "vocab" || it.SentenceID != nil || it.SentenceRU != "" || it.SentenceEN != "" {
 			continue
 		}
 		hu := strings.TrimSpace(it.HU)

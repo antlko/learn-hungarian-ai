@@ -1,6 +1,6 @@
 ---
 id: word-entry
-version: 2
+version: 3
 model_hint: 7–8B instruct; below that the meanings drift and the examples invent stems
 cites: [R10]
 output: json
@@ -69,6 +69,16 @@ User:
 ```
 {{form}}
 ```
+
+## Variant: full breakdown (version 3, ADR-095)
+
+Asked with `?detail=full` from a plain-word review card, after the learner has answered. Same
+guardrails, same label, same rule that nothing here becomes a card or a gloss without the existing
+explicit save. It differs in the schema: exactly three examples, a `forms` list (up to six: for a
+noun the plural, the accusative and a few common cases; for a verb the present for én/te/ő and the
+past for ő; for an adjective the plural and the comparative) and no `morphemes` (the form asked
+about IS the dictionary form). Every token in `forms[].hu` goes through `tutor.Unattested` like the
+examples do. The prompt is `aiBreakdownSystem` in `handlers_ai_entry.go`.
 
 ## Known failure modes, and what the code does
 

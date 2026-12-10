@@ -1,0 +1,99 @@
+{
+  "code": "media",
+  "order": 16,
+  "title": {"hu": "Média, technológia, internet", "ru": "Медиа, технологии, интернет", "en": "Media, technology, the internet"},
+  "hint": {
+    "ru": "Экзаменатор спрашивает, сколько и как вы пользуетесь интернетом и телефоном; на B2 ждут взвешенное мнение о плюсах и минусах соцсетей, фейковых новостях и приватности.",
+    "en": "Examiners ask how much and how you use the internet and your phone; at B2 they expect a balanced opinion on social media, fake news and privacy."
+  },
+  "questions": [
+    {"level": "B1", "hu": "Naponta hány órát töltesz az interneten?", "ru": "Сколько часов в день ты проводишь в интернете?"},
+    {"level": "B1", "hu": "Milyen közösségi oldalakat használsz?", "ru": "Какими социальными сетями ты пользуешься?"},
+    {"level": "B1", "hu": "Nézel tévét, vagy inkább online nézed a filmeket és a sorozatokat?", "ru": "Ты смотришь телевизор или предпочитаешь смотреть фильмы и сериалы онлайн?"},
+    {"level": "B1", "hu": "Hogyan tartod a kapcsolatot a családoddal, ha távol vagytok egymástól?", "ru": "Как ты поддерживаешь связь с семьёй, когда вы далеко друг от друга?"},
+    {"level": "B2", "hu": "Szerinted milyen előnyei és hátrányai vannak a közösségi médiának?", "ru": "Как ты думаешь, какие плюсы и минусы у социальных сетей?"},
+    {"level": "B2", "hu": "Hogyan változtatta meg az internet az emberek mindennapjait?", "ru": "Как интернет изменил повседневную жизнь людей?"},
+    {"level": "B2", "hu": "Hogyan lehet felismerni az álhíreket, és mit tehetünk ellenük?", "ru": "Как распознать фейковые новости и что можно с ними сделать?"},
+    {"level": "B2", "hu": "Mit csinálnál, ha egy napig nem használhatnál sem telefont, sem internetet?", "ru": "Что бы ты делал, если бы целый день не мог пользоваться ни телефоном, ни интернетом?"}
+  ],
+  "vocab": [
+    {"hu": "okostelefon", "ru": "смартфон", "en": "smartphone", "ex": "Az okostelefonom mindig nálam van.", "exRu": "Мой смартфон всегда при мне.", "level": "B1"},
+    {"hu": "számítógép", "ru": "компьютер", "en": "computer", "ex": "A munkám miatt egész nap a számítógépnél ülök.", "exRu": "Из-за работы я целый день сижу за компьютером.", "level": "B1"},
+    {"hu": "internet", "ru": "интернет", "en": "internet", "ex": "Az interneten sok hasznos információt találok.", "exRu": "В интернете я нахожу много полезной информации.", "level": "B1"},
+    {"hu": "hír", "ru": "новость", "en": "news item", "ex": "Reggel elolvasom a legfontosabb híreket.", "exRu": "Утром я читаю самые важные новости.", "level": "B1"},
+    {"hu": "újság", "ru": "газета", "en": "newspaper", "ex": "A nagyapám még minden nap újságot olvas.", "exRu": "Мой дедушка до сих пор каждый день читает газету.", "level": "B1"},
+    {"hu": "műsor", "ru": "передача, программа", "en": "programme, show", "ex": "Este szívesen nézek egy jó műsort.", "exRu": "Вечером я охотно смотрю хорошую передачу.", "level": "B1"},
+    {"hu": "közösségi média", "ru": "социальные сети", "en": "social media", "ex": "A közösségi médiában követem a barátaimat.", "exRu": "В социальных сетях я слежу за друзьями.", "level": "B1"},
+    {"hu": "alkalmazás", "ru": "приложение", "en": "app", "ex": "Ezt az alkalmazást ingyen letöltheted.", "exRu": "Это приложение можно скачать бесплатно.", "level": "B1"},
+    {"hu": "jelszó", "ru": "пароль", "en": "password", "ex": "Elfelejtettem a jelszavamat.", "exRu": "Я забыл свой пароль.", "level": "B1"},
+    {"hu": "üzenet", "ru": "сообщение", "en": "message", "ex": "Küldtem neked egy üzenetet.", "exRu": "Я отправил тебе сообщение.", "level": "B1"},
+    {"hu": "fénykép", "ru": "фотография", "en": "photograph", "ex": "Sok fényképet készítettem a nyaraláson.", "exRu": "Во время отпуска я сделал много фотографий.", "level": "B1"},
+    {"hu": "letölteni", "ru": "скачивать", "en": "to download", "ex": "Letöltöttem egy nyelvtanuló alkalmazást.", "exRu": "Я скачал приложение для изучения языка.", "level": "B1"},
+    {"hu": "keresni", "ru": "искать", "en": "to search, to look for", "ex": "Az interneten receptet keresek.", "exRu": "Я ищу в интернете рецепт.", "level": "B1"},
+    {"hu": "megosztani", "ru": "делиться, репостить", "en": "to share", "ex": "Megosztottam a képet a barátaimmal.", "exRu": "Я поделился снимком с друзьями.", "level": "B1"},
+    {"hu": "kattintani", "ru": "кликать", "en": "to click", "ex": "Kattints a linkre, és megnyílik az oldal.", "exRu": "Кликни на ссылку, и страница откроется.", "level": "B1"},
+    {"hu": "csatorna", "ru": "канал", "en": "channel", "ex": "Egy érdekes csatornát követek a magyar történelemről.", "exRu": "Я слежу за интересным каналом о венгерской истории.", "level": "B1"},
+    {"hu": "kapcsolat", "ru": "связь, контакт", "en": "connection, contact", "ex": "Az interneten keresztül tartjuk a kapcsolatot.", "exRu": "Мы поддерживаем связь через интернет.", "level": "B1"},
+    {"hu": "képernyő", "ru": "экран", "en": "screen", "ex": "Egész nap a képernyő előtt ülök.", "exRu": "Я целый день сижу перед экраном.", "level": "B1"},
+    {"hu": "álhír", "ru": "фейковая новость", "en": "fake news item", "ex": "Az álhírek gyorsan terjednek.", "exRu": "Фейковые новости распространяются быстро.", "level": "B2"},
+    {"hu": "hirdetés", "ru": "реклама, объявление", "en": "advertisement", "ex": "Az oldalon túl sok hirdetés van.", "exRu": "На сайте слишком много рекламы.", "level": "B2"},
+    {"hu": "függő", "ru": "зависимый", "en": "addicted, dependent", "ex": "Sokan függők a telefonjuktól.", "exRu": "Многие зависимы от своего телефона.", "level": "B2"},
+    {"hu": "adatvédelem", "ru": "защита данных", "en": "data protection, privacy", "ex": "Az adatvédelem nagyon fontos az interneten.", "exRu": "Защита данных в интернете очень важна.", "level": "B2"},
+    {"hu": "előfizetni", "ru": "подписаться (платно)", "en": "to subscribe", "ex": "Előfizettem egy filmes csatornára.", "exRu": "Я оформил подписку на киноканал.", "level": "B2"},
+    {"hu": "hozzászólás", "ru": "комментарий", "en": "comment", "ex": "Nem szeretem olvasni a goromba hozzászólásokat.", "exRu": "Я не люблю читать грубые комментарии.", "level": "B2"}
+  ],
+  "phrases": [
+    {"hu": "Naponta körülbelül két órát töltök az interneten.", "ru": "Каждый день я провожу в интернете около двух часов."},
+    {"hu": "A telefonomon keresztül tartom a kapcsolatot a családommal.", "ru": "Я поддерживаю связь с семьёй через телефон."},
+    {"hu": "Az interneten gyorsan találok információt.", "ru": "В интернете я быстро нахожу информацию."},
+    {"hu": "Nem hiszek el mindent, amit az interneten olvasok.", "ru": "Я не верю всему, что читаю в интернете."},
+    {"hu": "Szerintem a közösségi média előnyökkel és hátrányokkal is jár.", "ru": "По-моему, у социальных сетей есть и плюсы, и минусы."},
+    {"hu": "Sokan túl sok időt töltenek a képernyő előtt.", "ru": "Многие слишком много времени проводят перед экраном."},
+    {"hu": "Fontos, hogy vigyázzunk az adatainkra.", "ru": "Важно беречь свои данные."},
+    {"hu": "Szívesebben nézek filmet online, mint a tévében.", "ru": "Я предпочитаю смотреть фильмы онлайн, а не по телевизору."},
+    {"hu": "Néha jót tesz, ha kikapcsolom a telefont.", "ru": "Иногда полезно выключить телефон."},
+    {"hu": "Ellenőrzöm a forrást, mielőtt továbbküldök egy hírt.", "ru": "Я проверяю источник, прежде чем переслать новость."}
+  ],
+  "answers": [
+    {
+      "level": "B1",
+      "hu": "Naponta körülbelül három órát töltök az interneten. Főleg a telefonomat használom. Reggel elolvasom a híreket, napközben üzeneteket írok a barátaimnak, este pedig gyakran nézek sorozatot. Tévét szinte soha nem nézek, mert szerintem az online sokkal kényelmesebb. A családom egy másik városban él, ezért videóhívással tartjuk a kapcsolatot. Hetente kétszer beszélünk, és ez nagyon jó. A közösségi médiát is használom, de nem posztolok sokat. Inkább csak nézegetem a fényképeket. A magyar tanulásban is sokat segít az internet: szótárat használok, és magyar videókat nézek. Tavaly letöltöttem egy nyelvtanuló alkalmazást, és azóta minden nap gyakorlok. Szerintem a technológia hasznos, de néha jó kikapcsolni a telefont.",
+      "ru": "Каждый день я провожу в интернете около трёх часов. В основном я пользуюсь телефоном. Утром я читаю новости, днём пишу сообщения друзьям, а вечером часто смотрю сериал. Телевизор я почти никогда не смотрю, потому что, по-моему, онлайн гораздо удобнее. Моя семья живёт в другом городе, поэтому мы поддерживаем связь по видеозвонку. Мы разговариваем дважды в неделю, и это очень хорошо. Социальными сетями я тоже пользуюсь, но почти ничего не публикую. Я скорее просто смотрю фотографии. В изучении венгерского интернет тоже очень помогает: я пользуюсь словарём и смотрю видео на венгерском. В прошлом году я скачал приложение для изучения языка и с тех пор занимаюсь каждый день. По-моему, технологии полезны, но иногда хорошо выключить телефон.",
+      "outline": [
+        {"hu": "naponta három óra, főleg telefon", "ru": "три часа в день, в основном телефон"},
+        {"hu": "reggel hírek, napközben üzenetek", "ru": "утром новости, днём сообщения"},
+        {"hu": "este sorozat, nem tévé", "ru": "вечером сериал, не телевизор"},
+        {"hu": "család: videóhívás hetente kétszer", "ru": "семья: видеозвонок дважды в неделю"},
+        {"hu": "közösségi média: nézegetés", "ru": "соцсети: просто смотрю"},
+        {"hu": "magyar tanulás: szótár, videók, alkalmazás", "ru": "учу венгерский: словарь, видео, приложение"},
+        {"hu": "néha kikapcsolom a telefont", "ru": "иногда выключаю телефон"}
+      ]
+    },
+    {
+      "level": "B2",
+      "hu": "Szerintem a közösségi médiának egyaránt vannak előnyei és hátrányai. Egyrészt gyorsan tájékozódhatunk, és könnyen tarthatjuk a kapcsolatot azokkal, akik messze élnek tőlünk. Nekem például ez nagyon fontos, mivel a barátaim és a családom más országokban élnek. Másrészt viszont sokan túl sok időt töltenek a képernyő előtt, és szinte függők lesznek a telefonjuktól. Úgy látom, hogy ez főleg a fiatalokra igaz. Ezért szerintem a szülőknek is érdemes figyelniük arra, mennyi időt töltenek a gyerekek a telefonjukon.\n\nAz internet nagyon megváltoztatta a mindennapjainkat. Ma már szinte mindent el lehet intézni online: vásárolhatunk, tanulhatunk, sőt orvoshoz is időpontot foglalhatunk. Ugyanakkor a rengeteg információ mellett egyre több az álhír is. Ezért azt gondolom, hogy mindenkinek meg kell tanulnia kritikusan olvasni. Én mindig megnézem, ki írta a cikket, és több forrásból ellenőrzöm az információt.\n\nAz adatvédelem szintén fontos kérdés. Bár kényelmes, hogy minden alkalmazás ismer minket, nem szeretném, ha idegenek mindent tudnának rólam. Ha egy napig nem használhatnék internetet, valószínűleg elmennék sétálni, és végre elolvasnék egy könyvet. Szerintem néha tényleg szükség van arra, hogy kikapcsoljuk a készülékeket, és több időt töltsünk a valódi emberekkel.",
+      "ru": "По-моему, у социальных сетей есть как плюсы, так и минусы. С одной стороны, мы можем быстро получать информацию и легко поддерживать связь с теми, кто живёт далеко. Для меня это очень важно, потому что мои друзья и семья живут в других странах. С другой стороны, многие проводят слишком много времени перед экраном и становятся почти зависимыми от телефона. Мне кажется, это в первую очередь относится к молодёжи. Поэтому, по-моему, и родителям стоит следить за тем, сколько времени дети проводят в телефоне.\n\nИнтернет сильно изменил нашу повседневную жизнь. Сегодня почти всё можно сделать онлайн: покупать, учиться и даже записываться на приём к врачу. Но вместе с огромным количеством информации становится всё больше фейковых новостей. Поэтому я считаю, что каждый должен научиться читать критически. Я всегда смотрю, кто написал статью, и проверяю информацию по нескольким источникам.\n\nЗащита данных — тоже важный вопрос. Хотя удобно, что каждое приложение нас «знает», я не хотел бы, чтобы посторонние знали обо мне всё. Если бы я целый день не мог пользоваться интернетом, я, вероятно, пошёл бы гулять и наконец прочитал бы книгу. Мне кажется, иногда действительно нужно выключать устройства и больше времени проводить с живыми людьми.",
+      "outline": [
+        {"hu": "közösségi média: előnyök és hátrányok", "ru": "соцсети: плюсы и минусы"},
+        {"hu": "előny: gyors információ, kapcsolat a távolival", "ru": "плюс: быстрая информация, связь с дальними"},
+        {"hu": "hátrány: képernyő, függőség", "ru": "минус: экран, зависимость"},
+        {"hu": "az internet megváltoztatta a mindennapokat", "ru": "интернет изменил повседневность"},
+        {"hu": "álhírek: kritikus olvasás, források", "ru": "фейки: критическое чтение, источники"},
+        {"hu": "adatvédelem", "ru": "защита данных"},
+        {"hu": "egy nap internet nélkül: séta, könyv", "ru": "день без интернета: прогулка, книга"}
+      ]
+    }
+  ],
+  "tips": {
+    "ru": [
+      "Назовите конкретные привычки: сколько времени, какие приложения, что делаете утром и вечером.",
+      "На B2 стройте ответ по схеме «с одной стороны — с другой стороны»: egyrészt… másrészt…, ugyanakkor.",
+      "Если забыли слово («приложение», «пароль»), опишите его другими словами, а не молчите."
+    ],
+    "en": [
+      "Give concrete habits: how much time, which apps, what you do in the morning and evening.",
+      "At B2, structure the answer as pros and cons: egyrészt… másrészt…, ugyanakkor.",
+      "If you forget a word (\"app\", \"password\"), describe it in other words instead of staying silent."
+    ]
+  }
+}

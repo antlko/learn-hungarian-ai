@@ -1,0 +1,685 @@
+{
+  "code": "institutions",
+  "order": 4,
+  "title": {
+    "hu": "Az Alaptörvény alapvető intézményei",
+    "ru": "Основные институты Основного закона",
+    "en": "The basic institutions of the Fundamental Law"
+  },
+  "summary": {
+    "ru": "Раздел описывает Основной закон (Alaptörvény) и три института: парламент (Országgyűlés), Правительство (Kormány) и президента республики. Запомните числа: 199 депутатов, 4 года у парламента, 5 лет у президента. Парламент избирает премьер-министра и президента; Правительство руководит управлением, а президент — глава государства и главнокомандующий. Имена по пособию 2026-07 надо проверить перед экзаменом.",
+    "en": "This section covers the Fundamental Law (Alaptörvény) and three institutions: Parliament (Országgyűlés), the Government (Kormány) and the President. Remember the numbers: 199 MPs, a 4-year term for parliament, 5 years for the president. Parliament elects both the prime minister and the president; the Government runs the administration; the president is head of state and commander-in-chief. Office holders are as in the 2026-07 guide; check them before the exam."
+  },
+  "facts": [
+    {
+      "hu": "Az Alaptörvény különleges, a többi törvény felett álló, legmagasabb jogi erővel bíró norma, Magyarország alkotmánya.",
+      "ru": "Основной закон — особая норма высшей юридической силы, стоящая над всеми законами; конституция Венгрии."
+    },
+    {
+      "hu": "Az Alaptörvény Magyarország jogrendjének alapja.",
+      "ru": "Основной закон — основа правопорядка Венгрии."
+    },
+    {
+      "hu": "Az Országgyűlés 2011. április 18-án fogadta el Magyarország új Alaptörvényét.",
+      "ru": "Парламент принял новый Основной закон 18 апреля 2011 года."
+    },
+    {
+      "hu": "Az Alaptörvény 2012. január 1-jén lépett hatályba.",
+      "ru": "Основной закон вступил в силу 1 января 2012 года."
+    },
+    {
+      "hu": "Az Alaptörvény megalkotásakor szempont volt az alkotmányos hagyományok tiszteletben tartása és a stabil, demokratikus intézményrendszer és kormányzat biztosítása.",
+      "ru": "При создании Основного закона учитывали уважение конституционных традиций и обеспечение стабильных демократических институтов и правительства."
+    },
+    {
+      "hu": "Szempont volt a nemzeti függetlenség és szuverenitás, a keresztény értékek és az európai kultúra megőrzése.",
+      "ru": "Также учитывали сохранение национальной независимости и суверенитета, христианских ценностей и европейской культуры."
+    },
+    {
+      "hu": "Szempont volt a családok és a határon túli magyar közösségek védelme.",
+      "ru": "Также учитывали защиту семей и венгерских общин за границей."
+    },
+    {
+      "hu": "Az Országgyűlés Magyarország legfőbb népképviseleti szerve.",
+      "ru": "Országgyűlés — высший представительный орган Венгрии."
+    },
+    {
+      "hu": "Az Országgyűlés tagjait 4 évre választják.",
+      "ru": "Депутатов Országgyűlés избирают на 4 года."
+    },
+    {
+      "hu": "Az országgyűlési képviselők száma 199 fő.",
+      "ru": "Число депутатов — 199."
+    },
+    {
+      "hu": "Az Országgyűlés megalkotja és módosítja Magyarország Alaptörvényét.",
+      "ru": "Országgyűlés принимает и изменяет Основной закон."
+    },
+    {
+      "hu": "Az Országgyűlés törvényeket alkot.",
+      "ru": "Országgyűlés издаёт законы."
+    },
+    {
+      "hu": "Az Országgyűlés elfogadja a központi költségvetést, és jóváhagyja annak végrehajtását.",
+      "ru": "Országgyűlés принимает центральный бюджет и утверждает его исполнение."
+    },
+    {
+      "hu": "Az Országgyűlés megválasztja a miniszterelnököt, dönt a Kormánnyal kapcsolatos bizalmi kérdésekről.",
+      "ru": "Országgyűlés избирает премьер-министра и решает вопросы доверия Правительству."
+    },
+    {
+      "hu": "A Kormány és a neki alárendelt közigazgatás alkotja a végrehajtó hatalmat.",
+      "ru": "Правительство и подчинённое ему управление образуют исполнительную власть."
+    },
+    {
+      "hu": "A Kormány tagjai a kormányfő (miniszterelnök) és a miniszterek.",
+      "ru": "Члены Правительства — глава (премьер-министр) и министры."
+    },
+    {
+      "hu": "Magyarország miniszterelnöke: Magyar Péter (по пособию 2026-07).",
+      "ru": "Премьер-министр Венгрии: Мадьяр Петер (по пособию 2026-07)."
+    },
+    {
+      "hu": "A miniszterelnököt az Országgyűlés választja meg; a Kormány feje.",
+      "ru": "Премьер-министра избирает Országgyűlés; он глава Правительства."
+    },
+    {
+      "hu": "A miniszterelnök képviseli Magyarországot az Európai Tanácsban.",
+      "ru": "Премьер-министр представляет Венгрию в Европейском совете."
+    },
+    {
+      "hu": "A Kormány irányítja a közigazgatás munkáját és összehangolja tevékenységét.",
+      "ru": "Правительство руководит работой государственного управления и согласует его деятельность."
+    },
+    {
+      "hu": "A Kormány jogszabályokat alkot.",
+      "ru": "Правительство издаёт нормативные акты."
+    },
+    {
+      "hu": "A Kormány működteti az állami ellátórendszereket (pl. honvédelem, rendvédelem, oktatás, egészségügy).",
+      "ru": "Правительство обеспечивает работу государственных систем (оборона, правопорядок, образование, здравоохранение)."
+    },
+    {
+      "hu": "Minisztériumok: Agrár- és Élelmiszergazdaságért Felelős; Belügyminisztérium; Egészségügyi; Élő Környezetért Felelős.",
+      "ru": "Министерства: аграрное и продовольственное; внутренних дел; здравоохранения; по живой среде."
+    },
+    {
+      "hu": "Minisztériumok: Gazdasági és Energetikai; Honvédelmi; Szociális és Családügyi; Vidék- és Településfejlesztési.",
+      "ru": "Министерства: экономики и энергетики; обороны; социальное и по делам семьи; развития села и населённых пунктов."
+    },
+    {
+      "hu": "Minisztériumok: Igazságügyi; Oktatási és Gyermekügyi; Közlekedési és Beruházási; Külügyminisztérium.",
+      "ru": "Министерства: юстиции; образования и по делам детей; транспорта и инвестиций; иностранных дел."
+    },
+    {
+      "hu": "Minisztériumok: Miniszterelnökség; Pénzügyminisztérium; Társadalmi kapcsolatokért és Kultúráért felelős; Tudományos és Technológiai.",
+      "ru": "Министерства: Канцелярия премьер-министра (Miniszterelnökség); финансов; общественных связей и культуры; науки и технологий."
+    },
+    {
+      "hu": "A köztársasági elnök Magyarország államfője, aki kifejezi a nemzet egységét és őrködik az államszervezet demokratikus működése felett.",
+      "ru": "Президент — глава государства: выражает единство нации и следит за демократическим функционированием государственного устройства."
+    },
+    {
+      "hu": "Magyarország köztársasági elnöke: Dr. Sulyok Tamás (по пособию 2026-07).",
+      "ru": "Президент Венгрии: д-р Шуйок Тамаш (по пособию 2026-07)."
+    },
+    {
+      "hu": "A köztársasági elnököt az Országgyűlés választja 5 évre, titkos szavazással.",
+      "ru": "Президента избирает Országgyűlés на 5 лет тайным голосованием."
+    },
+    {
+      "hu": "A köztársasági elnök legfeljebb egy alkalommal újraválasztható.",
+      "ru": "Президент может быть переизбран не более одного раза."
+    },
+    {
+      "hu": "A köztársasági elnök a Magyar Honvédség főparancsnoka.",
+      "ru": "Президент — главнокомандующий Венгерской армией."
+    },
+    {
+      "hu": "A köztársasági elnök összehívja az Országgyűlés alakuló ülését.",
+      "ru": "Президент созывает учредительное заседание Országgyűlés."
+    },
+    {
+      "hu": "A köztársasági elnök feloszlathatja az Országgyűlést (az Alaptörvényben meghatározott esetekben).",
+      "ru": "Президент может распустить Országgyűlés (в случаях, определённых Основным законом)."
+    }
+  ],
+  "terms": [
+    {
+      "hu": "Alaptörvény",
+      "ru": "Основной закон — конституция Венгрии, высшая юридическая сила; принят 18.04.2011, в силе с 01.01.2012"
+    },
+    {
+      "hu": "Országgyűlés",
+      "ru": "Парламент: высший представительный орган, 199 депутатов, срок 4 года"
+    },
+    {
+      "hu": "országgyűlési képviselő",
+      "ru": "депутат парламента (199 человек)"
+    },
+    {
+      "hu": "népképviseleti szerv",
+      "ru": "представительный орган, избираемый народом"
+    },
+    {
+      "hu": "Kormány",
+      "ru": "Правительство: премьер-министр и министры; исполнительная власть вместе с управлением"
+    },
+    {
+      "hu": "végrehajtó hatalom",
+      "ru": "исполнительная власть: Правительство и подчинённое ему управление"
+    },
+    {
+      "hu": "miniszterelnök",
+      "ru": "премьер-министр, глава Правительства; избирается парламентом"
+    },
+    {
+      "hu": "miniszter",
+      "ru": "министр — член Правительства"
+    },
+    {
+      "hu": "minisztérium",
+      "ru": "министерство"
+    },
+    {
+      "hu": "Miniszterelnökség",
+      "ru": "Канцелярия премьер-министра — одно из министерств в списке пособия"
+    },
+    {
+      "hu": "közigazgatás",
+      "ru": "государственное управление, которым руководит Правительство"
+    },
+    {
+      "hu": "jogszabály",
+      "ru": "нормативный акт, который издаёт Правительство"
+    },
+    {
+      "hu": "bizalmi kérdés",
+      "ru": "вопрос доверия Правительству; решает парламент"
+    },
+    {
+      "hu": "központi költségvetés",
+      "ru": "центральный бюджет: принимает парламент и утверждает его исполнение"
+    },
+    {
+      "hu": "köztársasági elnök",
+      "ru": "президент республики, глава государства; избирается на 5 лет"
+    },
+    {
+      "hu": "államfő",
+      "ru": "глава государства — президент"
+    },
+    {
+      "hu": "titkos szavazás",
+      "ru": "тайное голосование — так парламент избирает президента"
+    },
+    {
+      "hu": "Magyar Honvédség főparancsnoka",
+      "ru": "главнокомандующий армией — президент"
+    },
+    {
+      "hu": "alakuló ülés",
+      "ru": "учредительное заседание парламента; его созывает президент"
+    },
+    {
+      "hu": "Európai Tanács",
+      "ru": "Европейский совет: в нём Венгрию представляет премьер-министр"
+    }
+  ],
+  "timeline": [],
+  "quiz": [
+    {
+      "q": {
+        "hu": "Mikor fogadta el az Országgyűlés Magyarország új Alaptörvényét?",
+        "ru": "Когда парламент принял новый Основной закон?"
+      },
+      "options": [
+        {
+          "hu": "2012. január 1-jén",
+          "ru": "2012. január 1-jén"
+        },
+        {
+          "hu": "2011. április 18-án",
+          "ru": "2011. április 18-án"
+        },
+        {
+          "hu": "1949. augusztus 20-án",
+          "ru": "1949. augusztus 20-án"
+        },
+        {
+          "hu": "2010. május 14-én",
+          "ru": "2010. május 14-én"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Принят 18 апреля 2011; 1 января 2012 — дата вступления в силу."
+      }
+    },
+    {
+      "q": {
+        "hu": "Mikor lépett hatályba az Alaptörvény?",
+        "ru": "Когда Основной закон вступил в силу?"
+      },
+      "options": [
+        {
+          "hu": "1990. május 2-án",
+          "ru": "1990. május 2-án"
+        },
+        {
+          "hu": "2004. május 1-jén",
+          "ru": "2004. május 1-jén"
+        },
+        {
+          "hu": "2012. január 1-jén",
+          "ru": "2012. január 1-jén"
+        },
+        {
+          "hu": "2011. április 18-án",
+          "ru": "2011. április 18-án"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Вступил в силу 1 января 2012 года."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hány képviselője van az Országgyűlésnek?",
+        "ru": "Сколько депутатов в Országgyűlés?"
+      },
+      "options": [
+        {
+          "hu": "199",
+          "ru": "199"
+        },
+        {
+          "hu": "386",
+          "ru": "386"
+        },
+        {
+          "hu": "151",
+          "ru": "151"
+        },
+        {
+          "hu": "249",
+          "ru": "249"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "В парламенте 199 депутатов."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hány évre választják az országgyűlési képviselőket?",
+        "ru": "На сколько лет избирают депутатов?"
+      },
+      "options": [
+        {
+          "hu": "5 évre",
+          "ru": "5 évre"
+        },
+        {
+          "hu": "6 évre",
+          "ru": "6 évre"
+        },
+        {
+          "hu": "4 évre",
+          "ru": "4 évre"
+        },
+        {
+          "hu": "3 évre",
+          "ru": "3 évre"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Депутатов избирают на 4 года; президента — на 5."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik szerv választja meg a miniszterelnököt?",
+        "ru": "Какой орган избирает премьер-министра?"
+      },
+      "options": [
+        {
+          "hu": "az Országgyűlés",
+          "ru": "az Országgyűlés"
+        },
+        {
+          "hu": "a köztársasági elnök",
+          "ru": "a köztársasági elnök"
+        },
+        {
+          "hu": "az Alkotmánybíróság",
+          "ru": "az Alkotmánybíróság"
+        },
+        {
+          "hu": "a Kormány",
+          "ru": "a Kormány"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Премьер-министра избирает Országgyűlés."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki a Kormány feje?",
+        "ru": "Кто возглавляет Правительство?"
+      },
+      "options": [
+        {
+          "hu": "a miniszterelnök",
+          "ru": "a miniszterelnök"
+        },
+        {
+          "hu": "a köztársasági elnök",
+          "ru": "a köztársasági elnök"
+        },
+        {
+          "hu": "az Országgyűlés elnöke",
+          "ru": "az Országgyűlés elnöke"
+        },
+        {
+          "hu": "a külügyminiszter",
+          "ru": "a külügyminiszter"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Глава Правительства — премьер-министр (kormányfő)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki képviseli Magyarországot az Európai Tanácsban?",
+        "ru": "Кто представляет Венгрию в Европейском совете?"
+      },
+      "options": [
+        {
+          "hu": "az Országgyűlés elnöke",
+          "ru": "az Országgyűlés elnöke"
+        },
+        {
+          "hu": "a miniszterelnök",
+          "ru": "a miniszterelnök"
+        },
+        {
+          "hu": "a köztársasági elnök",
+          "ru": "a köztársasági elnök"
+        },
+        {
+          "hu": "a külügyminiszter",
+          "ru": "a külügyminiszter"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "В Европейском совете Венгрию представляет премьер-министр."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki Magyarország miniszterelnöke a tanulmányi útmutató 2026-os kiadása szerint?",
+        "ru": "Кто премьер-министр Венгрии по изданию пособия 2026 года?"
+      },
+      "options": [
+        {
+          "hu": "Magyar Péter",
+          "ru": "Magyar Péter"
+        },
+        {
+          "hu": "Antall József",
+          "ru": "Antall József"
+        },
+        {
+          "hu": "Sulyok Tamás",
+          "ru": "Sulyok Tamás"
+        },
+        {
+          "hu": "Göncz Árpád",
+          "ru": "Göncz Árpád"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "По пособию 2026-07: Мадьяр Петер (Magyar Péter)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki Magyarország köztársasági elnöke az útmutató szerint?",
+        "ru": "Кто президент Венгрии по пособию?"
+      },
+      "options": [
+        {
+          "hu": "Dr. Sulyok Tamás",
+          "ru": "Dr. Sulyok Tamás"
+        },
+        {
+          "hu": "Magyar Péter",
+          "ru": "Magyar Péter"
+        },
+        {
+          "hu": "Göncz Árpád",
+          "ru": "Göncz Árpád"
+        },
+        {
+          "hu": "Antall József",
+          "ru": "Antall József"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "По пособию 2026-07: д-р Шуйок Тамаш (Dr. Sulyok Tamás)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hány évre választja az Országgyűlés a köztársasági elnököt?",
+        "ru": "На сколько лет парламент избирает президента?"
+      },
+      "options": [
+        {
+          "hu": "3 évre",
+          "ru": "3 évre"
+        },
+        {
+          "hu": "6 évre",
+          "ru": "6 évre"
+        },
+        {
+          "hu": "5 évre",
+          "ru": "5 évre"
+        },
+        {
+          "hu": "4 évre",
+          "ru": "4 évre"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Президент избирается на 5 лет, тайным голосованием."
+      }
+    },
+    {
+      "q": {
+        "hu": "Hányszor választható újra a köztársasági elnök?",
+        "ru": "Сколько раз можно переизбрать президента?"
+      },
+      "options": [
+        {
+          "hu": "legfeljebb egy alkalommal",
+          "ru": "legfeljebb egy alkalommal"
+        },
+        {
+          "hu": "legfeljebb kétszer",
+          "ru": "legfeljebb kétszer"
+        },
+        {
+          "hu": "korlátlanul",
+          "ru": "korlátlanul"
+        },
+        {
+          "hu": "egyszer sem",
+          "ru": "egyszer sem"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Переизбрание — не более одного раза."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki a Magyar Honvédség főparancsnoka?",
+        "ru": "Кто главнокомандующий Венгерской армией?"
+      },
+      "options": [
+        {
+          "hu": "a honvédelmi miniszter",
+          "ru": "a honvédelmi miniszter"
+        },
+        {
+          "hu": "a köztársasági elnök",
+          "ru": "a köztársasági elnök"
+        },
+        {
+          "hu": "a miniszterelnök",
+          "ru": "a miniszterelnök"
+        },
+        {
+          "hu": "az Országgyűlés elnöke",
+          "ru": "az Országgyűlés elnöke"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "Главнокомандующий — президент республики."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik az Országgyűlés egyik legfőbb feladata?",
+        "ru": "Какая из задач — одна из главных у парламента?"
+      },
+      "options": [
+        {
+          "hu": "a Honvédség irányítása",
+          "ru": "a Honvédség irányítása"
+        },
+        {
+          "hu": "az államfő kinevezése örökletes jogon",
+          "ru": "az államfő kinevezése örökletes jogon"
+        },
+        {
+          "hu": "elfogadja a központi költségvetést",
+          "ru": "elfogadja a központi költségvetést"
+        },
+        {
+          "hu": "jogszabályokat alkot a minisztériumokon keresztül",
+          "ru": "jogszabályokat alkot a minisztériumokon keresztül"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "ru": "Парламент принимает бюджет и утверждает его исполнение; управлением руководит Правительство."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik hatalmat alkotja a Kormány és a neki alárendelt közigazgatás?",
+        "ru": "Какую власть образуют Правительство и подчинённое ему управление?"
+      },
+      "options": [
+        {
+          "hu": "a végrehajtó hatalmat",
+          "ru": "a végrehajtó hatalmat"
+        },
+        {
+          "hu": "a törvényhozó hatalmat",
+          "ru": "a törvényhozó hatalmat"
+        },
+        {
+          "hu": "a bírói hatalmat",
+          "ru": "a bírói hatalmat"
+        },
+        {
+          "hu": "az alkotmányozó hatalmat",
+          "ru": "az alkotmányozó hatalmat"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Правительство + управление = исполнительная власть (végrehajtó hatalom)."
+      }
+    },
+    {
+      "q": {
+        "hu": "Melyik szerepel a minisztériumok között az útmutatóban?",
+        "ru": "Какое из министерств указано в списке пособия?"
+      },
+      "options": [
+        {
+          "hu": "Munkaügyi Minisztérium",
+          "ru": "Munkaügyi Minisztérium"
+        },
+        {
+          "hu": "Oktatási és Gyermekügyi Minisztérium",
+          "ru": "Oktatási és Gyermekügyi Minisztérium"
+        },
+        {
+          "hu": "Sportügyi Minisztérium",
+          "ru": "Sportügyi Minisztérium"
+        },
+        {
+          "hu": "Turisztikai Minisztérium",
+          "ru": "Turisztikai Minisztérium"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "ru": "В списке есть Oktatási és Gyermekügyi Minisztérium; остальные названия в пособии не встречаются."
+      }
+    },
+    {
+      "q": {
+        "hu": "Ki hívja össze az Országgyűlés alakuló ülését?",
+        "ru": "Кто созывает учредительное заседание парламента?"
+      },
+      "options": [
+        {
+          "hu": "a köztársasági elnök",
+          "ru": "a köztársasági elnök"
+        },
+        {
+          "hu": "a miniszterelnök",
+          "ru": "a miniszterelnök"
+        },
+        {
+          "hu": "a Kormány",
+          "ru": "a Kormány"
+        },
+        {
+          "hu": "az Alkotmánybíróság",
+          "ru": "az Alkotmánybíróság"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "ru": "Учредительное заседание созывает президент республики."
+      }
+    }
+  ],
+  "mnemonics": [
+    "Парламент — 199 депутатов, 4 года; президент — 5 лет и не более двух сроков (одно переизбрание).",
+    "Парламент избирает обоих: и премьера, и президента.",
+    "Президент: Honvédség, alakuló ülés, роспуск; Правительство: управление, jogszabály, ellátórendszerek."
+  ]
+}
