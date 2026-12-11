@@ -155,12 +155,20 @@ func TestCreateNoteReportsTheLemmaStatus(t *testing.T) {
 	c.json(http.MethodPost, "/api/knowledge/lemma",
 		SetKnownRequest{LemmaID: 1, Status: "known"}, nil)
 
-	again := noteOn(t, c, map[string]any{
+	// A new card is refused (ADR-099); the declaration stands.
+	if resp := c.json(http.MethodPost, "/api/notes", map[string]any{
 		"hu": "A házba megyek.", "targetForm": "házba",
-	})
-	if again.LemmaStatus != "known" {
+	}, nil); resp.StatusCode != http.StatusConflict {
+		t.Errorf("add over a known word: %d, want 409", resp.StatusCode)
+	}
+	// The existing note re-added still answers with the status, not a downgrade.
+	var dup CreateNoteResponse
+	c.json(http.MethodPost, "/api/notes", map[string]any{
+		"hu": "A házban van a könyv.", "targetForm": "házban",
+	}, &dup)
+	if dup.LemmaStatus != "known" {
 		t.Errorf("lemmaStatus = %q — minting a card must not undo a learner's declaration",
-			again.LemmaStatus)
+			dup.LemmaStatus)
 	}
 }
 

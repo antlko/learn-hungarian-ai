@@ -3425,3 +3425,13 @@ S is FSRS stability in days. 180 days (`srs.ProgressFullDays`) is a declared dis
 **Why.** A word card is a real review (ADR-095); keeping it out of the headline number let a learner clear «everything due» while word cards waited unseen, and the user wants one number for «review everything».
 
 **Rejected.** A separate words daily limit (a second budget, ADR-016); counting words only on the tab.
+
+## ADR-099 — A word the learner knows gets no reader card; a new sentence of a met word is labelled so
+
+**Status:** accepted 2026-12-11 *(user request)* · amends [ADR-025](#adr-025), mirrors the plain-word refusal of [ADR-095](#adr-095)
+
+**Decision.** (1) `POST /api/notes` (reader «В карточки») answers **409 `this word is marked as known`** and writes nothing when the target lemma's `lemma_state.status` is `known` or `ignored` and the sentence is not already a note. An existing note (live or trashed) is still handled by the duplicate branch, so re-adding a trashed word restores it (trashing marks the lemma `known`, ADR-041, so refusing there would break ADR-025). A lemma already learned through live cards (reps > 0) may still get a new sentence. The reader's word panel disables «В карточки» for known/ignored words and a 409 goes through `describeError` (`errors.known`). (2) The queue item gains `lemmaSeen` (omitted when false): a NEW card whose lemma has an answered card (`reps > 0`) on a DIFFERENT note of the same user, computed in `selectQueue` with one query for all lemma ids in the list. The review badge reads «новое предложение» / «new sentence» with a tooltip when `isNew && lemmaSeen`, otherwise «новое». `isNew` and everything that reads it (counts, budgets, `newSeen`) are untouched.
+
+**Why.** A word added from a text after the learner had studied it showed «новое» as if never met, and a «Знаю» word came back as a card. The label is honest only for the sentence; the lemma and morph state spaces and scheduling are not involved.
+
+**Rejected.** Refusing any second sentence of a met word (a new sentence is a legitimate exercise); deriving the label on the client (a second copy of the rule); counting a sibling direction of the same note as «seen» (the card really is new for that direction).

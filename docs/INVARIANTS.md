@@ -145,7 +145,9 @@ whole file. Each rule is here because breaking it caused a real bug.
   every direction of it, because hiding one card hands the same word back through another door,
   and **every live note of that lemma** (by `note.lemma_id`, one transaction, one `trashed_at`
   instant — [ADR-071](../.claude/DECISIONS.md#adr-071)); restore brings back the notes set aside at
-  that same instant. Course enrolment never creates or un-trashes a note for a lemma whose status is `known`.
+  that same instant. Course enrolment never creates or un-trashes a note for a lemma whose status is `known`;
+  nor does `POST /api/notes` (reader «В карточки») mint a NEW note over a `known`/`ignored` lemma — 409, same as the
+  plain-word path; re-adding an existing trashed note still restores it ([ADR-099](../.claude/DECISIONS.md#adr-099)).
   It is not a delete: the note, its cards, their FSRS state and every `review_log` row survive,
   which is what makes restore return the card *overdue* rather than new, and what keeps undo
   (delete-and-replay over that log) working across a trashing. `scope=trash` is accepted by

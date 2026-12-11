@@ -219,12 +219,11 @@ function onKey(e: KeyboardEvent) {
 }
 
 const current = computed(() => countFor(scope.value))
-const dueCount = useCountUp(toRef(() => current.value.dueNow))
+const totalCount = useCountUp(toRef(() => pileTotal(scope.value)))
 /** What this pile will introduce today (the daily budget is global, ADR-016). */
 const newToday = computed(
   () => counts.value[scope.value]?.newShownNotes ?? current.value.newNotes,
 )
-const newCount = useCountUp(newToday)
 /**
  * Nothing to start. The word cards may well exist: the daily new-word limit is
  * global, so once it is spent they wait for tomorrow. Say that, not «no cards».
@@ -352,21 +351,18 @@ const chipOff = 'hover:bg-accent hover:text-foreground'
           </div>
 
           <template v-else>
-            <!-- Due and new are different obligations, in the two colours Today
-                 uses, and never added into one figure (ADR-016, ADR-021). -->
-            <div class="flex items-end gap-8 tabular-nums">
-              <div>
-                <p class="text-4xl font-semibold leading-none text-foreground" aria-hidden="true">
-                  {{ dueCount.display.value }}
-                </p>
-                <span class="sr-only">{{ current.dueNow }}</span>
-                <p class="mt-1.5 text-sm text-muted-foreground">{{ $t('review.start.dueLabel') }}</p>
-              </div>
-              <div>
-                <p class="text-4xl font-semibold leading-none text-foreground" aria-hidden="true">{{ newCount.display.value }}</p>
-                <span class="sr-only">{{ newToday }}</span>
-                <p class="mt-1.5 text-sm text-muted-foreground">{{ $t('review.start.newLabel') }}</p>
-              </div>
+            <!-- One figure per pile, the same as the number on its tab: what the
+                 session will serve, due plus new. The split is the line under it
+                 (the daily new-card budget is global, ADR-016, ADR-098). -->
+            <div class="tabular-nums">
+              <p class="text-4xl font-semibold leading-none text-foreground" aria-hidden="true">
+                {{ totalCount.display.value }}
+              </p>
+              <span class="sr-only">{{ pileTotal(scope) }}</span>
+              <p class="mt-1.5 text-sm text-muted-foreground">{{ $t('review.start.dueLabel') }}</p>
+              <p class="mt-1 text-xs text-muted-foreground">
+                {{ $t('review.start.split', { due: current.dueNow, fresh: newToday }) }}
+              </p>
             </div>
             <p
               v-if="current.dueLaterToday || (served[scope] ?? 0) > setSize"

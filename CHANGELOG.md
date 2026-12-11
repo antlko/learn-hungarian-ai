@@ -5,6 +5,15 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.12.1] — 2026-12-11 — One figure on the review screen; a known word is not added again from a text
+
+### Changed
+- **The review start screen shows one figure per pile**: due plus new, the same number as on the tab, with the split underneath («N пора повторить · M новых»). It used to show «0 к повторению» next to «30 новых» while the tab said 30. The review screen opens on the tab you used last (per device).
+- **«новое предложение» instead of «новое»** on a new card whose word you have already reviewed on another card (ADR-099). Scheduling and the daily new-card budget are unchanged; only the label says what is actually new.
+
+### Fixed
+- **A word marked «Знаю» is no longer added to cards from a text** (ADR-099). The reader's «В карточки» is disabled with a reason, and `POST /api/notes` answers 409 without writing anything. Re-adding a sentence that already exists (a trashed note) still restores it.
+
 ## [1.12.0] — 2026-12-11 — Words are part of the review; the review screen remembers its tab
 
 ### Changed

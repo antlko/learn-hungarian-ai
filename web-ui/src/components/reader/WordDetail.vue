@@ -609,7 +609,13 @@ const statusDisabledReason = computed(() =>
         >
           <EyeOff class="size-3.5" />{{ $t('reader.ignore') }}
         </Button>
-        <Button size="sm" variant="default" @click="emit('addCard', token, glossForCard)">
+        <Button
+          size="sm"
+          variant="default"
+          :disabled="status === 'known' || status === 'ignored'"
+          :title="status === 'known' || status === 'ignored' ? $t('reader.addCardKnown') : undefined"
+          @click="emit('addCard', token, glossForCard)"
+        >
           <Plus class="size-3.5" />{{ $t('reader.addCard') }}
         </Button>
       </div>

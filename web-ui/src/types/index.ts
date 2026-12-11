@@ -327,6 +327,8 @@ export interface QueueItem {
   aiWritten?: boolean
   direction: DirectionName
   isNew: boolean
+  /** New card, but another note of the same word was already answered: the badge says «new sentence» (ADR-099). Label only. */
+  lemmaSeen?: boolean
   due: string
   /** The card's memory figures. Absent only from an older server. */
   memory?: Memory

@@ -27,6 +27,7 @@ const PHRASES: Record<string, string> = {
   'authentication required': 'errors.sessionExpired',
   'administrator access required': 'errors.forbidden',
   'this word is in the trash': 'errors.known',
+  'this word is marked as known': 'errors.known',
   'nothing to undo': 'errors.nothingToUndo',
   'setup has already been completed': 'errors.setupDone',
   'this trial has expired — fetch a new session': 'errors.trialExpired',

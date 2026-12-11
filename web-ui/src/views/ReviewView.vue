@@ -1401,8 +1401,9 @@ const ratingKeys = [
             <span
               v-if="store.current.isNew"
               class="inline-flex max-md:hidden h-8 items-center rounded-md border border-new/40 bg-new/10 px-1.5 text-[10px] tracking-wide whitespace-nowrap text-new uppercase md:px-2"
+              :title="store.current.lemmaSeen ? $t('review.newSentenceHint') : undefined"
             >
-              {{ $t('review.newCard') }}
+              {{ store.current.lemmaSeen ? $t('review.newSentence') : $t('review.newCard') }}
             </span>
             <!-- Options or typing, for this card and the following ones. Only
                  where the server sent options; fixed once an answer is in. -->

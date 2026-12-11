@@ -142,6 +142,24 @@ func (s *Server) handleCreateNote(c fiber.Ctx) error {
 	// idempotent, and "a note exists for this lemma" is true on both paths — so
 	// doing it here removes the special case that left a re-added word with no
 	// status to recolour from, rather than adding a second one.
+	//
+	// BUT not over a learner declaration: «Знаю» and ignored are theirs, and a
+	// NEW card is not minted over them (same refusal as addOneVocab, ADR-099).
+	// A duplicate is exempt: trashing a note itself marks the lemma known, and
+	// re-adding that note is the documented way back (ADR-025).
+	existingID, err := store.FindDuplicate(u.ID, note.HU, note.TargetForm)
+	if err != nil {
+		return err
+	}
+	if existingID == 0 && note.LemmaID != nil && *note.LemmaID != 0 {
+		st, err := store.LemmaStatus(u.ID, *note.LemmaID)
+		if err != nil {
+			return err
+		}
+		if st == "known" || st == "ignored" {
+			return fiber.NewError(fiber.StatusConflict, "this word is marked as known")
+		}
+	}
 	var lemmaStatus string
 	if note.LemmaID != nil {
 		if lemmaStatus, err = store.MarkLemmaLearning(u.ID, *note.LemmaID); err != nil {
@@ -150,9 +168,7 @@ func (s *Server) handleCreateNote(c fiber.Ctx) error {
 	}
 
 	// Re-adding the same word from the reader must not double the review load.
-	if existing, err := store.FindDuplicate(u.ID, note.HU, note.TargetForm); err != nil {
-		return err
-	} else if existing != 0 {
+	if existing := existingID; existing != 0 {
 		// The duplicate branch links too: the same sentence met in a SECOND text
 		// creates no new note, but that text's claim on the word must not vanish
 		// — with a note column instead of the link table it silently would.

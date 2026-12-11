@@ -17,6 +17,10 @@ type QueueItem struct {
 	NoteID    int64     `json:"noteId"`
 	Direction Direction `json:"direction"`
 	IsNew     bool      `json:"isNew"`
+	// LemmaSeen: this card is new but the learner has already answered ANOTHER
+	// note of the same word. Label only (ADR-099): it never feeds scheduling,
+	// budgets or counts, which stay on IsNew.
+	LemmaSeen bool `json:"lemmaSeen,omitempty"`
 	// State is the FSRS state, for queue policy (the maxReviewsPerDay trim caps
 	// graduated cards only). Not the client's business.
 	State int       `json:"-"`
@@ -510,7 +514,69 @@ func (s *Store) selectQueue(userID int64, scope Scope, where string, args ...any
 		}
 		out = append(out, it)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rows.Close()
+	if err := s.markLemmaSeen(userID, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// markLemmaSeen sets LemmaSeen on new cards whose lemma has an answered card on
+// a different note. One query for all lemmas in the list. Label only, ADR-099.
+func (s *Store) markLemmaSeen(userID int64, items []QueueItem) error {
+	ids := map[int64]bool{}
+	for _, it := range items {
+		if it.IsNew && it.LemmaID != nil && *it.LemmaID != 0 {
+			ids[*it.LemmaID] = true
+		}
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	args := []any{userID}
+	marks := make([]string, 0, len(ids))
+	for id := range ids {
+		marks = append(marks, "?")
+		args = append(args, id)
+	}
+	rows, err := s.db.Query(`
+		SELECT DISTINCT n.lemma_id, n.id
+		  FROM card c JOIN note n ON n.id = c.note_id
+		 WHERE n.user_id = ? AND c.reps > 0 AND n.lemma_id IN (`+strings.Join(marks, ",")+`)`, args...)
+	if err != nil {
+		return fmt.Errorf("lemma seen: %w", err)
+	}
+	defer rows.Close()
+	seen := map[int64]map[int64]bool{} // lemma -> notes with an answered card
+	for rows.Next() {
+		var l, n int64
+		if err := rows.Scan(&l, &n); err != nil {
+			return err
+		}
+		if seen[l] == nil {
+			seen[l] = map[int64]bool{}
+		}
+		seen[l][n] = true
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	for i := range items {
+		it := &items[i]
+		if !it.IsNew || it.LemmaID == nil {
+			continue
+		}
+		for n := range seen[*it.LemmaID] {
+			if n != it.NoteID {
+				it.LemmaSeen = true
+				break
+			}
+		}
+	}
+	return nil
 }
 
 // newCardsIntroducedToday counts first reviews since local midnight, so the
