@@ -3415,3 +3415,13 @@ S is FSRS stability in days. 180 days (`srs.ProgressFullDays`) is a declared dis
 **Status:** accepted 2026-12-10 *(user request)* · amends [ADR-064](#adr-064), [ADR-024](#adr-024), follows [ADR-022](#adr-022)
 
 **Decision.** Free practice (`/api/practice/queue`, random and weak) deals only cards with `state != 0` — words that have appeared. It used to fill the round with never-shown cards after the seen ones, which showed the learner words they had not met (and whose answers did not count, ADR-064). `pool` counts met words only, so an empty pool reads "nothing to practise yet". The trash («Знаю») pile is exempt: a word declared known may never have appeared, and practising those is its purpose. A new scope `unit:<code>` (code `[A-Za-z0-9_-]{1,64}`, validated because the filter is inlined) selects the notes with `source = 'course:<code>'` — the words that unit added, a sub-slice of the course pile like `text:<id>`, never a second scheduler and never a larger daily budget (ADR-016). It is accepted by the review queue and the practice queue; the unit screen offers «Тренировка» and «Повторение» for it. Words of the unit that reached the deck another way (reader, «Мои слова») carry another source and are not in this scope.
+
+## ADR-098 — Word cards are ordinary review: `all` includes the «Слова» pile
+
+**Status:** accepted 2026-12-11 *(user request)* · supersedes point (2) of [ADR-095](#adr-095), amends [ADR-016](#adr-016)
+
+**Decision.** The `all` scope («Всё») now includes plain-word cards (`kind='vocab'`): `all == course + reader + words`, field by field, and `all` filters on the trash clause alone. The nav badge, Today's «К повторению» and the start screen's «Всё» tab therefore count due word cards too (40 sentence cards + 5 due words = 45). `words`, `course`, `reader`, `text:<id>` and `unit:<code>` stay FILTERS: `words` is vocab only, the others still exclude vocab. The daily new-card budget is the ONE global budget (ADR-016): word cards draw from it like any card, there is no separate words limit. `ActionableDue` now reads `all` alone (it used to add `words`, which would count them twice). Burial, crib/MT skipping of vocab, the per-device «обычная форма» default tab (ADR-095 point 4) are unchanged.
+
+**Why.** A word card is a real review (ADR-095); keeping it out of the headline number let a learner clear «everything due» while word cards waited unseen, and the user wants one number for «review everything».
+
+**Rejected.** A separate words daily limit (a second budget, ADR-016); counting words only on the tab.

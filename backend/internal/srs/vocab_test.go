@@ -49,8 +49,15 @@ func TestWordsPileDueParityAndActionableDue(t *testing.T) {
 	if w.BuriedToday != 1 {
 		t.Errorf("buried = %d, want the sibling direction", w.BuriedToday)
 	}
-	if got := breakdownFor(bds, ScopeAll).DueNow; got != 0 {
-		t.Errorf("a word card leaked into all: %d", got)
+	if got := breakdownFor(bds, ScopeAll).DueNow; got != 1 {
+		t.Errorf("all dueNow = %d, want 1: a due word card is ordinary review (ADR-098)", got)
+	}
+	allItems, allCounts, err := s.Queue(uid, ScopeAll, 0, 0, true, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(allItems) != 1 || allItems[0].Kind != "vocab" || allCounts.Due != 1 {
+		t.Errorf("all queue = %d items, counts.due %d; want the one due word card", len(allItems), allCounts.Due)
 	}
 	n, err := s.ActionableDue(uid, true, now)
 	if err != nil || n != 1 {
@@ -64,6 +71,39 @@ func TestWordsPileDueParityAndActionableDue(t *testing.T) {
 	items, _, _ = s.Queue(uid, ScopeWords, 0, 0, true, now)
 	if len(items) != 0 {
 		t.Errorf("a trashed word card is still served: %d", len(items))
+	}
+}
+
+// The daily new-card budget is ONE budget: a word card and a sentence card draw
+// from the same pool under `all`, never from two (ADR-016, ADR-098).
+func TestWordCardsShareTheGlobalNewBudget(t *testing.T) {
+	e, uid := newEngine(t)
+	s := e.store
+	now := time.Date(2026, 8, 4, 9, 0, 0, 0, time.UTC)
+
+	scopedNote(t, s, uid, "manual", "a", now)
+	if _, err := s.CreateVocab(uid, 7, "ház", "дом", "house", now); err != nil {
+		t.Fatal(err)
+	}
+	// Two cards in total are new on each side (recognize + produce for the
+	// word); a budget of 1 must serve exactly one new card across both.
+	items, _, err := s.Queue(uid, ScopeAll, 1, 0, true, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(items) != 1 {
+		t.Errorf("a budget of 1 served %d new cards under all, want 1", len(items))
+	}
+	big, _, err := s.Queue(uid, ScopeAll, 100, 0, true, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	kinds := map[string]bool{}
+	for _, it := range big {
+		kinds[it.Kind] = true
+	}
+	if !kinds["vocab"] || !kinds["sentence"] {
+		t.Errorf("all should serve both sentence and word cards, got %v", kinds)
 	}
 }
 

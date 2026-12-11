@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, toRef } from 'vue'
+import { computed, onMounted, onUnmounted, ref, toRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { BookPlus, BrainCircuit, ChevronDown, CircleHelp, Dumbbell, Play, RotateCcw, SlidersHorizontal } from '@lucide/vue'
@@ -51,7 +51,25 @@ const piles: ReviewScope[] = ['all', 'course', 'reader', 'words']
  * The pile the big button starts. «Все» is the day's default; the per-device
  * «Учить слова в обычной форме» makes the plain-word pile the default (ADR-095).
  */
-const scope = ref<ReviewScope>(plainForms.value ? 'words' : 'all')
+const SCOPE_KEY = 'tanulom.review.startScope'
+function readScope(): ReviewScope {
+  try {
+    const v = localStorage.getItem(SCOPE_KEY) as ReviewScope | null
+    if (v && piles.includes(v)) return v
+  } catch {
+    // Storage refused: fall back to the default.
+  }
+  return plainForms.value ? 'words' : 'all'
+}
+/** The last pile the learner picked is the one the screen opens on. */
+const scope = ref<ReviewScope>(readScope())
+watch(scope, (v) => {
+  try {
+    localStorage.setItem(SCOPE_KEY, v)
+  } catch {
+    // Private mode: remembered for this session only.
+  }
+})
 /** How many of the learner's words could become word cards, and the last add. */
 const eligible = ref(0)
 const adding = ref(false)

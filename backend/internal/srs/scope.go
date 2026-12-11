@@ -23,7 +23,7 @@ const (
 	ScopeCourse Scope = "course"
 	ScopeReader Scope = "reader"
 	// ScopeTrash is the words the learner set aside. It is NOT a fourth pile:
-	// `all == course + reader` still holds, because all three exclude it.
+	// `all == course + reader + words` still holds, because all exclude it.
 	//
 	// The trash is PRACTISEABLE and never SCHEDULABLE. Free practice accepts
 	// it — a word you set aside is still a word you may want to look at, and
@@ -35,9 +35,9 @@ const (
 	ScopeTrash Scope = "trash"
 	// ScopeWords is the plain-word deck: notes of kind 'vocab', one card per
 	// direction (recognize + produce) on a lemma in dictionary form, never a
-	// sentence. It is a FOURTH pile outside the arithmetic: `all == course +
-	// reader` still holds because the three exclude vocab notes, so adding a
-	// word card never changes a sentence number. One FSRS state space, the
+	// sentence. It is the FOURTH pile and part of `all` (ADR-098): `all ==
+	// course + reader + words`; course/reader/text/unit exclude vocab notes, so
+	// a word card never changes a sentence number. One FSRS state space, the
 	// daily new budget stays global (ADR-095).
 	ScopeWords Scope = "words"
 )
@@ -48,7 +48,7 @@ const NotVocab = ` AND n.kind <> 'vocab'`
 // Scopes in the order the UI draws them. The trash is absent on purpose: it has
 // its own screen, and a tab strip whose numbers must add up cannot carry a pile
 // that is outside the arithmetic.
-// The plain-word pile is last and outside `all == course + reader`.
+// The plain-word pile is last; `all == course + reader + words` (ADR-098).
 var Scopes = []Scope{ScopeAll, ScopeCourse, ScopeReader, ScopeWords}
 
 // ParseScope maps a query parameter to a Scope.
@@ -60,7 +60,7 @@ var Scopes = []Scope{ScopeAll, ScopeCourse, ScopeReader, ScopeWords}
 //
 // `text:<id>` selects the words mined from ONE text — a SUB-slice of the
 // reader pile, not a fourth one (ADR-022): `all == course + reader` keeps
-// holding, and the daily new budget stays global (ADR-016). The id is parsed
+// holding (`all == course + reader + words`), and the daily new budget stays global (ADR-016). The id is parsed
 // strictly and canonicalised, which is what lets filter() below inline it.
 //
 // `trash` parses here but is refused by the review queue, not by this function:
@@ -152,7 +152,8 @@ func (s Scope) filter() string {
 	if code, ok := s.UnitCode(); ok {
 		return NotTrashed + NotVocab + ` AND n.source = 'course:` + code + `'`
 	}
-	return NotTrashed + NotVocab
+	// `all` is everything not in the trash, plain words included (ADR-098).
+	return NotTrashed
 }
 
 // NotTrashed is the clause every deck query needs, exported for the handful

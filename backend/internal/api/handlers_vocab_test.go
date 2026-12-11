@@ -43,10 +43,14 @@ func TestVocabWordsPile(t *testing.T) {
 			t.Errorf("produce expects %q, want the dictionary form", it.Expected)
 		}
 	}
+	var allVocab int
 	for _, it := range all.Items {
 		if it.Kind == "vocab" {
-			t.Error("a plain-word card leaked into the sentence queue")
+			allVocab++
 		}
+	}
+	if allVocab == 0 {
+		t.Error("the default (all) queue omits word cards (ADR-098)")
 	}
 	// Breakdown parity: the words tile equals what is served.
 	by := map[srs.Scope]srs.Breakdown{}
@@ -56,8 +60,8 @@ func TestVocabWordsPile(t *testing.T) {
 	if by[srs.ScopeWords].NewNotes != 1 || by[srs.ScopeWords].NewCards != 2 {
 		t.Errorf("words breakdown %+v", by[srs.ScopeWords])
 	}
-	if got, want := by[srs.ScopeAll].NewCards, by[srs.ScopeCourse].NewCards+by[srs.ScopeReader].NewCards; got != want {
-		t.Errorf("all = %d, course+reader = %d", got, want)
+	if got, want := by[srs.ScopeAll].NewCards, by[srs.ScopeCourse].NewCards+by[srs.ScopeReader].NewCards+by[srs.ScopeWords].NewCards; got != want {
+		t.Errorf("all = %d, course+reader+words = %d", got, want)
 	}
 
 	// A typed answer is a real review; undo takes it back.

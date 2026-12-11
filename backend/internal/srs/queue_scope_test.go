@@ -52,6 +52,9 @@ func TestScopesSumToAll(t *testing.T) {
 	s, now := e.store, time.Now()
 	scopedNote(t, s, userID, "course:m1-u1", "a", now)
 	scopedNote(t, s, userID, "manual", "b", now)
+	if _, err := s.CreateVocab(userID, 7, "ház", "дом", "house", now); err != nil {
+		t.Fatal(err)
+	}
 
 	bds, err := s.Breakdowns(userID, true, now)
 	if err != nil {
@@ -65,13 +68,16 @@ func TestScopesSumToAll(t *testing.T) {
 		t.Fatalf("got %d scopes, want every one of %v", len(bds), Scopes)
 	}
 	// Field by field: the segmented control's arithmetic rests on this.
-	all, course, reader := by[ScopeAll], by[ScopeCourse], by[ScopeReader]
-	if all.NewCards != course.NewCards+reader.NewCards ||
-		all.NewNotes != course.NewNotes+reader.NewNotes ||
-		all.DueNow != course.DueNow+reader.DueNow ||
-		all.DueLaterToday != course.DueLaterToday+reader.DueLaterToday ||
-		all.BuriedToday != course.BuriedToday+reader.BuriedToday {
-		t.Errorf("all != course + reader:\nall %+v\ncourse %+v\nreader %+v", all, course, reader)
+	all, course, reader, words := by[ScopeAll], by[ScopeCourse], by[ScopeReader], by[ScopeWords]
+	if words.NewNotes != 1 {
+		t.Fatalf("the word card is missing from the words pile: %+v", words)
+	}
+	if all.NewCards != course.NewCards+reader.NewCards+words.NewCards ||
+		all.NewNotes != course.NewNotes+reader.NewNotes+words.NewNotes ||
+		all.DueNow != course.DueNow+reader.DueNow+words.DueNow ||
+		all.DueLaterToday != course.DueLaterToday+reader.DueLaterToday+words.DueLaterToday ||
+		all.BuriedToday != course.BuriedToday+reader.BuriedToday+words.BuriedToday {
+		t.Errorf("all != course + reader + words:\nall %+v\ncourse %+v\nreader %+v\nwords %+v", all, course, reader, words)
 	}
 }
 

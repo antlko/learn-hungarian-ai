@@ -56,9 +56,9 @@ func dayWindow(now time.Time) (nowStr, endStr string) {
 
 // Breakdowns reports every fixed scope (all/course/reader, in Scopes order) in
 // one pass, plus any extra scopes (a text scope) appended after them.
-// `all` equals course + reader field by field: a note belongs to exactly one
-// side and burial is a per-note fact, so the arithmetic the segmented control
-// shows cannot stop holding.
+// `all` equals course + reader + words field by field (ADR-098): a note belongs
+// to exactly one side and burial is a per-note fact, so the arithmetic the
+// segmented control shows cannot stop holding.
 func (s *Store) Breakdowns(userID int64, burySiblings bool, now time.Time, extra ...Scope) ([]Breakdown, error) {
 	var answered map[int64]map[int64]bool
 	var err error
@@ -72,14 +72,13 @@ func (s *Store) Breakdowns(userID int64, burySiblings bool, now time.Time, extra
 	if err != nil {
 		return nil, err
 	}
-	all := sumBreakdowns(ScopeAll, course, reader)
 
-	// The plain-word pile rides along always: the start screen's «Слова» tile
-	// needs its numbers whichever scope was asked for.
+	// The plain-word pile: its own tab, and (ADR-098) part of `all`.
 	words, err := s.scopeBreakdown(userID, ScopeWords, burySiblings, answered, now)
 	if err != nil {
 		return nil, err
 	}
+	all := sumBreakdowns(ScopeAll, course, reader, words)
 	out := []Breakdown{all, course, reader, words}
 	for _, sc := range extra {
 		if sc == ScopeWords {
@@ -107,10 +106,11 @@ func (s *Store) ActionableDue(userID int64, burySiblings bool, now time.Time) (i
 	if err != nil {
 		return 0, err
 	}
-	// Sentences plus plain words: both piles are things the app will serve.
+	// `all` already includes the plain words (ADR-098): summing words too would
+	// count them twice.
 	n := 0
 	for _, b := range bds {
-		if b.Scope == ScopeAll || b.Scope == ScopeWords {
+		if b.Scope == ScopeAll {
 			n += b.DueNow
 		}
 	}

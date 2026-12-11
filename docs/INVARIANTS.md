@@ -155,7 +155,7 @@ whole file. Each rule is here because breaking it caused a real bug.
   cannot forget it; the few that build their own `WHERE` use `srs.NotTrashed`. Re-adding a
   trashed word (reader, or re-enrolling its unit) RESTORES it — `FindDuplicate` matches trashed
   notes, so without that «добавить» reported success on a word that stayed invisible forever.
-  `all == course + reader` still holds: all three exclude the trash.
+  `all == course + reader + words` still holds: all exclude the trash.
   [ADR-025](../.claude/DECISIONS.md#adr-025). It ALSO marks the lemma `known`, and restore reverts
   it to `learning` ([ADR-041](../.claude/DECISIONS.md#adr-041)): a word the learner says they know
   is a fact about the WORD, and without it the reader went on offering it as unknown in its n+1
@@ -175,8 +175,8 @@ whole file. Each rule is here because breaking it caused a real bug.
   `note.source`; the daily new-card budget stays GLOBAL, or a learner takes it twice over. Each
   tab shows due AND new — the reader pile sits at 0 due and 88 new, and one number would lie.
   [ADR-016](../.claude/DECISIONS.md#adr-016). `text:<id>` is a SUB-slice of the reader pile via
-  `note_origin`, drawn as a chip and never as a fourth tab — `all == course + reader` must keep
-  holding, and the link is written on the duplicate-add branch too
+  `note_origin`, drawn as a chip and never as a fourth tab — `all == course + reader + words`
+  must keep holding (the plain-word pile is part of `all`, [ADR-098](../.claude/DECISIONS.md#adr-098)), and the link is written on the duplicate-add branch too
   ([ADR-022](../.claude/DECISIONS.md#adr-022)).
 - **Review sets are the CLIENT's, and the server never hears of them.** The day's queue is dealt
   out in sets of a per-device size (default 15, `lib/sets.ts`) by `stores/review.ts`; the server

@@ -83,7 +83,7 @@ func TestQueueAlwaysReportsEveryScopesCount(t *testing.T) {
 	if by[srs.ScopeReader].NewCards == 0 {
 		t.Error("the reader pile reports nothing waiting while asking for the course pile")
 	}
-	if got, want := by[srs.ScopeAll].NewCards, by[srs.ScopeCourse].NewCards+by[srs.ScopeReader].NewCards; got != want {
-		t.Errorf("all = %d but course+reader = %d; the tabs would not add up", got, want)
+	if got, want := by[srs.ScopeAll].NewCards, by[srs.ScopeCourse].NewCards+by[srs.ScopeReader].NewCards+by[srs.ScopeWords].NewCards; got != want {
+		t.Errorf("all = %d but course+reader+words = %d; the tabs would not add up", got, want)
 	}
 }

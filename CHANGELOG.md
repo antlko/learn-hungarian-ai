@@ -5,6 +5,13 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.12.0] — 2026-12-11 — Words are part of the review; the review screen remembers its tab
+
+### Changed
+- **«Всё» now includes word cards** (ADR-098, supersedes point 2 of ADR-095). The number on the «Повторение» badge, «К повторению» and the streak's «queue cleared» count sentence cards and word cards together; «План», «Тексты» and «Слова» stay filters of that one pile. The daily new-card limit is still one global budget, not a separate one for words. Free practice on «Всё» can now deal met words too.
+- The review start screen opens on the tab you used last (per device) instead of always on «Слова» / «Всё».
+- The «waiting for the daily limit» message says «new-card limit», which is what it is.
+
 ## [1.11.0] — 2026-12-10 — Practice by course unit; practice deals only words you have met
 
 ### Added
