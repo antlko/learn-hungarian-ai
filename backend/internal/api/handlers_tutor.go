@@ -1193,7 +1193,7 @@ func (s *Server) tutorCard(userID int64, req *TutorCardRequest, lang string) (*t
 	if phase == "answer" && ctx.Typed != "" && card.Direction.Productive() && ctx.Expected != "" {
 		d := morph.DiffForms(ctx.Typed, ctx.Expected, s.analyzer)
 		correct := d.Match
-		if d.AccentOnly() && card.Direction != srs.Spell && s.Config().Review.AccentToleranceEnabled() {
+		if d.AccentOnly() && s.Config().Review.AccentToleranceEnabled() {
 			correct, ctx.AcceptedWithAccents = true, true
 		}
 		ctx.Correct = &correct

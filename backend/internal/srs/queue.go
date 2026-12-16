@@ -21,6 +21,11 @@ type QueueItem struct {
 	// note of the same word. Label only (ADR-099): it never feeds scheduling,
 	// budgets or counts, which stay on IsNew.
 	LemmaSeen bool `json:"lemmaSeen,omitempty"`
+	// NoteStarted: this card is new but another card of the SAME note (another
+	// direction: listening, typing…) has been answered. It is the next exercise
+	// of a word already being learned, not a new word: it spends no part of the
+	// daily new-word budget and is shown after the truly new words (ADR-101).
+	NoteStarted bool `json:"noteStarted,omitempty"`
 	// State is the FSRS state, for queue policy (the maxReviewsPerDay trim caps
 	// graduated cards only). Not the client's business.
 	State int       `json:"-"`
@@ -300,21 +305,17 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 	// seven notes, and showed seven. The learner met a fraction of the new
 	// material their setting promised and nothing said why. The limit is a
 	// budget for what actually reaches the screen.
-	remaining := counts.New
+	remaining := bd.NewNotes // no limit: every new word (the budget counts words, ADR-101)
 	if newLimit > 0 {
 		remaining = max(0, newLimit-introducedToday)
 	}
 	counts.NewBudgetLeft = remaining
-	if remaining > 0 {
+	// Runs even at budget 0: the next exercises of started words are free.
+	{
 		// Bounded: enough rows to survive sibling collapse (≤5 cards per word),
 		// the answered-note deferral and the due-list dedup, instead of
 		// materialising every unseen card on every fetch.
 		selLimit := 10_000
-		if newLimit > 0 {
-			if need := (remaining + len(items) + len(answered)) * 5; need < selLimit {
-				selLimit = need
-			}
-		}
 		fresh, err := s.selectQueue(userID, scope, `
 			AND c.state = 0
 			ORDER BY c.note_id ASC, c.id ASC LIMIT ?`, selLimit)
@@ -343,9 +344,20 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 			fresh = kept
 			fresh = burySiblingCards(fresh)
 		}
-		if len(fresh) > remaining {
-			fresh = fresh[:remaining]
+		// Words first, then the next exercises of words already started
+		// (ADR-101): only a truly new word spends the budget, and the budget
+		// can no longer be eaten by a listening card of a word learned
+		// yesterday. The exercises follow, outside the budget.
+		var newWords, nextExercises []QueueItem
+		for _, it := range fresh {
+			if it.NoteStarted {
+				nextExercises = append(nextExercises, it)
+			} else {
+				newWords = append(newWords, it)
+			}
 		}
+		newWords = takeWords(newWords, remaining)
+		fresh = append(newWords, nextExercises...)
 		// After the trim, never before it: `ORDER BY c.note_id` is the order the
 		// words were taken up, and for a course unit that is curriculum order.
 		// Which words get introduced today is not this function's business to
@@ -364,7 +376,9 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 
 		shownNotes := map[int64]bool{}
 		for _, it := range fresh {
-			shownNotes[it.NoteID] = true
+			if !it.NoteStarted { // stages of a started word are not new words (ADR-101)
+				shownNotes[it.NoteID] = true
+			}
 		}
 		counts.NewShownNotes = len(shownNotes)
 		counts.NewDeferredNotes = len(deferred)
@@ -521,7 +535,55 @@ func (s *Store) selectQueue(userID int64, scope Scope, where string, args ...any
 	if err := s.markLemmaSeen(userID, out); err != nil {
 		return nil, err
 	}
+	if err := s.markNoteStarted(userID, out); err != nil {
+		return nil, err
+	}
 	return out, nil
+}
+
+// markNoteStarted sets NoteStarted on new cards whose note already has an
+// answered card. ADR-101.
+func (s *Store) markNoteStarted(userID int64, items []QueueItem) error {
+	ids := map[int64]bool{}
+	for _, it := range items {
+		if it.IsNew {
+			ids[it.NoteID] = true
+		}
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	args := []any{userID}
+	marks := make([]string, 0, len(ids))
+	for id := range ids {
+		marks = append(marks, "?")
+		args = append(args, id)
+	}
+	rows, err := s.db.Query(`
+		SELECT DISTINCT c.note_id
+		  FROM card c JOIN note n ON n.id = c.note_id
+		 WHERE n.user_id = ? AND c.reps > 0 AND c.note_id IN (`+strings.Join(marks, ",")+`)`, args...)
+	if err != nil {
+		return fmt.Errorf("note started: %w", err)
+	}
+	defer rows.Close()
+	started := map[int64]bool{}
+	for rows.Next() {
+		var n int64
+		if err := rows.Scan(&n); err != nil {
+			return err
+		}
+		started[n] = true
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	for i := range items {
+		if items[i].IsNew && started[items[i].NoteID] {
+			items[i].NoteStarted = true
+		}
+	}
+	return nil
 }
 
 // markLemmaSeen sets LemmaSeen on new cards whose lemma has an answered card on
@@ -585,11 +647,15 @@ func (s *Store) newCardsIntroducedToday(userID int64, now time.Time) (int, error
 	midnight := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
 	var n int
 	err := s.db.QueryRow(`
-		SELECT COUNT(DISTINCT r.card_id)
-		  FROM review_log r
-		  JOIN card c ON c.id = r.card_id
-		  JOIN note n ON n.id = c.note_id
-		 WHERE n.user_id = ? AND r.state = 0 AND r.review_time >= ?`,
+		SELECT COUNT(*) FROM (
+		  SELECT c.note_id
+		    FROM review_log r
+		    JOIN card c ON c.id = r.card_id
+		    JOIN note n ON n.id = c.note_id
+		   WHERE n.user_id = ?
+		   GROUP BY c.note_id
+		  HAVING MIN(r.review_time) >= ?
+		     AND SUM(CASE WHEN r.state = 0 THEN 1 ELSE 0 END) > 0)`,
 		userID, db.FmtTime(midnight)).Scan(&n)
 	if err != nil {
 		return 0, fmt.Errorf("count new cards today: %w", err)
@@ -798,6 +864,24 @@ func buryAnsweredSiblings(items []QueueItem, answered map[int64]map[int64]bool) 
 	for _, it := range items {
 		if cards, ok := answered[it.NoteID]; ok && !cards[it.CardID] {
 			continue
+		}
+		out = append(out, it)
+	}
+	return out
+}
+
+// takeWords keeps the cards of the first n distinct words, in order: the daily
+// budget counts words, also when sibling burial is off and one word has several
+// new cards (ADR-101).
+func takeWords(cards []QueueItem, n int) []QueueItem {
+	seen := map[int64]bool{}
+	out := make([]QueueItem, 0, len(cards))
+	for _, it := range cards {
+		if !seen[it.NoteID] {
+			if len(seen) >= n {
+				continue
+			}
+			seen[it.NoteID] = true
 		}
 		out = append(out, it)
 	}

@@ -3435,3 +3435,23 @@ S is FSRS stability in days. 180 days (`srs.ProgressFullDays`) is a declared dis
 **Why.** A word added from a text after the learner had studied it showed «новое» as if never met, and a «Знаю» word came back as a card. The label is honest only for the sentence; the lemma and morph state spaces and scheduling are not involved.
 
 **Rejected.** Refusing any second sentence of a met word (a new sentence is a legitimate exercise); deriving the label on the client (a second copy of the rule); counting a sibling direction of the same note as «seen» (the card really is new for that direction).
+
+## ADR-100 — Accent tolerance applies to the `spell` direction too
+
+**Status:** accepted 2026-12-16 *(user report)* · amends [ADR-090](#adr-090)
+
+**Context.** `varos` for `város` typed in a dictation was marked wrong («Долгота гласного…», step restarted) although «Принимать ответ без диакритики» was on: `spell` was exempt, on the theory that it exists to train the diacritics.
+
+**Decision.** The exemption is removed in review (`gradeTyped`) and in the tutor's verdict. An accent-only `spell` answer is accepted at Good with `acceptedWithAccents`, the missing mark underlined; the setting off still means strict everywhere.
+
+**Rejected.** A separate «strict dictation» setting (a second knob for one rule).
+
+## ADR-101 — The daily new budget counts words; the next exercise of a started word is free and comes after new words
+
+**Status:** accepted 2026-12-16 *(user report)* · amends [ADR-016](#adr-016) and [ADR-099](#adr-099)
+
+**Context.** A card in state New is "new" per card. The first listening («написание») card of a word whose other directions were already answered counted as «новое» and spent the daily budget; selection is `ORDER BY note_id`, so such cards of older words crowded out truly new words and inflated the "introduced today" figure.
+
+**Decision.** `introducedToday` counts WORDS (notes whose first-ever review is today). New cards are split by `noteStarted` (another card of the note has `reps > 0`): truly new words are trimmed to the remaining budget and come first; next exercises of started words follow, outside the budget, still one card per note and buried for the day. Translation, sentence and listening are stages of ONE word progress, so such a card carries NO «новое» badge, and the pool counts (`newCards`/`newNotes`, Breakdown) include only words with no answered card. `isNew` itself is unchanged. The served list is therefore longer than the new-word figure by those free exercises (`counts.total` includes them; `newShownNotes`, `newCards`, `newNotes` do not) — a deliberate, pinned gap (`queue_wordbudget_test.go`). The budget trims by distinct word also when sibling burial is off.
+
+**Consequence.** Daily load can exceed the limit by the exercises of started words (at most one per word per day). **Rejected:** capping them (a second knob); leaving them in the budget (the bug).

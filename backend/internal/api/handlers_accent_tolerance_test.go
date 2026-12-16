@@ -14,8 +14,7 @@ import (
 // hardware. Tolerance accepts the word, rates it Good (ADR-090),
 // keeps the diff so the missing mark is underlined, and says in the response
 // that this was a tolerated pass. It is on by default, it can be turned off,
-// and the `spell` direction never honours it — that direction exists to train
-// exactly the diacritics being forgiven.
+// and `spell` honours it as well (ADR-100).
 func TestAccentToleranceAcceptsAccentlessTyping(t *testing.T) {
 	t.Parallel()
 	_, c := newPackedServer(t)
@@ -108,7 +107,7 @@ func productiveCardID(t *testing.T, c *client, noteID int64) int64 {
 		}
 	}
 	if spellID != 0 {
-		t.Skip("only a spell card was planned; tolerance does not apply there")
+		return spellID
 	}
 	t.Fatal("no productive card in the queue for this note")
 	return 0

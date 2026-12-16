@@ -329,6 +329,8 @@ export interface QueueItem {
   isNew: boolean
   /** New card, but another note of the same word was already answered: the badge says «new sentence» (ADR-099). Label only. */
   lemmaSeen?: boolean
+  /** New card of a word whose other exercise was already answered: not a new word (ADR-101). */
+  noteStarted?: boolean
   due: string
   /** The card's memory figures. Absent only from an older server. */
   memory?: Memory

@@ -243,8 +243,7 @@ func (r Review) BurySiblingsEnabled() bool {
 // different words — so an accepted accentless answer is never a silent pass:
 // it rates Hard, the diff shows exactly which mark was dropped, and the error
 // class still names the perception gap. What tolerance buys is that a learner
-// typing on a plain keyboard is not failed on hardware. The `spell` direction
-// is exempt: its whole purpose is the diacritics.
+// typing on a plain keyboard is not failed on hardware. `spell` is covered too (ADR-100).
 func (r Review) AccentToleranceEnabled() bool {
 	return r.AccentTolerance == nil || *r.AccentTolerance
 }

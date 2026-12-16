@@ -5,6 +5,15 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.13.0] — 2026-12-16 — Dictation accepts a missing accent; the daily new limit counts words
+
+### Fixed
+- **«Написание» (listening dictation) accepts an answer without diacritics** when «Принимать ответ без диакритики» is on (ADR-100, amends ADR-090). `varos` for `város` used to be marked wrong and restart the step because that direction was exempt; it now passes at Good with the missing mark underlined. The review verdict and the tutor's explanation agree.
+- **The daily new-word limit was spent by the second exercise of words you already learn.** The first listening card of a word started yesterday counted as «новое», took budget and pushed truly new words out (ADR-101, amends ADR-016/099).
+
+### Changed
+- **The new limit counts words, not cards.** Translation, sentence and listening are stages of one word: the next exercise of a started word costs no budget, comes after the new words, and carries no «новое» badge. «Новых» on the review start screen, Today and the pool counts include only words you have not answered yet. The session can be longer than that figure by those exercises (at most one per word per day).
+
 ## [1.12.1] — 2026-12-11 — One figure on the review screen; a known word is not added again from a text
 
 ### Changed

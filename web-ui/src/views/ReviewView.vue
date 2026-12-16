@@ -1399,7 +1399,7 @@ const ratingKeys = [
               {{ $t('review.aiWritten') }}
             </span>
             <span
-              v-if="store.current.isNew"
+              v-if="store.current.isNew && !store.current.noteStarted"
               class="inline-flex max-md:hidden h-8 items-center rounded-md border border-new/40 bg-new/10 px-1.5 text-[10px] tracking-wide whitespace-nowrap text-new uppercase md:px-2"
               :title="store.current.lemmaSeen ? $t('review.newSentenceHint') : undefined"
             >

@@ -486,7 +486,7 @@
       "accentTolerance": "Accept answers without diacritics",
       "accentKeys": "Show buttons for á é ő ű…",
       "accentKeysHint": "This device only. Answers count without diacritics too — the buttons are for writing exactly.",
-      "accentToleranceHint": "Type viszlat for viszlát and the answer counts like any correct one (rated Good), with the missing mark underlined: hat and hát are different words, and vowel length stays something to learn. The spelling direction is exempt — it exists precisely for the diacritics."
+      "accentToleranceHint": "Type viszlat for viszlát and the answer counts like any correct one (rated Good), with the missing mark underlined: hat and hát are different words, and vowel length stays something to learn."
     },
     "drill": {
       "title": "Grammar drills",

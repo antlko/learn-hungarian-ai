@@ -203,7 +203,8 @@ func (s *Store) fixedScopePair(userID int64, burySiblings bool, answered map[int
 		SELECT CASE WHEN n.source LIKE 'course:%' THEN 1 ELSE 0 END,
 		       COUNT(*), COUNT(DISTINCT c.note_id)
 		  FROM card c JOIN note n ON n.id = c.note_id
-		 WHERE n.user_id = ? AND c.suspended = 0 AND c.state = 0`+NotTrashed+NotVocab+`
+		 WHERE n.user_id = ? AND c.suspended = 0 AND c.state = 0
+		   AND NOT EXISTS (SELECT 1 FROM card s WHERE s.note_id = c.note_id AND s.reps > 0)`+NotTrashed+NotVocab+`
 		 GROUP BY 1`, userID)
 	if err != nil {
 		return Breakdown{}, Breakdown{}, fmt.Errorf("count new pool: %w", err)
@@ -257,7 +258,8 @@ func (s *Store) scopeBreakdown(userID int64, scope Scope, burySiblings bool, ans
 	err = s.db.QueryRow(`
 		SELECT COUNT(*), COUNT(DISTINCT c.note_id)
 		  FROM card c JOIN note n ON n.id = c.note_id
-		 WHERE n.user_id = ? AND c.suspended = 0 AND c.state = 0`+scope.filter(),
+		 WHERE n.user_id = ? AND c.suspended = 0 AND c.state = 0
+		   AND NOT EXISTS (SELECT 1 FROM card s WHERE s.note_id = c.note_id AND s.reps > 0)`+scope.filter(),
 		userID).Scan(&b.NewCards, &b.NewNotes)
 	if err != nil {
 		return Breakdown{}, fmt.Errorf("count new pool (%s): %w", scope, err)

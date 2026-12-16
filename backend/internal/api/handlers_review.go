@@ -402,9 +402,9 @@ func (s *Server) gradeTyped(d srs.Direction, expected string, req AnswerRequest)
 		// not an error, and Hard on a learning card would repeat the step
 		// forever), the reason is stored, the diff still underlines the missing
 		// accent, and the response says out loud that this was a tolerated
-		// pass, never a silent one. `spell` is exempt: that direction exists
-		// to train exactly the diacritics being forgiven.
-		if diff.AccentOnly() && d != srs.Spell &&
+		// pass, never a silent one. `spell` is NOT exempt (ADR-100): a dictation
+		// typed on a plain keyboard is the same case.
+		if diff.AccentOnly() &&
 			s.Config().Review.AccentToleranceEnabled() {
 			g.outcome.Correct = true
 			g.outcome.PartiallyCorrect = false

@@ -224,8 +224,7 @@ Accepts a typed answer that differs from the target only in diacritics — `visz
 `viszlát` — because a plain English keyboard cannot produce the marks. Never a silent pass:
 the answer rates **Hard** so it returns sooner, the diff underlines the dropped mark, the
 response carries `acceptedWithAccents: true`, and in the grammar drills the error class still
-files the miss as a perception problem (no drill). The `spell` review direction is exempt — it exists
-precisely to train the diacritics being forgiven. Both defaults follow the `*bool` pattern
+files the miss as a perception problem (no drill). The `spell` direction is covered too (ADR-100). Both defaults follow the `*bool` pattern
 (`burySiblings`): the zero value must not be confusable with "off".
 
 ## Rules that prevent real bugs
