@@ -5,6 +5,20 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.14.0] — 2026-12-16 — The streak counts 15 minutes; daily stars; reading and writing time
+
+### Changed
+- **A day counts for the streak at 15 minutes of work** (ADR-102, supersedes the «queue cleared» half of ADR-044). New setting «Минут для серии» (`review.streakMinutes`, default 15). The due queue no longer decides the streak. Past days are re-read by the new rule, so a day with 15+ minutes and a left-over queue now counts.
+- **Your daily goal (default 90 min) is the top of the day, not the price of the streak.**
+
+### Added
+- **Daily stars**: 1★ at 15 minutes (the day counts), 3★ at your daily goal, 2★ halfway between (53 min at the defaults). They show on the Today «Серия» card, in the streak popover and week cells, and on Progress with a total.
+- **Writing («Письмо») time now counts** toward the day's minutes (`POST /api/writing/time`, active minutes only).
+
+### Fixed
+- **Reading and writing count while the text is open** and the tab is visible: the idle window is 5 minutes instead of 1, and a report is still capped at 60 s.
+- **Review no longer starts speaking the next round on its own** after a set finishes: the queue refreshing under the summary used to trigger autoplay.
+
 ## [1.13.1] — 2026-12-16 — No «новое» on the next exercise of a word you already learn
 
 ### Fixed

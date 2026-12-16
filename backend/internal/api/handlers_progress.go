@@ -73,6 +73,7 @@ type OverviewResponse struct {
 	Queue          srs.Breakdown      `json:"queue"`
 	DueNow         int                `json:"dueNow"`
 	DailyMinutes   int                `json:"dailyMinutes"`
+	StreakMinutes  int                `json:"streakMinutes"`
 	ListeningHours float64            `json:"listeningHours"`
 	Checkpoints    []stats.Checkpoint `json:"checkpoints"`
 	// NextCheckpoint is the first spec with no passing verdict yet, with live
@@ -125,6 +126,7 @@ func (s *Server) handleOverview(c fiber.Ctx) error {
 
 	var out OverviewResponse
 	out.DailyMinutes = cfg.Review.DailyMinutes
+	out.StreakMinutes = cfg.Review.StreakMinutes
 	out.ExamDate = cfg.Curriculum.ExamDate
 	if out.Practice, err = srs.NewStore(s.db.DB).Practice(u.ID, now); err != nil {
 		return err
@@ -184,6 +186,7 @@ func (s *Server) handleOverview(c fiber.Ctx) error {
 	// The STREAK is always computed over the full 400 rows below, never over
 	// this window: a learner looking at 30 days must not see their streak
 	// truncated to 30 by the act of looking.
+	stats.ApplyStars(days, cfg.Review.StreakMinutes, cfg.Review.DailyMinutes)
 	out.Days = days
 	if n := dayWindow(c.Query("days")); len(out.Days) > n {
 		out.Days = out.Days[:n]
@@ -191,7 +194,10 @@ func (s *Server) handleOverview(c fiber.Ctx) error {
 	if out.Days == nil {
 		out.Days = []stats.Day{}
 	}
-	out.Streak = stats.ComputeStreak(days, today, cfg.Review.DailyMinutes)
+	out.Streak = stats.ComputeStreak(days, today, cfg.Review.StreakMinutes, cfg.Review.DailyMinutes)
+	if out.Streak.StarsTotal, err = st.StarsTotal(u.ID, cfg.Review.StreakMinutes, cfg.Review.DailyMinutes); err != nil {
+		return err
+	}
 	for _, d := range days {
 		if d.Day == today {
 			out.Today = d
@@ -234,7 +240,7 @@ func (s *Server) handleOverview(c fiber.Ctx) error {
 		if latest[spec.Code] == "passed" {
 			continue
 		}
-		ev, err := st.EvidenceFor(u.ID, spec, days, today, cfg.Review.DailyMinutes,
+		ev, err := st.EvidenceFor(u.ID, spec, days, today, cfg.Review.StreakMinutes,
 			out.ListeningHours)
 		if err != nil {
 			return err
@@ -280,7 +286,7 @@ func (s *Server) handleCheckpoint(c fiber.Ctx) error {
 	if err != nil {
 		return err
 	}
-	ev, err := st.EvidenceFor(u.ID, spec, days, localDay(time.Now()), cfg.Review.DailyMinutes,
+	ev, err := st.EvidenceFor(u.ID, spec, days, localDay(time.Now()), cfg.Review.StreakMinutes,
 		s.listeningHours(u.ID))
 	if err != nil {
 		return err

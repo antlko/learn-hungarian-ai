@@ -7,6 +7,8 @@ import LevelChip from './LevelChip.vue'
 import BrandMark from '@/components/brand/BrandMark.vue'
 import StreakBar from '@/components/common/StreakBar.vue'
 import { APP_NAME } from '@/lib/brand'
+import StarRow from '@/components/common/StarRow.vue'
+import { starThresholds } from '@/lib/stars'
 import { useDeckStore } from '@/stores/deck'
 
 const route = useRoute()
@@ -19,7 +21,8 @@ const deck = useDeckStore()
  */
 const streakOpen = ref(false)
 const minutesToday = computed(() => Math.round(deck.todayActiveMs / 60000))
-const minutesMet = computed(() => minutesToday.value >= deck.dailyMinutes)
+const minutesMet = computed(() => minutesToday.value >= deck.streakMinutes)
+const thresholds = computed(() => starThresholds(deck.streakMinutes, deck.dailyMinutes))
 
 function closeStreak(e: MouseEvent) {
   const t = e.target as HTMLElement | null
@@ -96,7 +99,7 @@ const titleKey = computed(() => TITLE_KEYS[String(route.name ?? '')] ?? '')
       <!--
         The streak, openable. A bare number could not say what a day requires,
         why today has not counted yet, or how the week went — so it now says
-        all three, from the same rule the server applies (stats.Day.Met).
+        all three, from the same rule the server applies (stats.Day.Met, ADR-102).
       -->
       <div v-if="deck.loaded && deck.streak > 0" class="relative" :class="route.name === 'today' && 'lg:hidden'" data-streak>
         <button
@@ -126,28 +129,27 @@ const titleKey = computed(() => TITLE_KEYS[String(route.name ?? '')] ?? '')
             </span>
           </p>
 
-          <StreakBar :days="deck.days" :daily-minutes="deck.dailyMinutes" />
+          <StreakBar :days="deck.days" :streak-minutes="deck.streakMinutes" />
 
-          <!-- The rule, and today measured against both of its halves. They
-               fail independently, and "not met" without saying which half is
-               what made this opaque. -->
           <div class="flex flex-col gap-1 border-t border-border-subtle pt-2">
-            <p class="text-muted-foreground">{{ $t('today.streak.rule') }}</p>
-            <p class="flex items-center justify-between gap-2">
-              <span>{{ $t('today.streak.queue') }}</span>
-              <span :class="deck.todayDueLeft === 0 ? 'text-known' : 'text-learning'">
-                {{
-                  deck.todayDueLeft === 0
-                    ? $t('today.streak.queueDone')
-                    : $t('today.streak.queueLeft', { n: deck.todayDueLeft })
-                }}
-              </span>
+            <p class="text-muted-foreground">
+              {{ $t('today.streak.rule', { n: deck.streakMinutes }) }}
             </p>
             <p class="flex items-center justify-between gap-2">
               <span>{{ $t('today.streak.minutes') }}</span>
               <span :class="minutesMet ? 'text-known' : 'text-learning'">
-                {{ $t('today.streak.minutesOf', { done: minutesToday, goal: deck.dailyMinutes }) }}
+                {{ $t('today.streak.minutesOf', { done: minutesToday, goal: deck.streakMinutes }) }}
               </span>
+            </p>
+            <p class="flex items-center justify-between gap-2">
+              <span>{{ $t('today.stars.title') }}</span>
+              <span class="flex items-center gap-1.5">
+                <StarRow :n="deck.starsToday" />
+                <span class="tabular-nums">{{ $t('today.stars.of', { n: deck.starsToday }) }}</span>
+              </span>
+            </p>
+            <p class="text-muted-foreground tabular-nums">
+              {{ $t('today.stars.thresholds', { a: thresholds[0], b: thresholds[1], c: thresholds[2] }) }}
             </p>
           </div>
 

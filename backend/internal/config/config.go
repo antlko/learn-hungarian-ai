@@ -33,7 +33,10 @@ const (
 	MaxDesiredRetention     = 0.95
 	DefaultNewPerDay        = 20
 	DefaultDailyMinutes     = 90
-	DefaultGoal             = GoalConversation
+	// DefaultStreakMinutes is what makes a day count for the streak (ADR-102);
+	// dailyMinutes is the goal that earns stars.
+	DefaultStreakMinutes = 15
+	DefaultGoal          = GoalConversation
 
 	// Free practice session sizes (ADR-019/ADR-024). Finite on purpose: an
 	// endless stream has no moment of having finished. The bounds clamp the
@@ -212,6 +215,7 @@ type Review struct {
 	NewPerDay        int                  `yaml:"newPerDay"`
 	MaxReviewsPerDay int                  `yaml:"maxReviewsPerDay"` // 0 = unlimited
 	DailyMinutes     int                  `yaml:"dailyMinutes"`
+	StreakMinutes    int                  `yaml:"streakMinutes"`
 	Goal             string               `yaml:"goal"`
 	Directions       map[string]Direction `yaml:"directions"`
 	// BurySiblings is a pointer because its default is TRUE.
@@ -364,6 +368,9 @@ func (c *Config) normalize() {
 	if c.Review.DailyMinutes == 0 {
 		c.Review.DailyMinutes = DefaultDailyMinutes
 	}
+	if c.Review.StreakMinutes == 0 {
+		c.Review.StreakMinutes = DefaultStreakMinutes
+	}
 	if c.Review.Goal == "" {
 		c.Review.Goal = DefaultGoal
 	}
@@ -507,6 +514,9 @@ func (c *Config) Validate() (clamped []ErrClamped, err error) {
 	}
 	if c.Review.DailyMinutes <= 0 {
 		return nil, errors.New("review.dailyMinutes must be > 0")
+	}
+	if c.Review.StreakMinutes <= 0 {
+		return nil, errors.New("review.streakMinutes must be > 0")
 	}
 	for name := range c.Review.Directions {
 		switch name {

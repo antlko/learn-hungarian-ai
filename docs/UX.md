@@ -300,8 +300,7 @@ the staggered `card-in`: **«К повторению»** (mist; due now, counted
 «Повторить» to `/review/session`; with nothing due and nothing new it shows the thermal-dome
 illustration and «На сегодня всё» instead — rest, not a reward); **«В колоде»** (sage; total and
 four chips from `GET /api/stats/deck`: новое · учу · повторяю = young + relearning · закреплено =
-mature + known; hidden until the endpoint answers); **«Серия»** (cream; the unchanged
-obligations-met streak and today's minutes «12 из 90 мин» on a thin bar); **«Уровень»** (blush;
+mature + known; hidden until the endpoint answers); **«Серия»** (cream; the streak — a day counts from `streakMinutes`, 15 — today's minutes «12 из 90 мин» on a thin bar toward the daily goal with a tick at the streak minutes, the line «Серия: от 15 мин», today's stars as three outline/filled `Star` icons with «звёзд: N из 3» and «звёзды при 15 · 53 · 90 мин»; ADR-102); **«Уровень»** (blush;
 «A1.1», «≈N% слов текста» and an `InfoTip` with the method sentence; text on blush is ink); and a
 white **«Минуты по дням»** `MiniBars` for the last 7 days (text labels, no goal line).
 
@@ -672,7 +671,7 @@ the one screen where an identical-looking card means two different things, and i
 difference from a due date that never moves is not something to ask of a learner. Practice
 volume and accuracy get their own line on Прогресс, under the lemma curve and never folded into
 the review count, with the same caveat repeated. Minutes count toward the daily target because
-they are real work; the streak still needs the real queue cleared.
+they are real work; they count toward the streak minutes too (ADR-102).
 [ADR-019](../.claude/DECISIONS.md#adr-019).
 
 **Burial lasts the DAY, not the page load.** Answering one direction of a word takes that word's
@@ -1687,8 +1686,7 @@ element is keyboard-operable. Section order:
 3. **Activity calendar** (`ActivityCalendar`). Week columns, last 26 weeks, shade = minutes
    against the learner's own daily target in four steps with a legend — not points, no streak
    art. A cell's accessible name carries its minutes; selecting a day shows minutes by loop
-   (cards and exercises / reading / listening) and, if the obligation failed, WHICH half
-   (queue or minutes). Arrow keys move by day and week (roving tabindex); a table alternative
+   (cards and exercises / reading / listening) and whether the day counts for the streak (minutes ≥ streak minutes) with its stars (ADR-102); above the grid, «Всего звёзд: N». Arrow keys move by day and week (roving tabindex); a table alternative
    lists the last 60 recorded days. No due forecast and no raw card count: the screen speaks only
    `srs.Breakdowns` vocabulary.
 4. **Grammar** — the locative grid (cells are buttons named by the feature label, never the raw
@@ -1884,8 +1882,8 @@ see the comment in `assets/tailwind.css`, which carries the validator command.
 could not tell what a day required, why today had not counted, or how the week had gone.
 
 It opens on: the week Mon→Sun as seven cells (filled where the day counted, ringed on today,
-empty for days that have not happened); the count; and **both halves of today's obligation,
-separately** — «Очередь: осталось 21» / «Минуты: 1 из 90».
+empty for days that have not happened); the count; and **today's minutes and stars,
+separately** — now (ADR-102) the rule «День засчитывается, когда вы позанимались 15 мин», «Минуты: 1 из 15», today's stars and the thresholds «звёзды при 15 · 53 · 90 мин». The queue is no longer part of the rule. Week cells show the day's stars as «2★» text under the cell.
 
 **No freeze and no repair.** Duolingo's week strip is a legible display of a rule and is worth
 borrowing; its freeze is a purchasable forgiveness item, which is the point economy
@@ -2324,7 +2322,7 @@ takes pointers, and focus is never stolen), it self-dismisses, it announces itse
 `role="status"` / `aria-live="polite"` rather than interrupting, and it honours both the
 reduced-motion rule and the sound setting. One milestone at a time — a second replaces the
 first rather than queueing, because a stream of celebrations is what makes each one cheap. The
-streak is not celebrated here: it lives on Today, quietly, counting obligations met.
+streak is not celebrated here: it lives on Today, quietly, counting minutes worked.
 
 ### 14.6 Elevation
 

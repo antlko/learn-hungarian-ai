@@ -2,7 +2,7 @@
 import InfoTip from '@/components/common/InfoTip.vue'
 import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ChevronRight, Circle, CircleCheck, CircleX } from '@lucide/vue'
+import { Star, ChevronRight, Circle, CircleCheck, CircleX } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -381,7 +381,11 @@ function cpState(status: 'passed' | 'failed') {
           <CardTitle class="text-base">{{ $t('progress.chart.title') }}</CardTitle>
         </CardHeader>
         <CardContent class="pb-6">
-          <ActivityCalendar :days="overview.days" :daily-minutes="overview.dailyMinutes" />
+          <p class="mb-2 flex items-center gap-1.5 text-sm tabular-nums">
+            <Star class="size-4 fill-current" aria-hidden="true" />
+            {{ $t('progress.stars.total', { n: overview.streak.starsTotal }) }}
+          </p>
+          <ActivityCalendar :days="overview.days" :daily-minutes="overview.dailyMinutes" :streak-minutes="overview.streakMinutes" />
         </CardContent>
       </Card>
 

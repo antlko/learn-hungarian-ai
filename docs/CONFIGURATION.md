@@ -48,7 +48,8 @@ review:
                             # answers already given today are subtracted, so a reload
                             # cannot hand out another full batch. Learning/relearning
                             # steps in flight are never trimmed. [ADR-021]
-  dailyMinutes: 90          # feeds the governor's sustainability check
+  dailyMinutes: 90          # the daily GOAL: feeds the governor's sustainability check; 3 stars at this many minutes [ADR-102]
+  streakMinutes: 15         # active minutes that make a day count for the streak; 1 star [ADR-102]
   goal: conversation        # reading | conversation | exam — weights card directions [R12]
   directions:               # per-direction enable + weight
     recognize: {enabled: true,  weight: 1.0}

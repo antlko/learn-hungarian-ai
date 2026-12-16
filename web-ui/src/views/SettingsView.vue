@@ -377,6 +377,13 @@ function previewVoice() {
                 min="5"
               />
             </div>
+            <div class="flex flex-col gap-1.5">
+              <Label for="streakMinutes" class="flex items-center gap-0.5">
+                {{ $t('settings.review.streakMinutes') }}
+                <InfoTip>{{ $t('settings.review.streakMinutesHint') }}</InfoTip>
+              </Label>
+              <Input id="streakMinutes" v-model.number="s.review.streakMinutes" type="number" min="1" />
+            </div>
           </div>
 
           <!-- The plain-keyboard escape hatch, with its cost stated. -->

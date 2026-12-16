@@ -304,17 +304,16 @@ whole file. Each rule is here because breaking it caused a real bug.
   steps once elapsed), `dueLaterToday`+`nextDueAt` name the steps that return today, and
   `buriedToday` is where hidden-but-due cards are counted instead of inside a bigger number.
   Do not reintroduce a raw card count on any screen — «26 к повторению» over a 10-item session
-  is exactly how this app confused its first learner. The streak needs `dueNow == 0`, not the
-  later-today steps: a 10-minute step at 23:55 must not break a day.
+  is exactly how this app confused its first learner. (`due_left` is still recorded; since ADR-102 the streak no longer needs it.)
 - **Hours and streaks accumulate; they are never claimed.** Listening AND reading progress are
-  clamped to 60 s per report (`maxReportSeconds`, shared); the streak counts obligations met
-  (queue cleared + stated minutes), and Loop 4's attestation is recorded but deliberately
+  clamped to 60 s per report (`maxReportSeconds`, shared); the streak counts a day at `review.streakMinutes` of
+  reported active time (default 15; the queue no longer matters — [ADR-102](../.claude/DECISIONS.md#adr-102)), and Loop 4's attestation is recorded but deliberately
   ignored by it. [R14] **Reading reports time too** — it was the one loop that reported nothing,
   so an hour with a text left the day unmet ([ADR-044](../.claude/DECISIONS.md#adr-044)). A second
   counts only while the tab is VISIBLE and the learner interacted recently
   (`composables/useActiveTime.ts`); the server's clamp means the client does not have to be
-  trusted. The streak's definition is unchanged — what changed is that the minutes now include
-  work that was always work. `daily_log.read_s` sits beside `listen_s` so the chart can say
+  trusted. Since ADR-102 the streak is minutes only, and
+  writing time counts too (`POST /api/writing/time`); stars (1/2/3 at streak minutes / midpoint / daily goal) are a derived display. `daily_log.read_s` sits beside `listen_s` so the chart can say
   where an hour went, and where a day failed the UI names WHICH half failed: they fail
   independently, and «не выполнена» on a day whose queue was clear pointed at the wrong thing.
 - **A pack is always present — never write a "no pack" dead end again.** The binary embeds a

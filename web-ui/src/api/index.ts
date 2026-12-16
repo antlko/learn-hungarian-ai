@@ -470,6 +470,9 @@ export const api = {
    */
   readingProgress: (seconds: number) =>
     http.post<{ seconds: number; activeMs: number }>('/api/reading/progress', { seconds }),
+  /** Time with a piece of «Письмо» open; credited to the day's minutes only (ADR-102). */
+  writingTime: (seconds: number) =>
+    http.post<{ seconds: number; activeMs: number }>('/api/writing/time', { seconds }),
 
   /**
    * Whether a model can write a dictionary entry, and which one. Asked BEFORE

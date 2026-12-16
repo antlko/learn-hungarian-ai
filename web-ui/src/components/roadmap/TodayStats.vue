@@ -8,6 +8,8 @@ import InfoTip from '@/components/common/InfoTip.vue'
 import { Illustration } from '@/components/art'
 import StatCard from '@/components/visual/StatCard.vue'
 import MiniBars from '@/components/visual/MiniBars.vue'
+import StarRow from '@/components/common/StarRow.vue'
+import { starThresholds } from '@/lib/stars'
 import { cn } from '@/lib/utils'
 import { useUiStore } from '@/stores/ui'
 import type { DeckStages, LevelEstimate, Overview } from '@/types'
@@ -18,7 +20,7 @@ import type { DeckStages, LevelEstimate, Overview } from '@/types'
  * the right column, rendered only from `lg` by TodayView (a phone shows no strip). Every card enters with the staggered `card-in`.
  *
  * Text on the blush tint is ink, never the accent or warn colours (they fail 4.5
- * on it). The streak is the app's obligations-met streak, unchanged.
+ * on it). The streak counts a day at the streak minutes (ADR-102); stars mark 1/2/3 thresholds up to the daily goal.
  */
 const props = defineProps<{
   overview: Overview | null
@@ -51,6 +53,13 @@ const minutesGoal = computed(() => props.overview?.dailyMinutes ?? 0)
 const minutesPct = computed(() =>
   minutesGoal.value > 0 ? Math.min(100, Math.round((minutesDone.value / minutesGoal.value) * 100)) : 0,
 )
+
+const streakMinutes = computed(() => props.overview?.streakMinutes ?? 0)
+const thresholds = computed(() => starThresholds(streakMinutes.value, minutesGoal.value))
+const streakPct = computed(() =>
+  minutesGoal.value > 0 ? Math.min(100, (thresholds.value[0] / minutesGoal.value) * 100) : 0,
+)
+const starsToday = computed(() => props.overview?.streak.starsToday ?? 0)
 
 const levelPct = computed(() => Math.round((props.level?.coverage ?? 0) * 100))
 
@@ -128,9 +137,21 @@ const bars = computed(() => {
       <p class="text-xs tabular-nums text-foreground">
         {{ $t('today.stats.minutes', { done: minutesDone, goal: minutesGoal }) }}
       </p>
-      <div class="h-1.5 w-full overflow-hidden rounded-full bg-card/80" aria-hidden="true">
+      <div class="relative h-1.5 w-full overflow-hidden rounded-full bg-card/80" aria-hidden="true">
         <div class="h-full rounded-full bg-primary" :style="{ width: `${minutesPct}%` }" />
+        <!-- the streak threshold: a tick on the bar toward the goal -->
+        <div class="absolute inset-y-0 w-0.5 bg-foreground" :style="{ left: `${streakPct}%` }" />
       </div>
+      <p class="text-xs tabular-nums text-foreground">
+        {{ $t('today.stats.streakFrom', { n: streakMinutes }) }}
+      </p>
+      <p class="flex items-center gap-1.5 text-xs tabular-nums text-foreground">
+        <StarRow :n="starsToday" />
+        {{ $t('today.stars.of', { n: starsToday }) }}
+      </p>
+      <p class="text-[11px] tabular-nums text-muted-foreground">
+        {{ $t('today.stars.thresholds', { a: thresholds[0], b: thresholds[1], c: thresholds[2] }) }}
+      </p>
     </StatCard>
 
     <!-- (d) level -->

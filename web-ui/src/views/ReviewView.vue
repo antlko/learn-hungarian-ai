@@ -817,6 +817,10 @@ watch(
   () => store.current?.cardId,
   () => {
     void focusAnswer()
+    // Not on the done screen or between sets: the queue refreshing under a
+    // summary changes `current`, and the next round must not start sounding
+    // before the learner has opened it.
+    if (store.done || store.betweenSets) return
     if (isAudioDirection.value && store.current) speech.speak(audioWord.value, audioRate.value)
   },
 )

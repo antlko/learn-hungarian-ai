@@ -15,13 +15,11 @@ import type { DailyLedger } from '@/types'
  * point economy, and an economy is precisely what [R14] and [R16 §3] rule out.
  * A missed day is a missed day; the strip says so and the app moves on.
  *
- * The rule, stated once and applied everywhere (stats.Day.Met):
+ * The rule, stated once and applied everywhere (stats.Day.Met, ADR-102):
  *
- *     the day counts ⟺ the queue was cleared AND the stated minutes were met
+ *     the day counts ⟺ active minutes >= the streak minutes
  *
- * Both halves are shown separately for today, because they fail independently
- * and "not met" without saying which half is the thing that made this
- * confusing in the first place.
+ * A day with stars shows them as small text under the cell.
  */
 /**
  * `withDefaults`, not a bare optional: Vue casts an ABSENT Boolean prop to
@@ -33,7 +31,7 @@ const props = withDefaults(
   defineProps<{
     /** The ledger, newest first, straight from `/api/stats/overview`. */
     days: DailyLedger[]
-    dailyMinutes: number
+    streakMinutes: number
     /** Monday-first, matching most of Europe including Hungary. */
     weekStartsMonday?: boolean
   }>(),
@@ -64,10 +62,11 @@ const week = computed(() => {
     date.setDate(now.getDate() - offset + i)
     const k = key(date)
     const row = byDay.get(k)
-    const met = !!row && row.dueLeft === 0 && row.activeMs >= props.dailyMinutes * 60000
+    const met = !!row && row.activeMs >= props.streakMinutes * 60000
     return {
       key: k,
       met,
+      stars: row?.stars ?? 0,
       today: k === todayKey,
       // A day in the future has not been missed — it has not happened. Drawn
       // as neither met nor failed, because an empty Friday on Tuesday is not
@@ -100,8 +99,13 @@ const week = computed(() => {
               : d.future
                 ? $t('today.streak.future')
                 : $t('progress.chart.unmet')
-          }`"
+          }${d.stars ? ' · ' + $t('today.stars.of', { n: d.stars }) : ''}`"
       />
+      <span
+        class="text-[9px] leading-none tabular-nums text-muted-foreground"
+        :class="!d.stars && 'invisible'"
+        :aria-label="$t('today.stars.of', { n: d.stars })"
+      >{{ d.stars }}★</span>
     </div>
   </div>
 </template>

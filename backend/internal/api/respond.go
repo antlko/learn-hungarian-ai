@@ -75,6 +75,7 @@ func settingsDTO(c config.Config, secrets map[string]bool) SettingsDTO {
 			NewPerDay:        c.Review.NewPerDay,
 			MaxReviewsPerDay: c.Review.MaxReviewsPerDay,
 			DailyMinutes:     c.Review.DailyMinutes,
+			StreakMinutes:    c.Review.StreakMinutes,
 			Goal:             c.Review.Goal,
 			Directions:       dirs,
 			BurySiblings:     c.Review.BurySiblingsEnabled(),

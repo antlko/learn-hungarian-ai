@@ -94,6 +94,7 @@ func (s *Server) handleUpdateSettings(c fiber.Ctx) error {
 			cfg.Review.NewPerDay = v.NewPerDay
 			cfg.Review.MaxReviewsPerDay = v.MaxReviewsPerDay
 			cfg.Review.DailyMinutes = v.DailyMinutes
+			cfg.Review.StreakMinutes = v.StreakMinutes
 			cfg.Review.Goal = v.Goal
 			b := v.BurySiblings
 			cfg.Review.BurySiblings = &b

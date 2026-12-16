@@ -96,6 +96,7 @@ type ReviewDTO struct {
 	NewPerDay        int                     `json:"newPerDay"`
 	MaxReviewsPerDay int                     `json:"maxReviewsPerDay"`
 	DailyMinutes     int                     `json:"dailyMinutes"`
+	StreakMinutes    int                     `json:"streakMinutes"`
 	Goal             string                  `json:"goal"`
 	Directions       map[string]DirectionDTO `json:"directions"`
 	BurySiblings     bool                    `json:"burySiblings"`

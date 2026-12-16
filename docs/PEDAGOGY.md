@@ -50,7 +50,7 @@ Building the app is not studying. The app should say so, and it does.
 | Errors generate targeted drills | `internal/drill/from_error.go` | [R9](../.claude/research/09-corrective-feedback.md) |
 | Voice-first roleplay *(v1.1, not yet built)* | `internal/speech`, `prompts/roleplay-system.md` | [R10](../.claude/research/10-llm-tutors.md) |
 | Corpus attestation guardrail *(v1.1; the pack ships the `ngram` index already)* | `internal/corpus/attest.go` | [R10](../.claude/research/10-llm-tutors.md) |
-| Streak = obligations met, not activity | `internal/stats/streak.go` `Day.Met` | [R14](../.claude/research/14-motivation.md) |
+| Streak = real minutes (15+), not opening the app; stars at 15/53/90 (ADR-102) | `internal/stats/streak.go` `Day.Met` | [R14](../.claude/research/14-motivation.md) |
 | Loop 4 attestation ignored by the streak | `daily_log.human`, `ComputeStreak` | [R14](../.claude/research/14-motivation.md), [R16](../.claude/research/16-debunked.md) |
 | Checkpoints: measured vs self-attested criteria labelled apart | `internal/stats/checkpoint.go`, `ProgressView.vue` | [R14](../.claude/research/14-motivation.md) |
 | Failed checkpoint locks levels; diagnostic = the three failure modes | `stats.BlockedLevels`, `stats.Diagnose` | [R14](../.claude/research/14-motivation.md) |

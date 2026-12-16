@@ -85,3 +85,38 @@ func (s *Server) handleReadingProgress(c fiber.Ctx) error {
 	}
 	return c.JSON(ReadingProgressResponse{Seconds: req.Seconds, ActiveMs: activeMs})
 }
+
+// handleWritingTime is POST /api/writing/time: seconds with a piece of writing
+// open, credited to the day's active minutes and nothing else (no read_s, no
+// due_left — the same RecordPractice upsert free practice uses). Same 60 s
+// clamp per report as reading. ADR-102.
+func (s *Server) handleWritingTime(c fiber.Ctx) error {
+	u, err := mustUser(c)
+	if err != nil {
+		return err
+	}
+	var req ReadingProgressRequest
+	if err := decode(c, &req); err != nil {
+		return err
+	}
+	if req.Seconds < 0 {
+		req.Seconds = 0
+	}
+	if req.Seconds > maxReportSeconds {
+		req.Seconds = maxReportSeconds
+	}
+	if req.Seconds == 0 {
+		return c.JSON(ReadingProgressResponse{})
+	}
+	day := localDay(time.Now())
+	if err := stats.NewStore(s.db.DB).RecordPractice(u.ID, day, int64(req.Seconds*1000)); err != nil {
+		return err
+	}
+	var activeMs int64
+	if err := s.db.QueryRow(
+		`SELECT active_ms FROM daily_log WHERE user_id = ? AND day = ?`, u.ID, day,
+	).Scan(&activeMs); err != nil {
+		activeMs = 0
+	}
+	return c.JSON(ReadingProgressResponse{Seconds: req.Seconds, ActiveMs: activeMs})
+}

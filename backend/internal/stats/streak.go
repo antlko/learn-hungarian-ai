@@ -10,15 +10,23 @@ import (
 	"tanulom/internal/db"
 )
 
-// The streak. [R14] — .claude/research/14-motivation.md:
+// The streak. [R14] — .claude/research/14-motivation.md, as amended by ADR-102:
 //
-//	"A day counts when the learner clears their due reviews and meets their
-//	 stated minutes — not when they tap something. A streak you can keep by
-//	 opening the app for 30 seconds is a streak that measures nothing."
+//	"A streak you can keep by opening the app for 30 seconds is a streak that
+//	 measures nothing."
 //
-// Implementation follows from that sentence. daily_log rows are written as the
-// learner works (see Record); DayMet applies the two obligations; the streak
-// walks backwards until a day fails. A day with no row breaks the streak.
+// ADR-102 keeps that sentence and drops the other half of the old rule. A day
+// counts when the learner worked for the stated streak minutes (default 15) —
+// real, reported active time from any loop — whether or not the review queue
+// was emptied. The queue is a backlog, not a daily obligation. daily_log rows
+// are written as the learner works (see Record); Met applies the rule; the
+// streak walks backwards until a day fails. A day with no row breaks the streak.
+//
+// Stars are a separate, quieter measure: 1 at the streak minutes, 3 at the
+// daily GOAL (review.dailyMinutes), 2 at the midpoint. They never touch the streak.
+
+// MaxStars is the most a day can earn: 3, at the daily goal.
+const MaxStars = 3
 
 // Day is one day's ledger.
 type Day struct {
@@ -34,11 +42,47 @@ type Day struct {
 	ActiveMs int64   `json:"activeMs"`
 	DueLeft  int     `json:"dueLeft"`
 	Human    bool    `json:"human"`
+	// Stars is 0..3, derived from ActiveMs against the daily goal; filled by
+	// ApplyStars, not stored.
+	Stars int `json:"stars"`
 }
 
-// Met applies the obligation rule at a given daily-minutes target.
-func (d Day) Met(dailyMinutes int) bool {
-	return d.DueLeft == 0 && d.ActiveMs >= int64(dailyMinutes)*60*1000
+// Met applies the streak rule at a given streak-minutes threshold (ADR-102).
+func (d Day) Met(streakMinutes int) bool {
+	return d.ActiveMs >= int64(streakMinutes)*60*1000
+}
+
+// StarThresholds are the minutes for 1, 2 and 3 stars: the streak minutes, the
+// midpoint rounded up, and the daily goal. If the streak minutes are not below
+// the goal the thresholds collapse onto the goal (non-decreasing, 3 stars at
+// the goal).
+func StarThresholds(streakMinutes, goalMinutes int) [3]int {
+	t1 := streakMinutes
+	if t1 > goalMinutes {
+		t1 = goalMinutes
+	}
+	return [3]int{t1, (t1 + goalMinutes + 1) / 2, goalMinutes}
+}
+
+// StarsFor is how many star thresholds the day's active time reached (0..3).
+func StarsFor(activeMs int64, streakMinutes, goalMinutes int) int {
+	if goalMinutes <= 0 {
+		return 0
+	}
+	n := 0
+	for _, m := range StarThresholds(streakMinutes, goalMinutes) {
+		if m > 0 && activeMs >= int64(m)*60*1000 {
+			n++
+		}
+	}
+	return n
+}
+
+// ApplyStars fills Day.Stars for every row.
+func ApplyStars(days []Day, streakMinutes, goalMinutes int) {
+	for i := range days {
+		days[i].Stars = StarsFor(days[i].ActiveMs, streakMinutes, goalMinutes)
+	}
 }
 
 type Store struct{ db *sql.DB }
@@ -71,7 +115,7 @@ func (s *Store) Record(userID int64, day string, kind string, durationMs int64, 
 }
 
 // RecordListening folds heard seconds into today's row. Listening time counts
-// toward the minutes obligation: it is real work.
+// toward the streak minutes: it is real work.
 func (s *Store) RecordListening(userID int64, day string, seconds float64) error {
 	_, err := s.db.Exec(`
 		INSERT INTO daily_log (user_id, day, listen_s, active_ms, updated_at)
@@ -145,6 +189,24 @@ func (s *Store) Days(userID int64, limit int) ([]Day, error) {
 	return out, rows.Err()
 }
 
+// StarsTotal sums stars over the whole ledger, not just the recent window.
+func (s *Store) StarsTotal(userID int64, streakMinutes, goalMinutes int) (int, error) {
+	rows, err := s.db.Query(`SELECT active_ms FROM daily_log WHERE user_id = ?`, userID)
+	if err != nil {
+		return 0, fmt.Errorf("stars total: %w", err)
+	}
+	defer rows.Close()
+	n := 0
+	for rows.Next() {
+		var ms int64
+		if err := rows.Scan(&ms); err != nil {
+			return 0, err
+		}
+		n += StarsFor(ms, streakMinutes, goalMinutes)
+	}
+	return n, rows.Err()
+}
+
 // ListeningHours is the learner's accumulated listening volume — the figure
 // that unlocks the word-order topics. [R15]
 //
@@ -168,17 +230,25 @@ type Streak struct {
 	// allowed to be in progress without breaking the run.
 	Current int `json:"current"`
 	Best    int `json:"best"`
-	// TodayMet reports whether today's obligations are already met.
+	// TodayMet reports whether today already counts for the streak.
 	TodayMet bool `json:"todayMet"`
+	// StarsToday is today's stars (0..3); StarsTotal the sum over every day ever
+	// (Store.StarsTotal, not just the 400 rows the streak walks).
+	StarsToday int `json:"starsToday"`
+	StarsTotal int `json:"starsTotal"`
 }
 
 // ComputeStreak walks the ledger. `today` is the user-local YYYY-MM-DD.
-func ComputeStreak(days []Day, today string, dailyMinutes int) Streak {
+func ComputeStreak(days []Day, today string, streakMinutes, goalMinutes int) Streak {
 	met := map[string]bool{}
+	todayStars := 0
 	for _, d := range days {
-		met[d.Day] = d.Met(dailyMinutes)
+		met[d.Day] = d.Met(streakMinutes)
+		if d.Day == today {
+			todayStars = StarsFor(d.ActiveMs, streakMinutes, goalMinutes)
+		}
 	}
-	st := Streak{TodayMet: met[today]}
+	st := Streak{TodayMet: met[today], StarsToday: todayStars}
 
 	// Current: walk back from today (or yesterday, if today is not yet met —
 	// an in-progress day must not read as a broken streak at 9 in the morning).
@@ -200,7 +270,7 @@ func ComputeStreak(days []Day, today string, dailyMinutes int) Streak {
 	var prev time.Time
 	for i := len(days) - 1; i >= 0; i-- { // oldest first
 		d := days[i]
-		if !d.Met(dailyMinutes) {
+		if !d.Met(streakMinutes) {
 			run = 0
 			continue
 		}

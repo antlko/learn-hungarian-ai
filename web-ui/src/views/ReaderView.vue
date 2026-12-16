@@ -574,6 +574,8 @@ function onKey(e: KeyboardEvent) {
  */
 useActiveTime({
   report: (seconds) => api.readingProgress(seconds),
+  // Time counts while the text is open and the tab visible (ADR-102): a long idle window.
+  idleAfterMs: 300_000,
   enabled: () => !loading.value && !error.value && !!detail.value,
   // Playback is credited as listening time below; the same seconds are not reading.
   paused: () => tts.status === 'playing' || recPlaying.value,

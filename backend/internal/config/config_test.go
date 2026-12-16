@@ -38,6 +38,9 @@ func TestNormalizeFillsOnlyZeroFields(t *testing.T) {
 	if c.Drill.GateThreshold != 0.65 {
 		t.Errorf("gateThreshold overwritten: got %v, want 0.65", c.Drill.GateThreshold)
 	}
+	if c.Review.StreakMinutes != DefaultStreakMinutes {
+		t.Errorf("unset field not filled: streakMinutes = %d", c.Review.StreakMinutes)
+	}
 	if c.Review.DailyMinutes != DefaultDailyMinutes {
 		t.Errorf("unset field not filled: dailyMinutes = %d", c.Review.DailyMinutes)
 	}
@@ -81,6 +84,7 @@ func TestValidateRejects(t *testing.T) {
 			c.Services.LLM = Service{Provider: "magic", Endpoint: "http://x"}
 		}},
 		{"zero daily minutes", func(c *Config) { c.Review.DailyMinutes = -1 }},
+		{"zero streak minutes", func(c *Config) { c.Review.StreakMinutes = -1 }},
 		{"bad target length", func(c *Config) { c.Mining.TargetLength = [2]int{14, 6} }},
 	}
 	for _, tt := range tests {

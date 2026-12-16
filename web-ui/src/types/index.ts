@@ -68,6 +68,8 @@ export interface Settings {
     newPerDay: number
     maxReviewsPerDay: number
     dailyMinutes: number
+    /** Active minutes that make a day count for the streak (ADR-102). */
+    streakMinutes: number
     goal: Goal
     directions: Record<string, Direction>
     burySiblings: boolean
@@ -1408,6 +1410,8 @@ export interface DailyLedger {
    */
   readS?: number
   activeMs: number
+  /** 0..3, derived server-side from activeMs (ADR-102). */
+  stars: number
   dueLeft: number
   human: boolean
 }
@@ -1445,7 +1449,13 @@ export interface Overview {
     curve: { day: string; count: number }[] | null
     targets: Record<string, number>
   }
-  streak: { current: number; best: number; todayMet: boolean }
+  streak: {
+    current: number
+    best: number
+    todayMet: boolean
+    starsToday: number
+    starsTotal: number
+  }
   today: DailyLedger
   /**
    * Free practice, reported SEPARATELY from reviews because it means something
@@ -1466,6 +1476,7 @@ export interface Overview {
   queue: Breakdown
   dueNow: number
   dailyMinutes: number
+  streakMinutes: number
   listeningHours: number
   checkpoints: Checkpoint[]
   nextCheckpoint?: { spec: CheckpointSpec; evidence: CheckpointEvidence }

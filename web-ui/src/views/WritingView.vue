@@ -15,6 +15,7 @@ import DeletePieceButton from '@/components/writing/DeletePieceButton.vue'
 import CheckResult from '@/components/writing/CheckResult.vue'
 import ExternalCheckDialog from '@/components/writing/ExternalCheckDialog.vue'
 import { api, writingApi } from '@/api'
+import { useActiveTime } from '@/composables/useActiveTime'
 import { modelParamsB } from '@/composables/useTutorThread'
 import { describeError } from '@/lib/errors'
 import { countWords } from '@/lib/writing'
@@ -129,6 +130,14 @@ onBeforeUnmount(() => {
 })
 onBeforeRouteLeave(async () => {
   if (dirty) await flush()
+})
+
+// Time with the piece open counts toward the day's minutes (ADR-102): long idle
+// window, visible tab, only once the piece has loaded.
+useActiveTime({
+  report: (seconds) => api.writingTime(seconds),
+  idleAfterMs: 300_000,
+  enabled: () => !!piece.value && !loadError.value,
 })
 
 // ── counter ───────────────────────────────────────────────────────────────

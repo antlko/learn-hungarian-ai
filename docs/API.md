@@ -820,7 +820,7 @@ sentence by sentence. That is worse input than a native recording and the UI lab
 | `POST` | `/api/checkpoints` | ✅ | `{code, attested[], notes}` → verdict. Measured criteria the server computes; attested criteria are the learner's claims, stored as such. A failure returns the diagnostic against the three documented failure modes and **locks curriculum levels** at/above the checkpoint's gate (`gate.locked.checkpoint`) until a retake passes |
 | `POST` | `/api/today/human` | ✅ | Loop 4 attestation. Recorded, shown, **ignored by the streak** — the app cannot verify a conversation and does not pretend to |
 
-The streak in `/api/stats/overview` counts **obligations met** — due queue cleared AND the
+**Since [ADR-102](../.claude/DECISIONS.md#adr-102)** the streak counts a day when `activeMs >= review.streakMinutes` (default 15); the queue condition below is historical. `overview` also carries `streakMinutes`, `days[].stars` (0–3: thresholds streakMinutes / their midpoint rounded up / dailyMinutes) and `streak.starsToday` / `streak.starsTotal`. Previously it counted **obligations met** — due queue cleared AND the
 stated daily minutes reached — never activity. A day with no work breaks it; that is design,
 not accident ([R14], and missed days are failure mode №1 in the source plan). "Queue cleared"
 means the ACTIONABLE count: `daily_log.due_left` stores `srs.ActionableDue` — post-burial, what
@@ -851,6 +851,7 @@ export"* in the shape ADR-011 itself named as honest. **Not** an `.apkg`: that r
 
 | Method | Path | Status | Notes |
 | --- | --- | --- | --- |
+| `POST` | `/api/writing/time` | ✅ | `{seconds}` → `{seconds, activeMs}`; same 60 s clamp as reading. Credits `daily_log.active_ms` only (no `read_s`, no `due_left`) — time with a «Письмо» piece open ([ADR-102](../.claude/DECISIONS.md#adr-102)) |
 | `POST` | `/api/reading/progress` | ✅ | `{seconds}` → `{seconds, activeMs}` — what was actually credited, echoed because the clamp means the two can differ. Clamped to 60 s per report, the same bound listening has. The reader was the one loop that reported nothing, so an hour with a text left the day's minutes unmoved and the streak unmet ([ADR-044](../.claude/DECISIONS.md#adr-044)). Zero is accepted and credits nothing — an idle tick is the normal case |
 
 ## A dictionary entry from the model

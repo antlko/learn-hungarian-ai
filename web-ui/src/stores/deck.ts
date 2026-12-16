@@ -24,12 +24,14 @@ export const useDeckStore = defineStore('deck', () => {
    *
    * The flame used to be a bare number with a tooltip, and a learner could not
    * tell what a day required or which half of today was missing. The rule is
-   * exactly `dueLeft === 0 AND activeMs >= dailyMinutes` (stats.Day.Met), and
+   * exactly `activeMs >= streakMinutes` (stats.Day.Met, ADR-102), and
    * showing it needs the rows — which this fetch already downloads and used to
    * throw away.
    */
   const days = ref<DailyLedger[]>([])
   const dailyMinutes = ref(90)
+  const streakMinutes = ref(15)
+  const starsToday = ref(0)
   const todayActiveMs = ref(0)
   const todayDueLeft = ref(0)
 
@@ -47,6 +49,8 @@ export const useDeckStore = defineStore('deck', () => {
       todayMet.value = ov.streak.todayMet
       days.value = ov.days ?? []
       dailyMinutes.value = ov.dailyMinutes
+      streakMinutes.value = ov.streakMinutes
+      starsToday.value = ov.streak.starsToday
       todayActiveMs.value = ov.today?.activeMs ?? 0
       todayDueLeft.value = ov.queue?.dueNow ?? ov.dueNow ?? 0
       loaded.value = true
@@ -63,6 +67,8 @@ export const useDeckStore = defineStore('deck', () => {
     todayMet,
     days,
     dailyMinutes,
+    streakMinutes,
+    starsToday,
     todayActiveMs,
     todayDueLeft,
     loaded,

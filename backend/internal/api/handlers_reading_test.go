@@ -3,6 +3,7 @@ package api
 import (
 	"net/http"
 	"testing"
+	"time"
 )
 
 // Reading time in the ledger. ADR-044.
@@ -109,5 +110,50 @@ func TestTheDayWindowIsClampedToTheRangesTheChartOffers(t *testing.T) {
 		if got := dayWindow(raw); got != want {
 			t.Errorf("dayWindow(%q) = %d, want %d", raw, got, want)
 		}
+	}
+}
+
+// Writing time (ADR-102): counts toward active_ms only — not read_s, not due_left.
+func TestWritingTimeCountsMinutesOnly(t *testing.T) {
+	t.Parallel()
+	_, c := newPackedServer(t)
+
+	var out ReadingProgressResponse
+	if resp := c.json(http.MethodPost, "/api/writing/time", map[string]any{"seconds": 500}, &out); resp.StatusCode != http.StatusOK {
+		t.Fatalf("POST /api/writing/time: %d", resp.StatusCode)
+	}
+	if out.Seconds != 60 || out.ActiveMs != 60_000 {
+		t.Errorf("clamp: credited %v s / %d ms, want 60 / 60000", out.Seconds, out.ActiveMs)
+	}
+	var ov OverviewResponse
+	c.json(http.MethodGet, "/api/stats/overview", nil, &ov)
+	if ov.Today.ActiveMs != 60_000 || ov.Today.ReadS != 0 {
+		t.Errorf("ledger: activeMs=%d readS=%v, want 60000 / 0", ov.Today.ActiveMs, ov.Today.ReadS)
+	}
+}
+
+// Stars and the streak are separate measures (ADR-102): 20 minutes keeps the
+// streak and earns the first star; the goal (90) earns the third.
+func TestStreakMinutesAndStars(t *testing.T) {
+	t.Parallel()
+	s, c := newPackedServer(t)
+	day := localDay(time.Now())
+	put := func(ms int64) {
+		if _, err := s.db.Exec(`INSERT INTO daily_log (user_id, day, active_ms, updated_at)
+			SELECT id, ?, ?, '2026-01-01T00:00:00.000Z' FROM user LIMIT 1
+			ON CONFLICT(user_id, day) DO UPDATE SET active_ms = excluded.active_ms`, day, ms); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var ov OverviewResponse
+	put(20 * 60_000)
+	c.json(http.MethodGet, "/api/stats/overview", nil, &ov)
+	if !ov.Streak.TodayMet || ov.Streak.Current != 1 || ov.Streak.StarsToday != 1 || ov.Today.Stars != 1 {
+		t.Errorf("20 min: %+v today=%+v", ov.Streak, ov.Today)
+	}
+	put(100 * 60_000)
+	c.json(http.MethodGet, "/api/stats/overview", nil, &ov)
+	if ov.Streak.StarsToday != 3 || ov.Streak.StarsTotal != 3 || ov.Today.Stars != 3 {
+		t.Errorf("100 min: %+v today=%+v", ov.Streak, ov.Today)
 	}
 }

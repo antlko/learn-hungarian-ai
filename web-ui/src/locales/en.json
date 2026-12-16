@@ -284,7 +284,7 @@
     "examIn": "exam in {n} d",
     "examPassed": "exam date has passed",
     "streakDays": "day streak",
-    "streakHint": "A day counts when the due queue is cleared and your stated minutes are met — not when the app was opened.",
+    "streakHint": "A day counts once you have worked your streak minutes — any kind of work, not just opening the app.",
     "queueClear": "queue clear",
     "queueDue": "{n} due",
     "obligationsMet": "today's obligations met",
@@ -341,21 +341,24 @@
       "streak": "Streak",
       "days": "d",
       "minutes": "{done} of {goal} min",
+      "streakFrom": "Streak: from {n} min (the tick)",
       "level": "Level",
       "week": "Minutes per day",
       "min": "min"
     },
     "ready": { "title": "Ready for the next unit?", "add": "Add words", "later": "Later" },
+    "stars": {
+      "title": "Stars today",
+      "of": "{n} of 3 stars",
+      "thresholds": "stars at {a} · {b} · {c} min"
+    },
     "streak": {
       "title": "Streak: {n} days",
       "best": "best: {n}",
-      "rule": "A day counts when the queue is clear AND the minutes are met — both.",
-      "queue": "Queue",
-      "queueDone": "clear",
-      "queueLeft": "{n} left",
+      "rule": "A day counts once you have worked {n} minutes — reviews, practice, listening, reading or writing.",
       "minutes": "Minutes",
       "minutesOf": "{done} of {goal}",
-      "noFreeze": "There are no freezes and no paid repairs here: the streak shows obligations met, not obligations bought. A missed day is simply missed.",
+      "noFreeze": "There are no freezes and no paid repairs here: the streak shows work done, not work bought. A missed day is simply missed.",
       "future": "not yet"
     }
   },
@@ -475,7 +478,9 @@
       "desiredRetentionHint": "The share of cards you should recall. Below 0.80 material decays before it consolidates; above 0.95 workload grows faster than the benefit.",
       "newPerDay": "New cards per day",
       "newPerDayHint": "The most common reason people abandon spaced repetition is the review avalanche three weeks in. This limit is what prevents it.",
-      "dailyMinutes": "Minutes per day",
+      "dailyMinutes": "Daily goal, minutes (3 stars)",
+      "streakMinutes": "Minutes for the streak (1 star)",
+      "streakMinutesHint": "A day counts for the streak once you have worked this long. Stars: 1 at these minutes, 3 at the daily goal, 2 halfway.",
       "goal": "Goal",
       "goals": {
         "reading": "Reading",
@@ -1649,6 +1654,7 @@
     }
   },
   "progress": {
+    "stars": { "total": "Stars in total: {n}" },
     "title": "Progress",
     "where": {
       "title": "Where you are",
@@ -1671,7 +1677,7 @@
       "keys": "Drag across the chart or press ← → to see a day."
     },
     "calendar": {
-      "lead": "Minutes spent per day; shade is the share of your target ({n} min). Not points.",
+      "lead": "Minutes spent per day; shade is the share of your daily goal ({n} min). A day counts for the streak from {s} min. Not points.",
       "asCalendar": "Calendar",
       "alt": "Activity calendar by week. Arrow keys move the selection by day and by week.",
       "less": "less",
@@ -1743,19 +1749,17 @@
       "empty": "Nothing to show yet — the data appears as soon as you start working.",
       "day": "Day",
       "total": "Total",
-      "norm": "Goal",
-      "normMet": "the day's goal was met",
-      "met": "goal met",
-      "unmet": "not met",
+      "norm": "Streak",
+      "normMet": "the day counts for the streak",
+      "met": "counts for the streak",
+      "unmet": "not counted",
       "alt": "Bar chart: minutes of study per day over {n} days, split by kind. There is an «As a table» button beside it with the same numbers as text.",
       "series": {
         "cards": "Cards and exercises",
         "reading": "Reading",
         "listening": "Listening"
       },
-      "unmetQueue": "goal not met — {n} still in the queue",
-      "unmetMinutes": "goal not met — {done} of {goal} min",
-      "unmetBoth": "goal not met — {done} of {goal} min, and {n} still in the queue",
+      "unmetMinutes": "not counted for the streak — {done} of {goal} min",
       "nothing": "nothing that day"
     }
   },

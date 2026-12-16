@@ -3,6 +3,7 @@ import { computed, nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Table2, LayoutGrid } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
+import StarRow from '@/components/common/StarRow.vue'
 import type { DailyLedger } from '@/types'
 
 /**
@@ -12,11 +13,11 @@ import type { DailyLedger } from '@/types'
  * with a legend — never points. Colour is not the only carrier: each cell's
  * accessible name states the day and its minutes, the detail below prints the
  * split by loop, and a table lists the same days. Nothing here accumulates, and
- * there is no streak art; whether a day counted is a state, named in words,
- * with the half that failed (queue or minutes) when it did not
- * (stats.Day.Met: `dueLeft === 0 AND minutes >= target`).
+ * there is no streak art; whether a day counted for the streak and how many
+ * stars it earned are states, named in words (stats.Day.Met: `minutes >=
+ * streak minutes`, ADR-102).
  */
-const props = defineProps<{ days: DailyLedger[]; dailyMinutes: number }>()
+const props = defineProps<{ days: DailyLedger[]; dailyMinutes: number; streakMinutes: number }>()
 const { t } = useI18n()
 
 const WEEKS = 26
@@ -36,9 +37,8 @@ interface Cell {
   cards: number
   reading: number
   listening: number
-  metQueue: boolean
   metMinutes: boolean
-  dueLeft: number
+  stars: number
   level: 0 | 1 | 2 | 3 | 4
 }
 
@@ -47,7 +47,7 @@ function build(date: Date, today: Date): Cell {
   const d = byDay.value.get(k)
   const future = date > today
   if (!d) {
-    return { day: k, future, noData: true, total: 0, cards: 0, reading: 0, listening: 0, metQueue: false, metMinutes: false, dueLeft: 0, level: 0 }
+    return { day: k, future, noData: true, total: 0, cards: 0, reading: 0, listening: 0, metMinutes: false, stars: 0, level: 0 }
   }
   const listening = d.listenS / 60
   const reading = (d.readS ?? 0) / 60
@@ -62,9 +62,8 @@ function build(date: Date, today: Date): Cell {
     cards: Math.max(0, total - listening - reading),
     reading,
     listening,
-    metQueue: d.dueLeft === 0,
-    metMinutes: d.activeMs >= props.dailyMinutes * 60000,
-    dueLeft: d.dueLeft,
+    metMinutes: d.activeMs >= props.streakMinutes * 60000,
+    stars: d.stars ?? 0,
     level: total <= 0 ? 0 : ratio < 0.5 ? 1 : ratio < 1 ? 2 : ratio < 2 ? 3 : 4,
   }
 }
@@ -111,10 +110,7 @@ function label(c: Cell) {
 }
 
 function unmet(c: Cell) {
-  if (!c.metQueue && !c.metMinutes)
-    return t('progress.chart.unmetBoth', { n: c.dueLeft, done: mins(c.total), goal: props.dailyMinutes })
-  if (!c.metQueue) return t('progress.chart.unmetQueue', { n: c.dueLeft })
-  return t('progress.chart.unmetMinutes', { done: mins(c.total), goal: props.dailyMinutes })
+  return t('progress.chart.unmetMinutes', { done: mins(c.total), goal: props.streakMinutes })
 }
 
 async function select(day: string, focus = false) {
@@ -144,7 +140,7 @@ const hasAny = computed(() => flat.value.some((c) => c.total > 0))
   <div class="flex flex-col gap-3">
     <div class="flex items-center gap-2">
       <p class="text-[11px] leading-relaxed text-muted-foreground">
-        {{ $t('progress.calendar.lead', { n: dailyMinutes }) }}
+        {{ $t('progress.calendar.lead', { n: dailyMinutes, s: streakMinutes }) }}
       </p>
       <Button size="sm" variant="ghost" class="ml-auto shrink-0" @click="asTable = !asTable">
         <component :is="asTable ? LayoutGrid : Table2" class="size-4" aria-hidden="true" />
@@ -206,8 +202,12 @@ const hasAny = computed(() => flat.value.some((c) => c.total > 0))
             <span>{{ $t('progress.calendar.minutes', { n: mins(detail.listening) }) }}</span>
           </li>
         </ul>
-        <p class="mt-2 text-xs" :class="detail.metQueue && detail.metMinutes ? 'text-known' : 'text-muted-foreground'">
-          {{ detail.metQueue && detail.metMinutes ? $t('progress.chart.normMet') : unmet(detail) }}
+        <p class="mt-2 text-xs" :class="detail.metMinutes ? 'text-known' : 'text-muted-foreground'">
+          {{ detail.metMinutes ? $t('progress.chart.normMet') : unmet(detail) }}
+        </p>
+        <p class="mt-1 flex items-center gap-1.5 text-xs tabular-nums">
+          <StarRow :n="detail.stars" />
+          {{ $t('today.stars.of', { n: detail.stars }) }}
         </p>
       </template>
     </div>
@@ -219,6 +219,7 @@ const hasAny = computed(() => flat.value.some((c) => c.total > 0))
             <th class="px-2 py-1 font-medium">{{ $t('progress.chart.day') }}</th>
             <th class="px-2 py-1 text-right font-medium">{{ $t('progress.chart.total') }}</th>
             <th class="px-2 py-1 font-medium">{{ $t('progress.chart.norm') }}</th>
+            <th class="px-2 py-1 font-medium">{{ $t('today.stars.title') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -226,8 +227,9 @@ const hasAny = computed(() => flat.value.some((c) => c.total > 0))
             <td class="px-2 py-1">{{ c.day }}</td>
             <td class="px-2 py-1 text-right">{{ $t('progress.calendar.minutes', { n: mins(c.total) }) }}</td>
             <td class="px-2 py-1">
-              {{ c.metQueue && c.metMinutes ? $t('progress.chart.met') : $t('progress.chart.unmet') }}
+              {{ c.metMinutes ? $t('progress.chart.met') : $t('progress.chart.unmet') }}
             </td>
+            <td class="px-2 py-1">{{ $t('today.stars.of', { n: c.stars }) }}</td>
           </tr>
         </tbody>
       </table>

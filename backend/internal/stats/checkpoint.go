@@ -191,7 +191,7 @@ func (s *Store) LemmaCount(userID int64) (int, error) {
 // figure for its own screen, and two reads of the same ledger in one request
 // can only disagree.
 func (s *Store) EvidenceFor(userID int64, spec CheckpointSpec, days []Day, today string,
-	dailyMinutes int, listeningHours float64) (Evidence, error) {
+	streakMinutes int, listeningHours float64) (Evidence, error) {
 	ev := Evidence{LemmaTarget: spec.LemmaTarget}
 	var err error
 	if ev.Lemmas, err = s.LemmaCount(userID); err != nil {
@@ -201,7 +201,7 @@ func (s *Store) EvidenceFor(userID int64, spec CheckpointSpec, days []Day, today
 	met := map[string]bool{}
 	human := map[string]bool{}
 	for _, d := range days {
-		met[d.Day] = d.Met(dailyMinutes)
+		met[d.Day] = d.Met(streakMinutes)
 		if d.Human {
 			human[d.Day] = true
 		}
