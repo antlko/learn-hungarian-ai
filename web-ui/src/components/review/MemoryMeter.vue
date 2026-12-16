@@ -36,20 +36,26 @@ const props = withDefaults(
     explain?: AnswerExplain | null
     /** The card's direction: names what the bar measures. */
     direction?: DirectionName
+    /** The word has another answered card: this card is a later stage of it, never «новое» (ADR-101). */
+    started?: boolean
   }>(),
-  { after: null, scheduled: true, explain: null, direction: 'recognize' },
+  { after: null, scheduled: true, explain: null, direction: 'recognize', started: false },
 )
 
 const { t, locale: uiLocale } = useI18n()
 
 /** The card AFTER the answer once there is one, so the chip moves with the verdict. */
 const shown = computed(() => props.after ?? props.memory)
+/** The stage the chip names: an unanswered card of a started word is «учу», not «новое». */
+const chipStage = computed(() =>
+  shown.value.stage === 'new' && props.started ? 'learning' : shown.value.stage,
+)
 const seen = computed(() => props.memory.total > 0 || props.memory.stage !== 'new')
 const howOpen = ref(false)
 
 /** Stage chip tints (ADR-059): новое = mist, учу = cream, повторяю = sage, закреплено = sage + check. Ink text on all. */
 const stageTint = computed(() => {
-  switch (shown.value.stage) {
+  switch (chipStage.value) {
     case 'new':
       return 'border-tint-mist-edge bg-tint-mist'
     case 'young':
@@ -152,12 +158,12 @@ const step = computed(() => {
   <div class="flex min-h-8 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
     <!-- Keyed on the stage so a change animates in rather than swapping silently. A fixed minimum width: «новое» → «учу · шаг 1 из 2» used to widen the chip and push the bar to the right the moment the answer landed. -->
     <span
-      :key="shown.stage"
+      :key="chipStage"
       class="animate-tick-up inline-flex h-8 min-w-[9.5rem] items-center justify-center gap-1 whitespace-nowrap rounded-md border px-2.5 text-xs font-medium text-foreground"
       :class="stageTint"
     >
       <Check v-if="shown.stage === 'mature'" class="size-3.5" aria-hidden="true" />
-      {{ $t(`review.memory.chip.${shown.stage}`) }}
+      {{ $t(`review.memory.chip.${chipStage}`) }}
       <template v-if="step"> · {{ $t('review.memory.stepShort', step) }}</template>
     </span>
     <!-- Where the word is now; the chip above names the stage in words. -->

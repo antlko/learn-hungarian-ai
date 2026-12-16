@@ -1455,6 +1455,7 @@ const ratingKeys = [
             :after="store.result?.memory ?? null"
             :explain="store.result?.explain ?? null"
             :direction="store.current.direction"
+            :started="!!store.current.noteStarted"
           />
           <!--
             Phone: «Знаю» lives up here, a screen away from «Дальше» and the

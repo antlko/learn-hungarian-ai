@@ -5,6 +5,11 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.13.1] — 2026-12-16 — No «новое» on the next exercise of a word you already learn
+
+### Fixed
+- **The stage chip no longer says «новое» on an unanswered card of a word you have already started** (ADR-101). Translation, sentence and listening are stages of one word, so such a card reads «учу». A word you have not answered at all still reads «новое».
+
 ## [1.13.0] — 2026-12-16 — Dictation accepts a missing accent; the daily new limit counts words
 
 ### Fixed
