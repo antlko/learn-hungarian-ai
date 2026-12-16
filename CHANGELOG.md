@@ -5,6 +5,11 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.14.1] — 2026-12-16 — Stars in the header
+
+### Added
+- **A stars chip in the topbar** (ADR-102), on every screen: today's three stars as filled or outline shapes. Click it for a small look at your stars: the total, minutes to the next star today, the last 14 days as bars with the stars of each day, and the thresholds (15 · 53 · 90 min at the defaults). On phones the panel spans the screen width.
+
 ## [1.14.0] — 2026-12-16 — The streak counts 15 minutes; daily stars; reading and writing time
 
 ### Changed

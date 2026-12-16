@@ -350,7 +350,14 @@
     "stars": {
       "title": "Stars today",
       "of": "{n} of 3 stars",
-      "thresholds": "stars at {a} · {b} · {c} min"
+      "thresholds": "stars at {a} · {b} · {c} min",
+      "chip": "Stars: {n} of 3 today, {total} in all",
+      "recent": "Last 14 days",
+      "total": "Stars in all: {n}",
+      "next": "{n} min to the next star",
+      "all": "All three stars earned today",
+      "none": "No stars yet today — the first at {n} min",
+      "day": "{date}: {min} min, {n} stars"
     },
     "streak": {
       "title": "Streak: {n} days",

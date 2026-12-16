@@ -32,6 +32,7 @@ export const useDeckStore = defineStore('deck', () => {
   const dailyMinutes = ref(90)
   const streakMinutes = ref(15)
   const starsToday = ref(0)
+  const starsTotal = ref(0)
   const todayActiveMs = ref(0)
   const todayDueLeft = ref(0)
 
@@ -51,6 +52,7 @@ export const useDeckStore = defineStore('deck', () => {
       dailyMinutes.value = ov.dailyMinutes
       streakMinutes.value = ov.streakMinutes
       starsToday.value = ov.streak.starsToday
+      starsTotal.value = ov.streak.starsTotal
       todayActiveMs.value = ov.today?.activeMs ?? 0
       todayDueLeft.value = ov.queue?.dueNow ?? ov.dueNow ?? 0
       loaded.value = true
@@ -69,6 +71,7 @@ export const useDeckStore = defineStore('deck', () => {
     dailyMinutes,
     streakMinutes,
     starsToday,
+    starsTotal,
     todayActiveMs,
     todayDueLeft,
     loaded,

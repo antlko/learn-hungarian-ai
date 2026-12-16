@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { BrainCircuit, Flame } from '@lucide/vue'
 import AccountMenu from './AccountMenu.vue'
 import LevelChip from './LevelChip.vue'
+import StarsChip from './StarsChip.vue'
 import BrandMark from '@/components/brand/BrandMark.vue'
 import StreakBar from '@/components/common/StreakBar.vue'
 import { APP_NAME } from '@/lib/brand'
@@ -83,6 +84,7 @@ const titleKey = computed(() => TITLE_KEYS[String(route.name ?? '')] ?? '')
 
     <div class="ml-auto flex shrink-0 items-center gap-1.5">
       <LevelChip />
+      <StarsChip v-if="deck.loaded" />
       <!-- The ledger, in miniature: due now and the streak — the two numbers a
            learner orients by, both from the Breakdown (ADR-021). docs/UX.md §2
            specified them from the beginning; this is the first build to show
