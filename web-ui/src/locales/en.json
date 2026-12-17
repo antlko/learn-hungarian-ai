@@ -1100,8 +1100,15 @@
       "addedWords": "Cards made: {n}",
       "addMoreWords": "{n} more words are waiting; press again to add them.",
       "wordsEmpty": "No word cards yet.",
+      "newOff": "Nothing to review yet. New words are off: {n} are waiting. Turn them on in the settings below.",
       "waitingBudget": "{n} cards are waiting. Today's new-card limit is used up, so they will appear tomorrow. You can raise the limit in settings.",
       "practiceTip": "Random words, settled ones included. Answers count as a review; before a word is due memory grows less, so it takes more answers."
+    },
+    "newWords": {
+      "label": "New words",
+      "hint": "Turn off to keep new words out of review: only what you already study. The schedule and daily limit are unchanged; the limit is simply not spent.",
+      "on": "on",
+      "off": "off"
     },
     "plain": {
       "label": "Learn words in plain form",

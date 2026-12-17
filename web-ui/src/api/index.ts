@@ -176,8 +176,8 @@ export const api = {
   features: () => http.get<MorphFeature[]>('/api/features'),
 
   // ── review ────────────────────────────────────────────────────────────
-  queue: (scope: QueueScope = 'all', order: ReviewOrder = 'due') =>
-    http.get<QueueResponse>(`/api/review/queue?scope=${scope}&order=${order}`),
+  queue: (scope: QueueScope = 'all', order: ReviewOrder = 'due', newWords = true) =>
+    http.get<QueueResponse>(`/api/review/queue?scope=${scope}&order=${order}${newWords ? '' : '&new=0'}`),
 
   answer: (body: AnswerRequest) => http.post<AnswerResponse>('/api/review/answer', body),
 

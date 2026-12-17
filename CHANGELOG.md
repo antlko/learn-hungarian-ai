@@ -5,6 +5,11 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.15.0] — 2026-12-17 — Review without new words
+
+### Added
+- **A «Новые слова» switch in the review settings** («Настроить»), on by default. Off keeps new words out of the queue on this device: you review only what you already study. The daily new-word limit is not spent and the schedule is untouched; words you have already started still get their next exercises. The queue endpoint takes `?new=0` for it. When nothing else is due, the start screen says new words are off instead of blaming the daily limit.
+
 ## [1.14.1] — 2026-12-16 — Stars in the header
 
 ### Added

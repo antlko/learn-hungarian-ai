@@ -14,7 +14,7 @@ import InfoTip from '@/components/common/InfoTip.vue'
 import HowItWorks from '@/components/review/HowItWorks.vue'
 import { api } from '@/api'
 import { answerMode } from '@/lib/answerMode'
-import { plainForms, reviewOrder, SET_SIZES, setSize, setsFor } from '@/lib/sets'
+import { newWords, plainForms, reviewOrder, SET_SIZES, setSize, setsFor } from '@/lib/sets'
 import { cn } from '@/lib/utils'
 import { useReviewStore } from '@/stores/review'
 import type { Breakdown, QueueCounts, ReviewScope } from '@/types'
@@ -107,7 +107,7 @@ async function load() {
   loading.value = true
   error.value = ''
   try {
-    const res = await Promise.all(piles.map((p) => api.queue(p)))
+    const res = await Promise.all(piles.map((p) => api.queue(p, 'due', newWords.value)))
     // A missing count is not an error worth a banner: the button just stays away.
     eligible.value = await api.vocabStatus().then((v) => v.eligible, () => 0)
     // The breakdowns are the same in every response; the first is enough.
@@ -230,6 +230,8 @@ const newToday = computed(
  */
 const emptyText = computed(() => {
   const waiting = current.value.newNotes
+  // Off by the learner's own choice: say so, not that the budget ran out.
+  if (!newWords.value && waiting > 0) return t('review.start.newOff', { n: waiting })
   if (waiting > 0 && counts.value[scope.value]?.newBudgetLeft === 0) {
     return t('review.start.waitingBudget', { n: waiting })
   }
@@ -239,6 +241,9 @@ const emptyText = computed(() => {
 function pileTotal(s: ReviewScope) {
   return countFor(s).dueNow + (counts.value[s]?.newShownNotes ?? countFor(s).newNotes)
 }
+
+// The queue is rebuilt without (or with) new words as soon as the chip flips.
+watch(newWords, () => void load())
 
 onMounted(() => {
   // A round that came from the trash or from one text leaves that pile in the
@@ -463,6 +468,22 @@ const chipOff = 'hover:bg-accent hover:text-foreground'
                       @click="plainForms = on"
                     >
                       {{ $t(on ? 'review.plain.on' : 'review.plain.off') }}
+                    </button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-muted-foreground">{{ $t('review.newWords.label') }}</span>
+                  <InfoTip>{{ $t('review.newWords.hint') }}</InfoTip>
+                  <div role="group" :aria-label="$t('review.newWords.label')" class="flex gap-1">
+                    <button
+                      v-for="on in [true, false]"
+                      :key="String(on)"
+                      type="button"
+                      :class="[chip, newWords === on ? chipOn : chipOff]"
+                      :aria-pressed="newWords === on"
+                      @click="newWords = on"
+                    >
+                      {{ $t(on ? 'review.newWords.on' : 'review.newWords.off') }}
                     </button>
                   </div>
                 </div>

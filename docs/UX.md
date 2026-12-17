@@ -954,7 +954,10 @@ learner has words that could become cards, the tile offers «Сделать ка
 (never automatic; the daily limit of new words still applies). On a sentence card's answer screen a
 quiet «В карточки слов» hands that word over. «Настроить» holds the per-device switch **«Учить
 слова в обычной форме»** (off by default): on, the bare review link and the start screen open on
-«Слова»; an explicit pile in the link still wins. After an answer on a word card, «Разобрать слово»
+«Слова»; an explicit pile in the link still wins. A second per-device switch, **«Новые слова»**
+(on by default), turns new words out of the queue: the client sends `new=0`, the screen says so when
+nothing else is due, and the daily limit is not spent. Words already started keep their next
+exercises. After an answer on a word card, «Разобрать слово»
 (only while the model answers) opens, inside the card, the model's meanings, three examples and other
 forms, labelled «написала модель …», with the unattested-words warning, and saves nothing.
 

@@ -309,6 +309,12 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 	if newLimit > 0 {
 		remaining = max(0, newLimit-introducedToday)
 	}
+	if newLimit < 0 {
+		// A negative limit is the learner's «без новых» (NoNewWords): no new word
+		// is introduced in this build. Started words still serve their next
+		// exercises below — those are not new words (ADR-101).
+		remaining = 0
+	}
 	counts.NewBudgetLeft = remaining
 	// Runs even at budget 0: the next exercises of started words are free.
 	{
@@ -390,6 +396,11 @@ func (s *Store) QueueOrdered(userID int64, scope Scope, newLimit, maxReviews int
 	counts.Total = len(items)
 	return items, counts, nil
 }
+
+// NoNewWords passed as `newLimit` to QueueOrdered builds a queue that
+// introduces no new word. It is a filter on this one build, like the scope: the
+// configured daily budget and today's introduced count are untouched.
+const NoNewWords = -1
 
 // freshNewRun is how many new cards are dealt before one due card in
 // OrderFresh. ADR-092.

@@ -88,10 +88,20 @@ func (s *Server) handleQueue(c fiber.Ctx) error {
 	// cards while the setting says 20, which is exactly the review avalanche
 	// the cap exists to prevent. Scope chooses which new cards are ELIGIBLE;
 	// it never enlarges the budget. See ADR-016.
-	items, counts, err := store.QueueOrdered(u.ID, scope, cfg.Review.NewPerDay,
+	// `new=0` is the learner's per-device «без новых»: this build introduces no
+	// new word. The budget itself is not changed.
+	newLimit := cfg.Review.NewPerDay
+	noNew := c.Query("new") == "0"
+	if noNew {
+		newLimit = srs.NoNewWords
+	}
+	items, counts, err := store.QueueOrdered(u.ID, scope, newLimit,
 		cfg.Review.MaxReviewsPerDay, cfg.Review.BurySiblingsEnabled(), order, now)
 	if err != nil {
 		return err
+	}
+	if noNew {
+		counts.NewPerDay = cfg.Review.NewPerDay
 	}
 	if items == nil {
 		items = []srs.QueueItem{}

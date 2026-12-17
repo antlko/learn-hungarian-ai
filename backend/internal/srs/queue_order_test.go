@@ -242,3 +242,42 @@ func TestFreshOrderStillSpreadsSentencesAndBuries(t *testing.T) {
 		t.Errorf("lost cards: %d", len(got))
 	}
 }
+
+// NoNewWords builds a queue with no unseen word in it, serves no fewer due
+// cards, and leaves the configured budget out of it.
+func TestNoNewWordsServesNoUnseenCards(t *testing.T) {
+	e, uid := newEngine(t)
+	s := e.store
+	now := time.Date(2026, 9, 2, 10, 0, 0, 0, time.UTC)
+	orderedDeck(t, s, uid, now)
+	for i, w := range []string{"szék", "asztal", "ablak"} {
+		if _, _, err := s.CreateNote(Note{
+			UserID: uid, Kind: "sentence", HU: "Nézd a " + w + " most " + string(rune('a'+i)) + ".",
+			TargetForm: w, TargetStart: -1, TargetEnd: -1,
+		}, []Direction{Recognize}, now); err != nil {
+			t.Fatal(err)
+		}
+	}
+	with, wc, err := s.QueueOrdered(uid, ScopeAll, 5, 0, true, OrderDue, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	without, nc, err := s.QueueOrdered(uid, ScopeAll, NoNewWords, 0, true, OrderDue, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if wc.NewShownNotes == 0 {
+		t.Fatal("fixture has no new words; the test proves nothing")
+	}
+	if nc.NewShownNotes != 0 {
+		t.Errorf("NewShownNotes = %d, want 0", nc.NewShownNotes)
+	}
+	for _, it := range without {
+		if it.fsrs.State == 0 && !it.NoteStarted {
+			t.Errorf("an unseen word was served: card %d", it.CardID)
+		}
+	}
+	if nc.Due != wc.Due || len(without) >= len(with) {
+		t.Errorf("due %d vs %d, served %d vs %d", nc.Due, wc.Due, len(without), len(with))
+	}
+}

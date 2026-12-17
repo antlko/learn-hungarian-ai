@@ -12,6 +12,7 @@ import { UNLOCK_SHARE, computeGate, sumCounts, isSideUnit, settledShare, TIERS }
 import { cn } from '@/lib/utils'
 import { daysUntil } from '@/lib/exam'
 import { describeError } from '@/lib/errors'
+import { newWords } from '@/lib/sets'
 import { api, ApiError } from '@/api'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
@@ -175,7 +176,7 @@ async function loadPlan() {
 
 async function loadNewToday() {
   try {
-    const res = await api.queue('all')
+    const res = await api.queue('all', 'due', newWords.value)
     newToday.value = res.counts?.newShownNotes ?? null
   } catch {
     newToday.value = null

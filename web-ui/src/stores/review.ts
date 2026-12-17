@@ -2,7 +2,7 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { describeError } from '@/lib/errors'
 import { api } from '@/api'
-import { reviewOrder, setSize } from '@/lib/sets'
+import { newWords, reviewOrder, setSize } from '@/lib/sets'
 import { useAuthStore } from '@/stores/auth'
 import type {
   AnswerResponse,
@@ -274,7 +274,7 @@ export const useReviewStore = defineStore('review', () => {
     // the client's step-back would silently not happen.
     canUndo.value = false
     try {
-      applyQueue(await api.queue(scope.value, reviewOrder.value))
+      applyQueue(await api.queue(scope.value, reviewOrder.value, newWords.value))
       index.value = 0
       resetSet()
       resetCard()
@@ -451,7 +451,7 @@ export const useReviewStore = defineStore('review', () => {
     refreshing.value = true
     error.value = ''
     try {
-      applyQueue(await api.queue(scope.value, reviewOrder.value))
+      applyQueue(await api.queue(scope.value, reviewOrder.value, newWords.value))
       pos.value = 0
     } catch (e) {
       error.value = describeError(e)

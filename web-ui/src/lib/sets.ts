@@ -24,6 +24,7 @@ export type ReviewOrder = 'due' | 'random' | 'fresh'
 
 const SIZE_KEY = 'tanulom.review.setSize'
 const ORDER_KEY = 'tanulom.review.order'
+const NEW_KEY = 'tanulom.review.newWords'
 const PLAIN_KEY = 'tanulom.review.plainForms'
 
 function readSize(): SetSize {
@@ -65,6 +66,28 @@ export const plainForms = ref<boolean>(readPlain())
 watch(plainForms, (on) => {
   try {
     localStorage.setItem(PLAIN_KEY, on ? '1' : '0')
+  } catch {
+    // As below.
+  }
+})
+
+/**
+ * «Новые слова»: off means the queue introduces no new word on this device
+ * (`new=0` on the queue request). A filter on one build, like the pile: the
+ * daily budget and the schedule are unchanged, and words already started still
+ * get their next exercises. On by default.
+ */
+function readNewWords(): boolean {
+  try {
+    return localStorage.getItem(NEW_KEY) !== '0'
+  } catch {
+    return true
+  }
+}
+export const newWords = ref<boolean>(readNewWords())
+watch(newWords, (on) => {
+  try {
+    localStorage.setItem(NEW_KEY, on ? '1' : '0')
   } catch {
     // As below.
   }
