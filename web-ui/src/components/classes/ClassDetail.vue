@@ -12,7 +12,7 @@ import { classesApi } from '@/api'
 import { intlLocale, NOTES_MAX, NOTES_MIN_FOR_SUGGEST, parseYmd } from '@/lib/classes'
 import { describeError } from '@/lib/errors'
 import { useUiStore } from '@/stores/ui'
-import type { ClassPatchRequest, ClassSession, ClassStatus, ClassTopicStatus } from '@/types'
+import type { ClassPatchRequest, ClassSession, ClassTopicStatus } from '@/types'
 
 /**
  * One class: status, the real length, the learner's own notes (saved on blur)
@@ -24,7 +24,6 @@ const emit = defineEmits<{ close: []; updated: [c: ClassSession]; deleted: [id: 
 const { t } = useI18n()
 const ui = useUiStore()
 
-const STATUSES: ClassStatus[] = ['planned', 'held', 'skipped']
 const notes = ref('')
 const actual = ref<string | number>('')
 const notesState = ref<'idle' | 'saving' | 'saved'>('idle')
@@ -69,10 +68,6 @@ async function patch(body: ClassPatchRequest): Promise<ClassSession | null> {
     error.value = describeError(e)
     return null
   }
-}
-
-function setStatus(s: ClassStatus) {
-  if (props.item && props.item.status !== s) void patch({ status: s })
 }
 
 async function saveActual() {
@@ -183,23 +178,11 @@ const generated = computed(() => {
 
       <Note v-if="error" variant="error">{{ error }}</Note>
 
-      <div class="flex flex-col gap-1.5">
-        <span class="text-sm font-medium">{{ t('classes.status') }}</span>
-        <div role="radiogroup" :aria-label="t('classes.status')" class="flex flex-wrap gap-2">
-          <button
-            v-for="s in STATUSES"
-            :key="s"
-            type="button"
-            role="radio"
-            :aria-checked="item.status === s"
-            class="min-h-9 cursor-pointer rounded-full border px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring"
-            :class="item.status === s ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:bg-accent'"
-            @click="setStatus(s)"
-          >
-            {{ t(`classes.statusName.${s}`) }}
-          </button>
-        </div>
-      </div>
+      <p class="text-sm">
+        <span class="font-medium">{{ t('classes.status') }}:</span>
+        {{ t(`classes.statusName.${item.status}`) }}
+        <span v-if="item.status === 'held'" class="text-muted-foreground">· {{ t('classes.countedHint') }}</span>
+      </p>
 
       <div class="flex flex-col gap-1.5">
         <Label for="class-actual">{{ t('classes.actual') }}</Label>

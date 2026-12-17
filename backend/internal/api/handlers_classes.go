@@ -103,11 +103,17 @@ func (s *Server) ownedClass(c fiber.Ctx) (db.User, db.ClassSession, error) {
 	return u, cl, err
 }
 
+// classDTO derives the status from the clock: a class is held once its time has
+// passed (ADR-104, amended); the stored status is not read.
 func classDTO(c db.ClassSession) ClassSessionDTO {
+	status := "planned"
+	if c.Ended(time.Now()) {
+		status = "held"
+	}
 	d := ClassSessionDTO{
 		ID: c.ID, Title: c.Title, Kind: c.Kind, Date: c.Date, StartTime: c.StartTime,
 		PlannedMin: c.PlannedMin, ActualMin: c.ActualMin, EffectiveMin: c.EffectiveMin(),
-		Status: c.Status, Notes: c.Notes,
+		Status: status, Notes: c.Notes,
 		CreatedAt: db.FmtTime(c.CreatedAt), UpdatedAt: db.FmtTime(c.UpdatedAt),
 	}
 	if c.Suggestions != "" {
@@ -141,10 +147,8 @@ func (s *Server) handleClassList(c fiber.Ctx) error {
 	for _, r := range rows {
 		out.Items = append(out.Items, classDTO(r))
 		out.Totals.Count++
-		if r.Status != "skipped" {
-			out.Totals.PlannedMin += r.PlannedMin
-		}
-		if r.Status == "held" {
+		out.Totals.PlannedMin += r.PlannedMin
+		if r.Ended(time.Now()) {
 			out.Totals.HeldCount++
 			out.Totals.HeldMin += r.EffectiveMin()
 		}
@@ -220,9 +224,6 @@ func (s *Server) handleClassPatch(c fiber.Ctx) error {
 	}
 	if req.ClearActualMin {
 		cl.ActualMin = nil
-	}
-	if req.Status != nil {
-		cl.Status = *req.Status
 	}
 	if req.Notes != nil {
 		cl.Notes = *req.Notes

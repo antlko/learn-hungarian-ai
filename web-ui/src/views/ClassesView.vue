@@ -17,7 +17,6 @@ import {
   addDays,
   formatMinutes,
   intlLocale,
-  isPast,
   monthGrid,
   parseYmd,
   shiftMonth,
@@ -152,19 +151,7 @@ async function onCreated(c: ClassSession) {
   openId.value = c.id
 }
 
-const quickBusy = ref<number | null>(null)
-async function quickStatus(c: ClassSession, s: ClassStatus) {
-  quickBusy.value = c.id
-  try {
-    onUpdated(await classesApi.patch(c.id, { status: s }))
-    error.value = ''
-  } catch (e) {
-    error.value = describeError(e)
-  } finally {
-    quickBusy.value = null
-  }
-}
-const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : s === 'skipped' ? 'neutral' : 'outline')
+const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : 'outline')
 </script>
 
 <template>
@@ -235,18 +222,6 @@ const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : s === 'skipped'
                   <Badge :tone="statusTone(c.status)">{{ t(`classes.statusName.${c.status}`) }}</Badge>
                 </span>
               </button>
-              <div
-                v-if="c.status === 'planned' && isPast(c.date, c.startTime)"
-                class="flex flex-wrap items-center gap-2 border-t border-border pt-2"
-              >
-                <span class="text-sm text-muted-foreground">{{ t('classes.askHeld') }}</span>
-                <Button size="sm" variant="outline" :disabled="quickBusy === c.id" @click="quickStatus(c, 'held')">
-                  {{ t('classes.statusName.held') }}
-                </Button>
-                <Button size="sm" variant="ghost" :disabled="quickBusy === c.id" @click="quickStatus(c, 'skipped')">
-                  {{ t('classes.statusName.skipped') }}
-                </Button>
-              </div>
             </Card>
           </li>
         </ul>

@@ -2308,7 +2308,7 @@ export interface ExamMockQuestion {
 // Dates are plain zero-padded 'YYYY-MM-DD', times 'HH:MM' (24 h), both local; no time zone.
 
 export type ClassKind = 'individual' | 'group'
-export type ClassStatus = 'planned' | 'held' | 'skipped'
+export type ClassStatus = 'planned' | 'held'
 export type ClassTopicStatus = 'notStarted' | 'inProgress' | 'done'
 
 export interface ClassSuggestionItem {
@@ -2364,6 +2364,5 @@ export interface ClassPatchRequest {
   plannedMin?: number
   actualMin?: number
   clearActualMin?: boolean
-  status?: ClassStatus
   notes?: string
 }

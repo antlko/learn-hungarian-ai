@@ -40,24 +40,26 @@ func TestClassesCRUDTotalsAndIsolation(t *testing.T) {
 	}
 	var b ClassSessionDTO
 	c.json(http.MethodPost, "/api/classes", ClassCreateRequest{Title: " Группа ", Kind: "group", Date: "2026-12-20", StartTime: "09:00", PlannedMin: 90}, &b)
-	skipped := newClass(t, c, "2026-12-21")
-	c.json(http.MethodPatch, fmt.Sprintf("/api/classes/%d", skipped.ID), ClassPatchRequest{Status: ptr("skipped")}, nil)
-
-	// held: actual overrides planned; clearing returns to planned.
+	// A class whose time has passed is held by itself; a future one is planned.
+	past := newClass(t, c, "2026-12-01")
+	if past.Status != "held" {
+		t.Fatalf("a past class must be held automatically: %+v", past)
+	}
+	// actual overrides planned; clearing returns to planned.
 	var held ClassSessionDTO
-	c.json(http.MethodPatch, fmt.Sprintf("/api/classes/%d", a.ID), ClassPatchRequest{Status: ptr("held"), ActualMin: ptr(120)}, &held)
-	if held.Status != "held" || held.EffectiveMin != 120 || *held.ActualMin != 120 {
+	c.json(http.MethodPatch, fmt.Sprintf("/api/classes/%d", a.ID), ClassPatchRequest{ActualMin: ptr(120)}, &held)
+	if held.Status != "planned" || held.EffectiveMin != 120 || *held.ActualMin != 120 {
 		t.Fatalf("held = %+v", held)
 	}
 	var list ClassListResponse
 	c.json(http.MethodGet, "/api/classes?from=2026-12-01&to=2026-12-31", nil, &list)
-	if len(list.Items) != 3 || list.Items[0].ID != b.ID || list.Items[1].ID != a.ID {
+	if len(list.Items) != 3 || list.Items[0].ID != past.ID || list.Items[1].ID != b.ID || list.Items[2].ID != a.ID {
 		t.Fatalf("order (date, startTime, id) wrong: %+v", list.Items)
 	}
 	if b.Title != "Группа" {
 		t.Errorf("title not trimmed: %q", b.Title)
 	}
-	want := ClassTotalsDTO{Count: 3, HeldCount: 1, PlannedMin: 60 + 90, HeldMin: 120}
+	want := ClassTotalsDTO{Count: 3, HeldCount: 1, PlannedMin: 60 + 90 + 60, HeldMin: 60}
 	if list.Totals != want {
 		t.Errorf("totals = %+v, want %+v", list.Totals, want)
 	}
@@ -143,7 +145,6 @@ func TestClassesValidation(t *testing.T) {
 		{"actual 601", ClassPatchRequest{ActualMin: ptr(601)}, "errors.classesBadActual"},
 		{"actual -1", ClassPatchRequest{ActualMin: ptr(-1)}, "errors.classesBadActual"},
 		{"both", ClassPatchRequest{ActualMin: ptr(30), ClearActualMin: true}, "errors.classesActualConflict"},
-		{"status", ClassPatchRequest{Status: ptr("done")}, "errors.classesBadStatus"},
 		{"date", ClassPatchRequest{Date: ptr("2026-13-01")}, "errors.classesBadDate"},
 		{"time", ClassPatchRequest{StartTime: ptr("7pm")}, "errors.classesBadTime"},
 		{"planned", ClassPatchRequest{PlannedMin: ptr(1)}, "errors.classesBadPlanned"},
@@ -329,7 +330,7 @@ func TestClassesMintNothing(t *testing.T) {
 	run := func() {
 		cl := newClass(t, c, "2026-12-20")
 		p := fmt.Sprintf("/api/classes/%d", cl.ID)
-		c.do(http.MethodPatch, p, ClassPatchRequest{Status: ptr("held"), ActualMin: ptr(90),
+		c.do(http.MethodPatch, p, ClassPatchRequest{ActualMin: ptr(90),
 			Notes: ptr("Прошедшее время: találkoztunk, olvastam, винительный падеж")})
 		c.do(http.MethodPost, p+"/suggest", ClassSuggestRequest{Lang: "ru"})
 		c.do(http.MethodGet, p, nil)

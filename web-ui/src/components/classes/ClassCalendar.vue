@@ -46,12 +46,10 @@ const byDay = computed(() => {
 
 function chipClass(c: ClassSession) {
   if (c.status === 'held') return 'bg-known/15 text-known'
-  if (c.status === 'skipped') return 'bg-muted text-muted-foreground line-through'
   return 'bg-primary/10 text-primary'
 }
 function dotClass(c: ClassSession) {
   if (c.status === 'held') return 'bg-known'
-  if (c.status === 'skipped') return 'bg-muted-foreground/50'
   return 'bg-primary'
 }
 function label(d: string) {

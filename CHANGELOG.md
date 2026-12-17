@@ -5,6 +5,11 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.18.0] — 2026-12-17 — Classes count by themselves
+
+### Changed
+- **A finished class counts on its own.** No more «Состоялось / Пропущено»: once a class's time has passed it is held, and its minutes go into «Всего занимался», the streak and the stars. If a class did not happen, delete it from the calendar. Old «skipped» classes stay on the calendar with 0 minutes.
+
 ## [1.17.0] — 2026-12-17 — All time worked
 
 ### Added

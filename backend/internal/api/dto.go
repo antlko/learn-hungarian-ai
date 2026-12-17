@@ -638,7 +638,6 @@ type ClassPatchRequest struct {
 	PlannedMin     *int    `json:"plannedMin"`
 	ActualMin      *int    `json:"actualMin"`
 	ClearActualMin bool    `json:"clearActualMin"`
-	Status         *string `json:"status"`
 	Notes          *string `json:"notes"`
 }
 

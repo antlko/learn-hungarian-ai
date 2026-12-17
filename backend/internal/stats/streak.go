@@ -5,6 +5,7 @@ package stats
 import (
 	"database/sql"
 	"fmt"
+	"sort"
 	"time"
 
 	"tanulom/internal/db"
@@ -85,9 +86,46 @@ func ApplyStars(days []Day, streakMinutes, goalMinutes int) {
 	}
 }
 
-type Store struct{ db *sql.DB }
+type Store struct {
+	db *sql.DB
+	// now is the clock; tests replace it.
+	now func() time.Time
+}
 
-func NewStore(db *sql.DB) *Store { return &Store{db: db} }
+func NewStore(db *sql.DB) *Store { return &Store{db: db, now: time.Now} }
+
+// classMsByDay is the time of the learner's live classes that are already over,
+// per local day, in ms (ADR-104, amended). A class counts as held once its time
+// has passed — nobody confirms it — and leaves the numbers when it is deleted
+// from the calendar. Read on the fly, never written to daily_log, so editing or
+// deleting a class can never leave a stale total behind.
+func (s *Store) classMsByDay(userID int64) (map[string]int64, error) {
+	now := s.now()
+	rows, err := s.db.Query(`SELECT date, start_time, planned_min, actual_min FROM class_session
+		WHERE user_id = ? AND date <= ?`, userID, now.AddDate(0, 0, 1).Format("2006-01-02"))
+	if err != nil {
+		return nil, fmt.Errorf("class time: %w", err)
+	}
+	defer rows.Close()
+	out := map[string]int64{}
+	for rows.Next() {
+		var date, start string
+		var planned int
+		var actual sql.NullInt64
+		if err := rows.Scan(&date, &start, &planned, &actual); err != nil {
+			return nil, err
+		}
+		c := db.ClassSession{Date: date, StartTime: start, PlannedMin: planned}
+		if actual.Valid {
+			v := int(actual.Int64)
+			c.ActualMin = &v
+		}
+		if c.Ended(now) {
+			out[date] += int64(c.EffectiveMin()) * 60 * 1000
+		}
+	}
+	return out, rows.Err()
+}
 
 // Record folds one graded interaction into today's row. `kind` selects the
 // counter; durations accumulate into active_ms; dueLeft overwrites (it is the
@@ -186,25 +224,68 @@ func (s *Store) Days(userID int64, limit int) ([]Day, error) {
 		d.Human = human == 1
 		out = append(out, d)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return s.withClasses(userID, out, limit)
+}
+
+// withClasses adds finished class time to the ledger rows (newest first),
+// creating a row for a day that has only a class, and keeps the newest `limit`.
+func (s *Store) withClasses(userID int64, days []Day, limit int) ([]Day, error) {
+	ms, err := s.classMsByDay(userID)
+	if err != nil || len(ms) == 0 {
+		return days, err
+	}
+	idx := map[string]int{}
+	for i, d := range days {
+		idx[d.Day] = i
+	}
+	for day, v := range ms {
+		if i, ok := idx[day]; ok {
+			days[i].ActiveMs += v
+		} else {
+			days = append(days, Day{Day: day, ActiveMs: v})
+		}
+	}
+	sort.Slice(days, func(i, j int) bool { return days[i].Day > days[j].Day })
+	if len(days) > limit {
+		days = days[:limit]
+	}
+	return days, nil
 }
 
 // StarsTotal sums stars over the whole ledger, not just the recent window.
 func (s *Store) StarsTotal(userID int64, streakMinutes, goalMinutes int) (int, error) {
-	rows, err := s.db.Query(`SELECT active_ms FROM daily_log WHERE user_id = ?`, userID)
+	rows, err := s.db.Query(`SELECT day, active_ms FROM daily_log WHERE user_id = ?`, userID)
 	if err != nil {
 		return 0, fmt.Errorf("stars total: %w", err)
 	}
 	defer rows.Close()
-	n := 0
+	perDay := map[string]int64{}
 	for rows.Next() {
+		var day string
 		var ms int64
-		if err := rows.Scan(&ms); err != nil {
+		if err := rows.Scan(&day, &ms); err != nil {
 			return 0, err
 		}
+		perDay[day] += ms
+	}
+	if err := rows.Err(); err != nil {
+		return 0, err
+	}
+	cls, err := s.classMsByDay(userID)
+	if err != nil {
+		return 0, err
+	}
+	for day, v := range cls {
+		perDay[day] += v
+	}
+	n := 0
+	for _, ms := range perDay {
 		n += StarsFor(ms, streakMinutes, goalMinutes)
 	}
-	return n, rows.Err()
+	return n, nil
 }
 
 // Totals is the whole-ledger sum of time worked: every `active_ms` ever
@@ -215,14 +296,38 @@ type Totals struct {
 	ActiveDays int   `json:"activeDays"`
 }
 
-// Totals sums the ledger over all days, not just the recent window.
+// Totals sums the ledger (plus finished classes) over all days, not just the recent window.
 func (s *Store) Totals(userID int64) (Totals, error) {
-	var t Totals
-	err := s.db.QueryRow(`
-		SELECT COALESCE(SUM(active_ms),0), COALESCE(SUM(active_ms > 0),0)
-		  FROM daily_log WHERE user_id = ?`, userID).Scan(&t.ActiveMs, &t.ActiveDays)
+	rows, err := s.db.Query(`SELECT day, active_ms FROM daily_log WHERE user_id = ?`, userID)
 	if err != nil {
 		return Totals{}, fmt.Errorf("ledger totals: %w", err)
+	}
+	defer rows.Close()
+	perDay := map[string]int64{}
+	for rows.Next() {
+		var day string
+		var ms int64
+		if err := rows.Scan(&day, &ms); err != nil {
+			return Totals{}, err
+		}
+		perDay[day] += ms
+	}
+	if err := rows.Err(); err != nil {
+		return Totals{}, err
+	}
+	cls, err := s.classMsByDay(userID)
+	if err != nil {
+		return Totals{}, err
+	}
+	for day, v := range cls {
+		perDay[day] += v
+	}
+	var t Totals
+	for _, ms := range perDay {
+		t.ActiveMs += ms
+		if ms > 0 {
+			t.ActiveDays++
+		}
 	}
 	return t, nil
 }

@@ -984,14 +984,14 @@ written to `daily_log`, the streak or the stars**. Dates are local `YYYY-MM-DD`,
 
 | Method | Path | Status | Notes |
 |---|---|---|---|
-| `GET` | `/api/classes?from=&to=` | ✅ | both required, inclusive, ≤ 400 days → `{items: [ClassSession], totals: {count, heldCount, plannedMin, heldMin}}`, ordered by date, startTime, id. `plannedMin` sums planned+held classes (not skipped); `heldMin` sums held classes at `effectiveMin` |
+| `GET` | `/api/classes?from=&to=` | ✅ | both required, inclusive, ≤ 400 days → `{items: [ClassSession], totals: {count, heldCount, plannedMin, heldMin}}`, ordered by date, startTime, id. `plannedMin` sums all classes; `heldMin` sums finished classes at `effectiveMin` |
 | `POST` | `/api/classes` | ✅ | `{title?, kind? ("individual" default \| "group"), date, startTime, plannedMin, notes?}` → **201** `ClassSession` (status starts `planned`) |
 | `GET` | `/api/classes/:id` | ✅ | `ClassSession` |
-| `PATCH` | `/api/classes/:id` | ✅ | every field optional: `{title, kind, date, startTime, plannedMin, actualMin, clearActualMin, status ("planned"\|"held"\|"skipped"), notes}` → `ClassSession`. `clearActualMin: true` returns to the planned length |
+| `PATCH` | `/api/classes/:id` | ✅ | every field optional: `{title, kind, date, startTime, plannedMin, actualMin, clearActualMin, notes}` → `ClassSession`. `clearActualMin: true` returns to the planned length |
 | `DELETE` | `/api/classes/:id` | ✅ | 204 |
 | `POST` | `/api/classes/:id/suggest` | ✅ | `{lang?: "ru"\|"en"}` (default the UI locale) → `Suggestions`, also stored on the row (replaces the previous). Reads the class **notes** |
 
-**`ClassSession`** — `{id, title, kind, date, startTime, plannedMin, actualMin (number\|null), effectiveMin, status, notes, suggestions (Suggestions\|null), createdAt, updatedAt}`; `effectiveMin` = `actualMin` when set, else `plannedMin`.
+**`ClassSession`** — `{id, title, kind, date, startTime, plannedMin, actualMin (number\|null), effectiveMin, status, notes, suggestions (Suggestions\|null), createdAt, updatedAt}`; `effectiveMin` = `actualMin` when set, else `plannedMin`. `status` is derived from the clock, never stored by the client: `held` once start + `effectiveMin` has passed, else `planned`. Finished classes are added to `daily_log` active time at read time in `GET /api/stats/overview` (days, streak, stars, totals).
 
 **`Suggestions`** — `{source: "model"\|"keywords", model ("" for keywords), generatedAt (RFC 3339), items: [{code, title, reason, status}]}`, ≤ 5 unique items. `code` is always a real curriculum topic (open at `/grammar?topic=<code>`); `title` is in the request's language; `reason` ≤ 160 chars; `status` is `notStarted\|inProgress\|done` as of generation. **A suggestion only**: it changes no schedule and mints nothing. With `services.llm` configured the notes are sent to that endpoint (default off / local) and one JSON answer is parsed on read — unknown or duplicate codes dropped; if none is valid, or the model is off, unreachable or silent, the deterministic keyword ranking (`curriculum.RankTopics`) answers with `source: "keywords"`. An empty `items` is a valid answer.
 

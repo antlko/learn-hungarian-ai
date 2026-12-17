@@ -37,6 +37,17 @@ func (c ClassSession) EffectiveMin() int {
 	return c.PlannedMin
 }
 
+// Ended reports whether the class is over at `now` (local clock): it starts at
+// Date+StartTime and lasts EffectiveMin. A class counts as held once it ended;
+// nobody has to confirm it (ADR-104, amended). A malformed time is never over.
+func (c ClassSession) Ended(now time.Time) bool {
+	start, err := time.ParseInLocation("2006-01-02 15:04", c.Date+" "+c.StartTime, now.Location())
+	if err != nil {
+		return false
+	}
+	return !start.Add(time.Duration(c.EffectiveMin()) * time.Minute).After(now)
+}
+
 const classCols = `id, title, kind, date, start_time, planned_min, actual_min, status, notes,
 	suggestions_json, suggestions_model, suggestions_source, suggestions_at, created_at, updated_at`
 
