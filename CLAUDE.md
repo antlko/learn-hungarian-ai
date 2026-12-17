@@ -114,7 +114,7 @@ One line each; **full text, reasons and ADR links: `docs/INVARIANTS.md`** (grep 
 - Review sets are client-side (`stores/review.ts`); the server never hears of them. Refresh after each set.
 - Sibling burial spans the day; a session never asks one sentence twice in a row (`spreadSentences`).
 - Course unit completion is derived (`course.Resolve`), never stored; "next" follows enrolment.
-- Language pack is read-only (`ATTACH`); corrections go to `morph_correction` overlay. A pack is always
+- Language pack is read-only (`ATTACH`; lesson prose is overlaid from the embedded `curriculum/lessons.json`, ADR-103); corrections go to `morph_correction` overlay. A pack is always
   present (embedded starter, `lang.EnsurePack`); `backend/internal/lang/starter/*.gz` is committed.
 - Migrations: new `NNNNN_name.sql`, never edit an applied one. Keep `CGO_ENABLED=0`.
 - `config.yaml` mutated only via `Server.updateConfig`; new fields also go in `config/clone.go`.

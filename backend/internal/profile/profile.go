@@ -175,6 +175,8 @@ var manifest = []table{
 	},
 	// «Подготовка к экзамену» (ADR-096): the learner's marks on exam tickets.
 	{Name: "exam_progress", UserColumn: "user_id", Scope: "user_id = ?"},
+	// «Занятия» (ADR-104): the learner's diary of live classes.
+	{Name: "class_session", UserColumn: "user_id", Scope: "user_id = ?", IDColumn: "id"},
 }
 
 // excluded names the tables a profile deliberately does not carry, with the

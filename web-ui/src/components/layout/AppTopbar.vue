@@ -52,6 +52,7 @@ const TITLE_KEYS: Record<string, string> = {
   tutor: 'nav.tutor',
   write: 'nav.write',
   'write-piece': 'nav.write',
+  classes: 'nav.classes',
   exam: 'nav.exam',
   'exam-topic': 'nav.exam',
   'exam-mock': 'nav.exam',

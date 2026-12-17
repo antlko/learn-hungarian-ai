@@ -461,7 +461,11 @@ backwards, a feature id that does not exist, and a feature **no topic teaches**.
   `Person=*` / `Skill=*`) resolves to `drill.unavailable.noGenerator` with no code change, and
   the product says so. Do not give a topic an allomorph-bearing feature merely to make it
   drillable; that would offer drills the generators cannot honestly build.
-- `make refresh-curriculum`, then `make starter`, then commit the result.
+- Lesson prose: edit `pipeline/lessons.py`, run `make lessons` (no pack, no server stop) and commit
+  `backend/internal/curriculum/lessons.json`; the binary overlays it on the pack's `explain_md_*`
+  at read time, so every install gets it on the next deploy ([ADR-103](../.claude/DECISIONS.md#adr-103)).
+  `make lessons-check` / `tests/test_lessons.py` fail when the file is stale. A NEW topic (title,
+  prereqs, features, `teach_order`) is still pack data: `make refresh-curriculum`, `make starter`, commit.
 
 hu-v1 has **33 topics, 13 of which produce drills** (measured with `Generator.Availability` on
 the full pack, not assumed).

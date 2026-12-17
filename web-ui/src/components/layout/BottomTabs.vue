@@ -11,6 +11,7 @@ import {
   House,
   ListChecks,
   ClipboardCheck,
+  CalendarDays,
   PenLine,
   Settings,
   Table2,
@@ -66,6 +67,7 @@ const more = computed(() => [
   ...(llmMissing.value
     ? []
     : [{ to: '/tutor', icon: GraduationCap, label: t('nav.tutor'), match: ['tutor'] }]),
+  { to: '/classes', icon: CalendarDays, label: t('nav.classes'), match: ['classes'] },
   { to: '/exam', icon: ClipboardCheck, label: t('nav.exam'), match: ['exam', 'exam-topic', 'exam-mock'] },
   { to: '/words', icon: ListChecks, label: t('words.title'), match: ['words', 'known'] },
   { to: '/progress', icon: ChartNoAxesColumn, label: t('nav.progress'), match: ['progress'] },

@@ -219,7 +219,7 @@ langpack-derive: ## Derive the publishable (Tatoeba-only) pack from the local pa
 .PHONY: refresh
 refresh: refresh-curriculum ## Alias for refresh-curriculum
 
-refresh-curriculum: ## Rewrite lessons/features/course in an existing pack (seconds, no downloads)
+refresh-curriculum: ## Rewrite features/course/topic structure in an existing pack (seconds; lesson prose is the embedded catalogue, see `make lessons`)
 	$(call need,$(PYTHON),$(PY_HINT))
 	@test -s '$(PACK)' || { echo 'need $(PACK) first — run: make langpack'; exit 1; }
 # The lessons, the feature inventory and the course are pure
@@ -244,6 +244,16 @@ texts: ## Validate langpack/texts/*.json against $(PACK) (read-only) and export 
 texts-check: ## Fail when the committed catalogue differs from a fresh export of langpack/texts (no pack needed)
 	$(call need,$(PYTHON),$(PY_HINT))
 	cd '$(LANGPACK_DIR)' && '$(PYTHON)' -m pipeline.texts --check-export
+
+.PHONY: lessons
+lessons: ## Export pipeline/lessons.py to backend/internal/curriculum/lessons.json (ADR-103: the binary overlays it on the pack; no pack needed)
+	$(call need,$(PYTHON),$(PY_HINT))
+	cd '$(LANGPACK_DIR)' && '$(PYTHON)' -m pipeline.lessons_export
+
+.PHONY: lessons-check
+lessons-check: ## Fail when the committed lessons catalogue differs from a fresh export of lessons.py
+	$(call need,$(PYTHON),$(PY_HINT))
+	cd '$(LANGPACK_DIR)' && '$(PYTHON)' -m pipeline.lessons_export --check
 
 .PHONY: subtitles
 subtitles: ## Add conversational sentences from OPUS to an existing pack (~40 min, no full rebuild)

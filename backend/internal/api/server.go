@@ -526,6 +526,13 @@ func (s *Server) buildApp() *fiber.App {
 	api.Post("/writing/:id/checks/local", s.requireAuth, s.handleWritingCheckLocal)
 	api.Get("/writing/:id/checks/:checkId", s.requireAuth, s.handleWritingCheckGet)
 	api.Delete("/writing/:id/checks/:checkId", s.requireAuth, s.handleWritingCheckDelete)
+	// «Занятия» (ADR-104): live classes with a teacher. Per-user; mints nothing.
+	api.Get("/classes", s.requireAuth, s.handleClassList)
+	api.Post("/classes", s.requireAuth, s.handleClassCreate)
+	api.Get("/classes/:id", s.requireAuth, s.handleClassGet)
+	api.Patch("/classes/:id", s.requireAuth, s.handleClassPatch)
+	api.Delete("/classes/:id", s.requireAuth, s.handleClassDelete)
+	api.Post("/classes/:id/suggest", s.requireAuth, s.handleClassSuggest)
 
 	// «Подготовка к экзамену» (ADR-096): an embedded catalogue plus the
 	// learner's own marks. The culture mock route precedes the :code route.

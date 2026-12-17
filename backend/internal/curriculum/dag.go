@@ -92,6 +92,10 @@ func Load(p *lang.Pack) (*DAG, error) {
 	}
 	defer rows.Close()
 
+	lessons, err := DefaultLessons()
+	if err != nil {
+		return nil, err
+	}
 	d := &DAG{byCode: map[string]Topic{}, unlocks: map[string][]string{}}
 	for rows.Next() {
 		var t Topic
@@ -103,10 +107,14 @@ func Load(p *lang.Pack) (*DAG, error) {
 		t.PrereqCodes = splitList(prereqs)
 		t.FeatureIDs = splitList(feats)
 		d.topics = append(d.topics, t)
-		d.byCode[t.Code] = t
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
+	}
+	// ADR-103: the binary's lesson prose wins over whatever the pack carries.
+	d.topics = overlayLessons(d.topics, lessons)
+	for _, t := range d.topics {
+		d.byCode[t.Code] = t
 	}
 	if len(d.topics) == 0 {
 		return nil, fmt.Errorf("language pack contains no grammar topics")

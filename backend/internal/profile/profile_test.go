@@ -144,6 +144,12 @@ func seed(t *testing.T, d *db.DB, dir string, email string) int64 {
 	exec(t, d.DB, `INSERT INTO exam_progress (user_id, track, topic_code, state, step, quiz_best, quiz_total, rehearsed_at)
 	               VALUES (?, 'culture', 'history', 'ready', 3, 14, 16, '2026-12-01T10:00:00.000Z')`, uid)
 
+	// A live class with notes and a stored suggestion (ADR-104).
+	exec(t, d.DB, `INSERT INTO class_session (user_id, title, kind, date, start_time, planned_min, actual_min, status, notes,
+	               suggestions_json, suggestions_model, suggestions_source, suggestions_at)
+	               VALUES (?, 'Анна', 'group', '2026-12-20', '18:30', 60, 90, 'held', 'учили -ban',
+	               '{"source":"keywords","items":[]}', '', 'keywords', '2026-12-20T20:00:00.000Z')`, uid)
+
 	return uid
 }
 
@@ -690,6 +696,34 @@ func TestExamProgressRoundTrips(t *testing.T) {
 	}
 	if n != 1 || state != "ready" || step != 3 || best != 14 || total != 16 || at != "2026-12-01T10:00:00.000Z" {
 		t.Errorf("n=%d state=%s step=%d best=%d/%d at=%s", n, state, step, best, total, at)
+	}
+}
+
+// The learner's class diary travels with the profile and replaces the
+// destination's own (ADR-104).
+func TestClassSessionRoundTrips(t *testing.T) {
+	src, srcDir := openDB(t)
+	uid := seed(t, src, srcDir, "learner@example.com")
+	var buf bytes.Buffer
+	if err := Export(src.DB, srcDir, uid, "test", &buf); err != nil {
+		t.Fatal(err)
+	}
+	dst, dstDir := openDB(t)
+	dstUID := freshUser(t, dst, "elsewhere@example.com")
+	exec(t, dst.DB, `INSERT INTO class_session (user_id, date, start_time, planned_min) VALUES (?, '2026-01-01', '10:00', 30)`, dstUID)
+	mustImport(t, dst, dstDir, dstUID, buf.Bytes())
+
+	var n, planned, actual int
+	var title, kind, status, notes, source string
+	if err := dst.QueryRow(`SELECT COUNT(*) FROM class_session WHERE user_id = ?`, dstUID).Scan(&n); err != nil {
+		t.Fatal(err)
+	}
+	if err := dst.QueryRow(`SELECT title, kind, planned_min, actual_min, status, notes, suggestions_source FROM class_session
+	                        WHERE user_id = ?`, dstUID).Scan(&title, &kind, &planned, &actual, &status, &notes, &source); err != nil {
+		t.Fatal(err)
+	}
+	if n != 1 || title != "Анна" || kind != "group" || planned != 60 || actual != 90 || status != "held" || notes != "учили -ban" || source != "keywords" {
+		t.Errorf("n=%d %s %s %d %d %s %q %s", n, title, kind, planned, actual, status, notes, source)
 	}
 }
 

@@ -12,9 +12,10 @@ import type { TopicDetail } from '@/types'
  * language pack: a topic without an explanation cannot be seeded, and this card
  * is the first thing on the screen.
  *
- * The markdown rendering is deliberately minimal — headings, paragraphs, inline
- * emphasis and code. Pulling in a full markdown parser for four constructs would
- * be weight for nothing, and the content is ours, not user input.
+ * The markdown rendering is deliberately minimal — headings (`#`), paragraphs and
+ * «Remember» callouts (a block starting with `> `). No inline emphasis or code.
+ * Pulling in a full markdown parser for three constructs would be weight for
+ * nothing, and the content is ours, not user input.
  */
 const props = defineProps<{ detail: TopicDetail }>()
 const ui = useUiStore()
@@ -23,18 +24,22 @@ const source = computed(() =>
   ui.locale === 'ru' ? props.detail.explainRu : props.detail.explainEn,
 )
 
-type Block = { kind: 'h'; text: string } | { kind: 'p'; text: string }
+type Block =
+  | { kind: 'h'; text: string }
+  | { kind: 'p'; text: string }
+  | { kind: 'note'; text: string }
 
 const blocks = computed<Block[]>(() =>
   source.value
     .split(/\n{2,}/)
     .map((chunk) => chunk.trim())
     .filter(Boolean)
-    .map((chunk) =>
-      chunk.startsWith('#')
-        ? ({ kind: 'h', text: chunk.replace(/^#+\s*/, '') } as const)
-        : ({ kind: 'p', text: chunk } as const),
-    ),
+    .map((chunk): Block => {
+      if (chunk.startsWith('#')) return { kind: 'h', text: chunk.replace(/^#+\s*/, '') }
+      if (chunk.startsWith('> '))
+        return { kind: 'note', text: chunk.replace(/^>[ \t]?/gm, '') }
+      return { kind: 'p', text: chunk }
+    }),
 )
 </script>
 
@@ -48,6 +53,13 @@ const blocks = computed<Block[]>(() =>
   <article class="flex max-w-prose flex-col gap-3">
     <template v-for="(b, i) in blocks" :key="i">
       <h3 v-if="b.kind === 'h'" class="mt-1 text-sm font-semibold tracking-tight">{{ b.text }}</h3>
+      <aside
+        v-else-if="b.kind === 'note'"
+        class="rounded-r-md border-l-4 border-l-primary bg-accent px-3 py-2 text-accent-foreground"
+      >
+        <div class="text-xs font-semibold tracking-wide uppercase">{{ $t('grammar.remember') }}</div>
+        <p class="mt-0.5 text-sm leading-relaxed font-medium whitespace-pre-line">{{ b.text }}</p>
+      </aside>
       <p v-else class="text-sm leading-relaxed whitespace-pre-line">{{ b.text }}</p>
     </template>
   </article>

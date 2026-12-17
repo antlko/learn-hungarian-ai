@@ -1379,6 +1379,44 @@ Moved: see §5.0 (listening mode of the reader).
 
 ---
 
+## 7b. Classes — «Занятия»
+
+Live lessons with a teacher (not the app's grammar lessons). Nav item «Занятия» / «Classes» (`nav.classes`,
+lucide `CalendarDays`) in the sidebar between «Письмо» and «Экзамен», in the mobile «Ещё» menu, and the top-bar
+title; route `/classes`, page title «Занятия с учителем» / «Lessons with a teacher». Always visible, no sidecar
+needed. **The hours here are what the learner enters; they never write `daily_log`, the streak or the stars**
+(hours accumulate from measured activity, never claimed). No XP, no guilt copy for a skipped class.
+
+### 7b.1 The screen
+Top to bottom: a totals strip for the shown month (classes held · time held · time planned, «3 ч 30 мин» /
+«3 h 30 min», computed from the loaded classes; «planned» counts only classes still in status `planned`, so
+it differs from the API's `totals.plannedMin`, which also includes held ones); the month grid
+(own small component, Monday first, month and weekday names from `Intl` in the UI locale, today filled, the
+selected day ringed, «Сегодня» and prev/next buttons); the selected day's classes; «Ближайшие» (next planned
+classes within 60 days); a one-line note that these hours do not count towards the streak. Each day is one
+button: from `sm` up a chip per class with its start time (held green, skipped struck through, planned
+primary), below `sm` only dots, and the day list carries the detail. Loading shows skeletons; with no class at
+all an empty state explains the feature and offers «Добавить занятие».
+
+### 7b.2 Add and detail
+**«Добавить занятие»** (centred dialog on desktop, sheet on a phone): optional title (placeholder «Занятие с
+учителем»), date (prefilled with the selected day), start time, length as chips 30/45/60/90/120 min plus a
+free minutes field (5–600), format Индивидуальное / Групповое. **Detail** (same dialog component): status chips
+Запланировано / Состоялось / Пропущено; «Фактическая длительность» (placeholder = planned; empty or «По
+плану» clears it; 0–600); notes «Что мы учили» (≤ 8000, saved on blur with a visible «Сохранено»); inline
+two-step delete («Удалить занятие вместе с заметками?», disarms after ~5 s, focus on «Отмена»). A planned class
+that has already started shows, in the day list, a quiet «Отметьте, состоялось ли: [Состоялось] [Пропущено]».
+
+### 7b.3 «Что повторить»
+Enabled only when the notes have ≥ 10 characters; it saves the notes first, then asks `POST /api/classes/:id/suggest`
+(UI locale). The result is up to five grammar topics, each a link to `/grammar?topic=<code>` with a one-line
+reason and a progress chip (не начато / в процессе / пройдено), under the label «Это подсказка, а не вердикт»
+and the source: «Подсказка: <модель>» or «Подсказка: по ключевым словам, без модели». Works with no LLM. It
+suggests only: no card, gloss or schedule is created or changed. Errors through `describeError`
+(`errors.classes*`).
+
+---
+
 ## 8. Grammar
 
 ```
@@ -1661,6 +1699,8 @@ changing MODE — map to topic, topic to map — **pushes**, so Back returns you
 topics in the rail **replaces**, so browsing ten does not cost ten Back presses to leave; and a
 `watch` on `route.query.topic` drives the screen, because pushes nothing listens to are worse
 than no pushes at all.
+
+Lesson text (`RuleCard`) is split on blank lines: `#` starts a heading, a block starting with `> ` is a «Запомнить / Remember» callout (one-sentence key rule; the `> ` is stripped from each line), anything else is a paragraph.
 
 ---
 

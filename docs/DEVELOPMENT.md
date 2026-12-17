@@ -43,7 +43,8 @@ reads as "the button is still not there".
 | `make test-backend` / `make test-frontend` | Either half. |
 | `make lint` / `make fmt` | gofmt + `go vet` + oxlint/eslint; or rewrite in place. |
 | `make langpack` | Rebuilds `data/langpack-hu-v1.sqlite` (see the caveats below). |
-| `make refresh-curriculum` (alias `make refresh`) | Rewrites the lessons, features and course in an existing pack. Seconds, no downloads. Stop the server first. |
+| `make refresh-curriculum` (alias `make refresh`) | Rewrites features, course and topic structure in an existing pack (lesson prose is overlaid from `lessons.json`, see `make lessons`). Seconds, no downloads. Stop the server first. |
+| `make lessons` / `make lessons-check` | `lessons`: exports `pipeline/lessons.py` to the committed `backend/internal/curriculum/lessons.json`, which the binary overlays on the pack's lesson text ([ADR-103](../.claude/DECISIONS.md#adr-103)); `lessons-check`: fails when it is stale. Editing a lesson needs no `make refresh`/`make starter`. |
 | `make texts` / `make texts-check` | `texts`: validates `langpack/texts/*.json` against `$(PACK)` (read-only) and rewrites the committed `backend/internal/readsets/catalog.json` the binary embeds ([ADR-076](../.claude/DECISIONS.md#adr-076)); `texts-check`: fails when that file is stale (no pack needed). Edit texts, `make texts`, commit, deploy: no `make refresh`. |
 | `make voices` | Fetches the three CC0 Piper voice models (the same files are committed in `langpack/voices` by the owner). |
 | `make tts` | Runs the Piper speech component on `http://localhost:5000` from the **local vendored tree** (no download): `go run ./cmd/tanulom component run tts --host 127.0.0.1 --port 5000 --data-dir .tts-data --voices-dir langpack/voices --tts-runtime-dir services/tts/vendor`. The first start unpacks ≈ 430 MB into the gitignored `.tts-data/` (`TTS_SCRATCH=` to move it); Ctrl-C stops it. |
@@ -124,8 +125,10 @@ installs its embedded starter pack into the data directory on first boot. It is 
 of GB of scratch space; it is built on a workstation — CI does not build packs, it tests
 against the embedded starter.
 
-**Editing content does not cost a rebuild.** The lessons (`pipeline/lessons.py`), the feature
-inventory and the course are pure Python literals, so
+**Editing content does not cost a rebuild.** Lesson prose (`pipeline/lessons.py`) reaches every
+install through an embedded catalogue (ADR-103): edit it, run `make lessons`, commit
+`backend/internal/curriculum/lessons.json` — no pack rewrite, no `make starter`. The feature
+inventory, the course and the topic structure are pure Python literals too:
 `make refresh-curriculum` rewrites those tables in an existing pack in seconds. Stop the server
 first — the app treats a pack as read-only and this is a build step writing to one — and then
 run `make starter` and commit, or the binary goes on shipping the old text.

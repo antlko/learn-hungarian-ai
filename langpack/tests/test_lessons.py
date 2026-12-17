@@ -37,3 +37,10 @@ def test_lessons_has_no_orphans():
     codes = {t.code for t in curriculum.TOPICS}
     orphans = sorted(set(lessons.LESSONS) - codes)
     assert orphans == [], f"lessons for unknown topics: {orphans}"
+
+
+def test_lessons_catalog_in_sync():
+    """The committed backend/internal/curriculum/lessons.json equals a re-export of
+    lessons.py (ADR-103): editing a lesson without `make lessons` fails here."""
+    from pipeline import lessons_export
+    assert lessons_export.check_export(), "run `make lessons` and commit backend/internal/curriculum/lessons.json"

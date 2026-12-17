@@ -5,6 +5,17 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.16.0] — 2026-12-17 — Grammar that explains itself; lessons with a teacher
+
+### Changed
+- **All 33 grammar lessons rewritten (ru + en).** Every suffix now says what it means, the question it answers, when it is used and when it is not, how common it is (every day / mostly written / recognise only), the mistake a Russian speaker typically makes, and shows an example with a gloss. New: what `-ban/-ben`, `-nak/-nek`, `-tól/-hoz` mean and how to choose `-ban` vs `-on` (a 3×3 grid with the where/to/from questions); why Hungarian has no prepositions; the `-ik` verbs and the irregular present and past (jöttél, ivott, aludt); `-nk/-unk` and the j in `-ja/-juk`; kérem vs kérek; collective numerals (negyvenen), `-kor/-ig/-ra` on numbers (kettőig, órakor), ordinals in a case (másodiknak); sok/kevés with the accusative (sokat); the oddly formed nouns (tó→tavak, idő→időt, fiú→fiút).
+- **Errors fixed in the old text**, among them: vowel-harmony rounding follows the last vowel (ünnepen, not ünnepön), `ti` is the informal plural «вы», «negyed négy» is 3:15, «Pétert látom» (a name is definite), the `-tt-` rule of the past tense, `mint` + case, and the claim that `-vá` is unlike `-val`.
+- Each lesson opens with a **«Запомнить» callout** holding the one-sentence key rule. A lesson block starting with `> ` renders as that callout.
+
+### Added
+- **Lessons reach every install on deploy** (ADR-103). Lesson prose is exported to `backend/internal/curriculum/lessons.json`, embedded in the binary and laid over the pack's text, so a new image updates the lessons of existing installs without `make refresh-curriculum` or `make starter`. After editing `lessons.py` run `make lessons`; a test fails if you forget. The AI tutor reads the same text.
+- **«Занятия» — a schedule of live lessons with a teacher** (ADR-104). A month calendar where you mark a class (date, start time, planned length, individual or group), then mark it held or skipped, correct the real length by hand, and write what you studied. «Что повторить» suggests up to five app grammar topics from your notes, linking to the lessons: by your configured model when there is one, otherwise by keywords, and always labelled. Codes are checked against the real curriculum; nothing is minted, nothing touches the schedule of reviews. The hours you enter stay on this screen: they do not count towards the streak or the stars. Classes are part of the profile export (`class_session`, migration 00028). Endpoints: `GET/POST /api/classes`, `GET/PATCH/DELETE /api/classes/:id`, `POST /api/classes/:id/suggest`.
+
 ## [1.15.0] — 2026-12-17 — Review without new words
 
 ### Added

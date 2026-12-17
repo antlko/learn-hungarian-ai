@@ -225,6 +225,13 @@ whole file. Each rule is here because breaking it caused a real bug.
   and checked text; the browser renders `segments` by interpolation, never `v-html`, and never
   handles offsets. The prompt never contains the word `ONLY` (a test pins it). The lesson link is
   emitted only when the topic exists in the installed pack.
+- **The class diary mints nothing and claims no time.** `class_session` («Занятия», live lessons with a
+  teacher) has no path to `note`, `card`, `user_gloss`, either state space, `review_log`,
+  `practice_log` or `daily_log`/streak/stars: class minutes are typed by hand and shown only on that
+  screen's own totals, never as measured practice. «Что повторить» is a suggestion — labelled
+  `model`/`keywords`, codes validated against the loaded curriculum, empty when nothing matches —
+  and works with the model off. `handlers_classes_test.go` counts the tables around every route
+  ([ADR-104](../.claude/DECISIONS.md#adr-104)).
 - **The grammar tutor explains; it mints nothing.** No code path from `tutor_message` to `note`,
   `card`, `user_gloss` or either state space — `handlers_tutor_test.go` counts those tables
   before and after a question. Every answer names its model and lists the backticked Hungarian

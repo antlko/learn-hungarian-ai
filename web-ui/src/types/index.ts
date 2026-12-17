@@ -2301,3 +2301,67 @@ export interface ExamMockQuestion {
   topic: string
   quiz: ExamQuizQuestion
 }
+
+// ── «Занятия» (live lessons with a teacher) — mirrors backend/internal/api/dto.go ──
+// Dates are plain zero-padded 'YYYY-MM-DD', times 'HH:MM' (24 h), both local; no time zone.
+
+export type ClassKind = 'individual' | 'group'
+export type ClassStatus = 'planned' | 'held' | 'skipped'
+export type ClassTopicStatus = 'notStarted' | 'inProgress' | 'done'
+
+export interface ClassSuggestionItem {
+  code: string
+  title: string
+  reason: string
+  status: ClassTopicStatus
+}
+
+export interface ClassSuggestions {
+  /** 'keywords' = deterministic ranking with no model; `model` is then empty. */
+  source: 'model' | 'keywords'
+  model: string
+  generatedAt: string
+  items: ClassSuggestionItem[]
+}
+
+export interface ClassSession {
+  id: number
+  title: string
+  kind: ClassKind
+  date: string
+  startTime: string
+  plannedMin: number
+  actualMin: number | null
+  effectiveMin: number
+  status: ClassStatus
+  notes: string
+  suggestions: ClassSuggestions | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface ClassesResponse {
+  items: ClassSession[]
+  totals: { count: number; heldCount: number; plannedMin: number; heldMin: number }
+}
+
+export interface ClassCreateRequest {
+  title?: string
+  kind?: ClassKind
+  date: string
+  startTime: string
+  plannedMin: number
+  notes?: string
+}
+
+export interface ClassPatchRequest {
+  title?: string
+  kind?: ClassKind
+  date?: string
+  startTime?: string
+  plannedMin?: number
+  actualMin?: number
+  clearActualMin?: boolean
+  status?: ClassStatus
+  notes?: string
+}

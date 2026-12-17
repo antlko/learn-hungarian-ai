@@ -111,7 +111,7 @@ never dropped — so the model always sees at least the head of the lesson.
 | # | block | source | budget (chars) |
 |---|---|---|---|
 | 1 | system rules, in the answer language | `internal/tutor/prompts/system_{en,ru}.md` | as written (~2,400 in Russian, ~2,000 in English) |
-| 2 | «УРОК ИЗ ПРИЛОЖЕНИЯ» / "THE LESSON THE APP TEACHES" | `grammar_topic.explain_md_*` | 3,600 |
+| 2 | «УРОК ИЗ ПРИЛОЖЕНИЯ» / "THE LESSON THE APP TEACHES" | `grammar_topic.explain_md_*` (overlaid from the embedded lesson catalogue, ADR-103) | 3,600 |
 | 2b | «КАРТОЧКА» / "CARD" — the review card the question is about ([ADR-034]): sentence + translation with its label, word, dictionary form, glosses, graded features with labels and allomorphs, typed vs expected, the diff's class; before the answer the answer is withheld and the block says so first | `tutor.CardContext` (`card.go`), built by `handlers_tutor.go:tutorCard` from the card, the note and the queue's own decorators | 1,600 (the reference drops to 2,000 when present) |
 | 3 | features: id · label · allomorphs by harmony class · one-line note | `morph_feature` | 1,200 |
 | 4 | this learner: accuracy over N answers per feature (or "N answers, too few"), last 3 wrong cloze forms | `srs.Mastery`, `review_log.answer` | 700 |

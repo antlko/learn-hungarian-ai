@@ -583,3 +583,84 @@ type ExamMockQuestionDTO struct {
 type ExamCultureMockResponse struct {
 	Questions []ExamMockQuestionDTO `json:"questions"`
 }
+
+// «Занятия» (ADR-104): live classes with a teacher.
+
+// ClassSessionDTO is one class. Suggestions is nil until the learner asks.
+type ClassSessionDTO struct {
+	ID           int64           `json:"id"`
+	Title        string          `json:"title"`
+	Kind         string          `json:"kind"` // individual | group
+	Date         string          `json:"date"` // YYYY-MM-DD
+	StartTime    string          `json:"startTime"`
+	PlannedMin   int             `json:"plannedMin"`
+	ActualMin    *int            `json:"actualMin"`
+	EffectiveMin int             `json:"effectiveMin"`
+	Status       string          `json:"status"` // planned | held | skipped
+	Notes        string          `json:"notes"`
+	Suggestions  *SuggestionsDTO `json:"suggestions"`
+	CreatedAt    string          `json:"createdAt"`
+	UpdatedAt    string          `json:"updatedAt"`
+}
+
+// ClassTotalsDTO sums a listed range. PlannedMin counts planned and held
+// classes (a skipped one is not time the learner meant to spend); HeldMin
+// counts held classes at their effective length.
+type ClassTotalsDTO struct {
+	Count      int `json:"count"`
+	HeldCount  int `json:"heldCount"`
+	PlannedMin int `json:"plannedMin"`
+	HeldMin    int `json:"heldMin"`
+}
+
+// ClassListResponse is GET /api/classes.
+type ClassListResponse struct {
+	Items  []ClassSessionDTO `json:"items"`
+	Totals ClassTotalsDTO    `json:"totals"`
+}
+
+// ClassCreateRequest is POST /api/classes.
+type ClassCreateRequest struct {
+	Title      string `json:"title"`
+	Kind       string `json:"kind"`
+	Date       string `json:"date"`
+	StartTime  string `json:"startTime"`
+	PlannedMin int    `json:"plannedMin"`
+	Notes      string `json:"notes"`
+}
+
+// ClassPatchRequest is PATCH /api/classes/:id; absent fields stay as they were.
+type ClassPatchRequest struct {
+	Title          *string `json:"title"`
+	Kind           *string `json:"kind"`
+	Date           *string `json:"date"`
+	StartTime      *string `json:"startTime"`
+	PlannedMin     *int    `json:"plannedMin"`
+	ActualMin      *int    `json:"actualMin"`
+	ClearActualMin bool    `json:"clearActualMin"`
+	Status         *string `json:"status"`
+	Notes          *string `json:"notes"`
+}
+
+// ClassSuggestRequest is POST /api/classes/:id/suggest.
+type ClassSuggestRequest struct {
+	Lang string `json:"lang"`
+}
+
+// SuggestionsDTO is the «what to review» answer: a suggestion, labelled with
+// where it came from. Source is "model" (Model names it) or "keywords".
+type SuggestionsDTO struct {
+	Source      string              `json:"source"`
+	Model       string              `json:"model"`
+	GeneratedAt string              `json:"generatedAt"`
+	Items       []SuggestionItemDTO `json:"items"`
+}
+
+// SuggestionItemDTO is one topic to look at. Status is the learner's position
+// when the suggestion was made: notStarted | inProgress | done.
+type SuggestionItemDTO struct {
+	Code   string `json:"code"`
+	Title  string `json:"title"`
+	Reason string `json:"reason"`
+	Status string `json:"status"`
+}

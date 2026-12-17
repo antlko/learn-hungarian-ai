@@ -65,6 +65,7 @@ const routes: RouteRecordRaw[] = [
   // «Письмо» (ADR-085): pieces list and the editor with its checks.
   { path: '/write', name: 'write', component: () => import('@/views/WritingListView.vue') },
   { path: '/write/:id(\\d+)', name: 'write-piece', component: () => import('@/views/WritingView.vue') },
+  { path: '/classes', name: 'classes', component: () => import('@/views/ClassesView.vue') },
   // «Подготовка к экзамену» (ADR-096): the list, a mock ticket, one ticket.
   { path: '/exam', name: 'exam', component: () => import('@/views/ExamView.vue') },
   {
