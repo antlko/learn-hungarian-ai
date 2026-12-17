@@ -15,6 +15,7 @@ import SpellingList from '@/components/progress/SpellingList.vue'
 import WordProgressChart from '@/components/progress/WordProgressChart.vue'
 import { api } from '@/api'
 import { describeError } from '@/lib/errors'
+import { formatWorked } from '@/lib/duration'
 import { useCurriculumStore } from '@/stores/curriculum'
 import { useFeaturesStore } from '@/stores/features'
 import { useMilestoneStore } from '@/stores/milestone'
@@ -348,6 +349,17 @@ function cpState(status: 'passed' | 'failed') {
           class="card-in"
           style="--i: 2"
         />
+        <StatCard
+          tint="blush"
+          :label="$t('today.stats.total')"
+          :value="formatWorked(overview.totals?.activeMs ?? 0, t)"
+          class="card-in"
+          style="--i: 3"
+        >
+          <p class="text-xs tabular-nums text-muted-foreground">
+            {{ $t('today.stats.totalDays', overview.totals?.activeDays ?? 0) }}
+          </p>
+        </StatCard>
         <StatCard
           v-if="tally.solid || tally.shaky"
           tint="cream"

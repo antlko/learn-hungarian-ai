@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { Flame } from '@lucide/vue'
 import { buttonVariants } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -9,6 +10,7 @@ import { Illustration } from '@/components/art'
 import StatCard from '@/components/visual/StatCard.vue'
 import MiniBars from '@/components/visual/MiniBars.vue'
 import StarRow from '@/components/common/StarRow.vue'
+import { formatWorked } from '@/lib/duration'
 import { starThresholds } from '@/lib/stars'
 import { cn } from '@/lib/utils'
 import { useUiStore } from '@/stores/ui'
@@ -32,6 +34,7 @@ const props = defineProps<{
 }>()
 
 const ui = useUiStore()
+const { t } = useI18n()
 
 const dueNow = computed(() => props.overview?.queue?.dueNow ?? props.overview?.dueNow ?? 0)
 const newCount = computed(() => props.newToday ?? props.overview?.queue?.newNotes ?? 0)
@@ -60,6 +63,9 @@ const streakPct = computed(() =>
   minutesGoal.value > 0 ? Math.min(100, (thresholds.value[0] / minutesGoal.value) * 100) : 0,
 )
 const starsToday = computed(() => props.overview?.streak.starsToday ?? 0)
+
+const totalLabel = computed(() => formatWorked(props.overview?.totals?.activeMs ?? 0, t))
+const totalDays = computed(() => props.overview?.totals?.activeDays ?? 0)
 
 const levelPct = computed(() => Math.round((props.level?.coverage ?? 0) * 100))
 
@@ -154,6 +160,17 @@ const bars = computed(() => {
       </p>
     </StatCard>
 
+    <!-- (c2) all time worked, ever: a plain accumulation, never a goal -->
+    <StatCard
+      tint="mist"
+      :label="$t('today.stats.total')"
+      :value="totalLabel"
+      class="card-in !p-4 [&_.text-3xl]:text-2xl"
+      :style="{ '--i': 3 }"
+    >
+      <p class="text-xs tabular-nums text-foreground">{{ $t('today.stats.totalDays', totalDays) }}</p>
+    </StatCard>
+
     <!-- (d) level -->
     <StatCard
       v-if="level"
@@ -161,7 +178,7 @@ const bars = computed(() => {
       :label="$t('today.stats.level')"
       :value="level.label"
       class="card-in !p-4 [&_.text-3xl]:text-2xl"
-      :style="{ '--i': 3 }"
+      :style="{ '--i': 4 }"
     >
       <p class="flex items-center gap-1 text-xs text-foreground">
         {{ $t('level.short', { pct: levelPct }) }}
@@ -170,7 +187,7 @@ const bars = computed(() => {
     </StatCard>
 
     <!-- (e) the week, as text-labelled bars; not on a phone -->
-    <Card variant="quiet" class="card-in p-4" :style="{ '--i': 4 }">
+    <Card variant="quiet" class="card-in p-4" :style="{ '--i': 5 }">
       <p class="mb-2 text-sm text-muted-foreground">{{ $t('today.stats.week') }}</p>
       <MiniBars :bars="bars" :unit="$t('today.stats.min')" :title="$t('today.stats.week')" />
     </Card>

@@ -345,7 +345,12 @@
       "streakFrom": "Streak: from {n} min (the tick)",
       "level": "Level",
       "week": "Minutes per day",
-      "min": "min"
+      "min": "min",
+      "total": "Time studied",
+      "totalDH": "{d} d {h} h",
+      "totalHM": "{h} h {m} min",
+      "totalM": "{m} min",
+      "totalDays": "on {n} day of practice | on {n} days of practice"
     },
     "ready": { "title": "Ready for the next unit?", "add": "Add words", "later": "Later" },
     "stars": {

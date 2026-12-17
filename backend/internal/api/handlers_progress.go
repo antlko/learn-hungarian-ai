@@ -70,8 +70,10 @@ type OverviewResponse struct {
 	// coordinate system, that the review screen's tabs show (ADR-021). DueNow
 	// duplicates Queue.DueNow so existing clients keep a number that is now
 	// honest instead of the raw unburied card count it used to be.
-	Queue          srs.Breakdown      `json:"queue"`
-	DueNow         int                `json:"dueNow"`
+	Queue  srs.Breakdown `json:"queue"`
+	DueNow int           `json:"dueNow"`
+	// Totals is all time worked, ever (daily_log.active_ms summed).
+	Totals         stats.Totals       `json:"totals"`
 	DailyMinutes   int                `json:"dailyMinutes"`
 	StreakMinutes  int                `json:"streakMinutes"`
 	ListeningHours float64            `json:"listeningHours"`
@@ -196,6 +198,9 @@ func (s *Server) handleOverview(c fiber.Ctx) error {
 	}
 	out.Streak = stats.ComputeStreak(days, today, cfg.Review.StreakMinutes, cfg.Review.DailyMinutes)
 	if out.Streak.StarsTotal, err = st.StarsTotal(u.ID, cfg.Review.StreakMinutes, cfg.Review.DailyMinutes); err != nil {
+		return err
+	}
+	if out.Totals, err = st.Totals(u.ID); err != nil {
 		return err
 	}
 	for _, d := range days {

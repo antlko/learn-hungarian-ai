@@ -207,6 +207,26 @@ func (s *Store) StarsTotal(userID int64, streakMinutes, goalMinutes int) (int, e
 	return n, rows.Err()
 }
 
+// Totals is the whole-ledger sum of time worked: every `active_ms` ever
+// recorded, and the number of days that have any. Not a score and not a goal —
+// a plain accumulation of measured activity, shown on Today.
+type Totals struct {
+	ActiveMs   int64 `json:"activeMs"`
+	ActiveDays int   `json:"activeDays"`
+}
+
+// Totals sums the ledger over all days, not just the recent window.
+func (s *Store) Totals(userID int64) (Totals, error) {
+	var t Totals
+	err := s.db.QueryRow(`
+		SELECT COALESCE(SUM(active_ms),0), COALESCE(SUM(active_ms > 0),0)
+		  FROM daily_log WHERE user_id = ?`, userID).Scan(&t.ActiveMs, &t.ActiveDays)
+	if err != nil {
+		return Totals{}, fmt.Errorf("ledger totals: %w", err)
+	}
+	return t, nil
+}
+
 // ListeningHours is the learner's accumulated listening volume — the figure
 // that unlocks the word-order topics. [R15]
 //

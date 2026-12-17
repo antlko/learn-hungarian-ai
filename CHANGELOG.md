@@ -5,6 +5,11 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.17.0] — 2026-12-17 — All time worked
+
+### Added
+- **«Всего занимался» — all the time you have worked, ever,** on Today (the statistics column) and on Progress (the tiles). One phrase («45 мин», «12 ч 30 мин», «3 дн 4 ч») and, under it, the number of days you studied. It is the same measured time that the streak and the stars count — reviews, practice, listening, reading and writing — summed over the whole history, not just the last 90 days. A plain accumulation: no goal, nothing to reach. `GET /api/stats/overview` carries it as `totals {activeMs, activeDays}`.
+
 ## [1.16.0] — 2026-12-17 — Grammar that explains itself; lessons with a teacher
 
 ### Changed

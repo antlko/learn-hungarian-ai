@@ -1456,6 +1456,8 @@ export interface Overview {
     starsToday: number
     starsTotal: number
   }
+  /** All time worked, ever: `activeMs` summed over the whole ledger. */
+  totals: { activeMs: number; activeDays: number }
   today: DailyLedger
   /**
    * Free practice, reported SEPARATELY from reviews because it means something

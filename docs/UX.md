@@ -301,7 +301,7 @@ the staggered `card-in`: **«К повторению»** (mist; due now, counted
 illustration and «На сегодня всё» instead — rest, not a reward); **«В колоде»** (sage; total and
 four chips from `GET /api/stats/deck`: новое · учу · повторяю = young + relearning · закреплено =
 mature + known; hidden until the endpoint answers); **«Серия»** (cream; the streak — a day counts from `streakMinutes`, 15 — today's minutes «12 из 90 мин» on a thin bar toward the daily goal with a tick at the streak minutes, the line «Серия: от 15 мин», today's stars as three outline/filled `Star` icons with «звёзд: N из 3» and «звёзды при 15 · 53 · 90 мин»; ADR-102); **«Уровень»** (blush;
-«A1.1», «≈N% слов текста» and an `InfoTip` with the method sentence; text on blush is ink); and a
+«A1.1», «≈N% слов текста» and an `InfoTip` with the method sentence; text on blush is ink); a mist **«Всего занимался»** (all time worked, ever: `overview.totals.activeMs` formatted «45 мин» / «12 ч 30 мин» / «3 дн 4 ч», under it «за N дней занятий»; a plain accumulation, no goal — Progress already has the calendar); and a
 white **«Минуты по дням»** `MiniBars` for the last 7 days (text labels, no goal line).
 
 **The path and the soft gate (ADR-058/059).** `unitPhase.computeGate` runs client-side over
