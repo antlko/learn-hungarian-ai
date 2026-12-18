@@ -474,6 +474,10 @@ export const api = {
   writingTime: (seconds: number) =>
     http.post<{ seconds: number; activeMs: number }>('/api/writing/time', { seconds }),
 
+  /** Time with a grammar lesson open; credited to the day's minutes only (ADR-105). */
+  grammarTime: (seconds: number) =>
+    http.post<{ seconds: number; activeMs: number }>('/api/grammar/time', { seconds }),
+
   /**
    * Whether a model can write a dictionary entry, and which one. Asked BEFORE
    * the button is offered: offering it and then failing is the pattern ADR-001

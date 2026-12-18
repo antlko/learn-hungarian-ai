@@ -17,6 +17,8 @@ import TopicMap from '@/components/grammar/TopicMap.vue'
 import TutorPanel from '@/components/grammar/TutorPanel.vue'
 import FeatureChips from '@/components/review/FeatureChips.vue'
 import MorphemeDiff from '@/components/review/MorphemeDiff.vue'
+import { useActiveTime } from '@/composables/useActiveTime'
+import { api } from '@/api'
 import { prefersReducedMotion } from '@/lib/motion'
 import { play } from '@/lib/sound'
 import { useCurriculumStore } from '@/stores/curriculum'
@@ -132,6 +134,15 @@ function drillsLead(t?: Topic | null): boolean {
 
 /** The tutor's side column. Off by default — it is a question, not a step. */
 const tutorOpen = ref(false)
+
+// Time with a lesson open counts toward the day's minutes (ADR-105). Not while
+// practising: drill answers already report their own duration, and the same
+// seconds must not land twice.
+useActiveTime({
+  report: (seconds) => api.grammarTime(seconds),
+  idleAfterMs: 120_000, // left the page open and walked away: the clock stops after 2 min
+  enabled: () => !!topic.value && !!store.detail && !practising.value,
+})
 
 const topic = computed(() => store.activeTopic)
 const title = computed(() =>

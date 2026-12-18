@@ -5,6 +5,12 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.19.0] — 2026-12-18 — Self-study and grammar time
+
+### Added
+- **«Самостоятельное» — log time you studied on your own.** A third format in «Занятия» next to individual and group, plus a «Записать самостоятельное» button on the page. Pick the date and the length; on today the start time is set so the entry ends now and counts at once. It goes into «Всего занимался», the streak and the stars like any class, and leaves them if deleted. Migration 00030 widens the `kind` check.
+- **Time on a grammar lesson now counts.** While a topic's lesson is open, the minutes go into the day (`POST /api/grammar/time`, ADR-105). Only while the tab is visible and you are doing something: after 2 minutes without a scroll, click or key the clock stops, and every report is capped at 60 s on the server, so a tab left open adds almost nothing. The exercises are not counted here — each answer already reports its own time.
+
 ## [1.18.0] — 2026-12-17 — Classes count by themselves
 
 ### Changed

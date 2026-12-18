@@ -1400,7 +1400,7 @@ all an empty state explains the feature and offers «Добавить занят
 ### 7b.2 Add and detail
 **«Добавить занятие»** (centred dialog on desktop, sheet on a phone): optional title (placeholder «Занятие с
 учителем»), date (prefilled with the selected day), start time, length as chips 30/45/60/90/120 min plus a
-free minutes field (5–600), format Индивидуальное / Групповое. **Detail** (same dialog component): status as plain text
+free minutes field (5–600), format Индивидуальное / Групповое / Самостоятельное (own study: on today the start time defaults to «ends now», so it counts at once; header button «Записать самостоятельное» opens the dialog with this format preselected). **Detail** (same dialog component): status as plain text
 (Запланировано / Состоялось, derived from the clock); «Фактическая длительность» (placeholder = planned; empty or «По
 плану» clears it; 0–600); notes «Что мы учили» (≤ 8000, saved on blur with a visible «Сохранено»); inline
 two-step delete («Удалить занятие вместе с заметками?», disarms after ~5 s, focus on «Отмена»). A planned class

@@ -2307,7 +2307,7 @@ export interface ExamMockQuestion {
 // ── «Занятия» (live lessons with a teacher) — mirrors backend/internal/api/dto.go ──
 // Dates are plain zero-padded 'YYYY-MM-DD', times 'HH:MM' (24 h), both local; no time zone.
 
-export type ClassKind = 'individual' | 'group'
+export type ClassKind = 'individual' | 'group' | 'self'
 export type ClassStatus = 'planned' | 'held'
 export type ClassTopicStatus = 'notStarted' | 'inProgress' | 'done'
 

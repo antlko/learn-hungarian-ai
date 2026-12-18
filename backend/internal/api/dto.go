@@ -590,7 +590,7 @@ type ExamCultureMockResponse struct {
 type ClassSessionDTO struct {
 	ID           int64           `json:"id"`
 	Title        string          `json:"title"`
-	Kind         string          `json:"kind"` // individual | group
+	Kind         string          `json:"kind"` // individual | group | self
 	Date         string          `json:"date"` // YYYY-MM-DD
 	StartTime    string          `json:"startTime"`
 	PlannedMin   int             `json:"plannedMin"`

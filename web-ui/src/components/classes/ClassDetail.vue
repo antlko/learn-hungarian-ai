@@ -54,7 +54,7 @@ const when = computed(() => {
   )
   return `${d}, ${props.item.startTime}`
 })
-const heading = computed(() => props.item?.title || t('classes.defaultTitle'))
+const heading = computed(() => props.item?.title || t(props.item?.kind === 'self' ? 'classes.defaultSelfTitle' : 'classes.defaultTitle'))
 const canSuggest = computed(() => notes.value.trim().length >= NOTES_MIN_FOR_SUGGEST)
 
 async function patch(body: ClassPatchRequest): Promise<ClassSession | null> {

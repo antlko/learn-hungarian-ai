@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { CalendarDays, Plus } from '@lucide/vue'
+import { CalendarDays, Plus, Timer } from '@lucide/vue'
 import AddClassDialog from '@/components/classes/AddClassDialog.vue'
 import ClassCalendar from '@/components/classes/ClassCalendar.vue'
 import ClassDetail from '@/components/classes/ClassDetail.vue'
@@ -24,7 +24,7 @@ import {
 } from '@/lib/classes'
 import { describeError } from '@/lib/errors'
 import { useUiStore } from '@/stores/ui'
-import type { ClassSession, ClassStatus } from '@/types'
+import type { ClassKind, ClassSession, ClassStatus } from '@/types'
 
 /**
  * «Занятия» (docs/UX.md §7b): a month calendar of live lessons with a teacher,
@@ -41,6 +41,7 @@ const items = ref<ClassSession[] | null>(null)
 const upcoming = ref<ClassSession[]>([])
 const error = ref('')
 const adding = ref(false)
+const addKind = ref<ClassKind>('individual')
 const openId = ref<number | null>(null)
 const editing = ref<ClassSession | null>(null)
 
@@ -130,6 +131,10 @@ function onDeleted(id: number) {
   items.value = (items.value ?? []).filter((c) => c.id !== id)
   upcoming.value = upcoming.value.filter((c) => c.id !== id)
 }
+function openAdd(kind: ClassKind = 'individual') {
+  addKind.value = kind
+  adding.value = true
+}
 function startEdit() {
   editing.value = opened.value
   openId.value = null
@@ -158,7 +163,8 @@ const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : 'outline')
   <div class="flex flex-col gap-6">
     <PageHeader :title="t('classes.title')" :subtitle="t('classes.subtitle')">
       <template #actions>
-        <Button @click="adding = true"><Plus class="size-4" aria-hidden="true" />{{ t('classes.add') }}</Button>
+        <Button variant="outline" @click="openAdd('self')"><Timer class="size-4" aria-hidden="true" />{{ t('classes.logSelf') }}</Button>
+        <Button @click="openAdd()"><Plus class="size-4" aria-hidden="true" />{{ t('classes.add') }}</Button>
       </template>
     </PageHeader>
 
@@ -203,7 +209,7 @@ const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : 'outline')
           :title="t('classes.emptyTitle')"
           :body="t('classes.emptyBody')"
         >
-          <Button @click="adding = true"><Plus class="size-4" aria-hidden="true" />{{ t('classes.add') }}</Button>
+          <Button @click="openAdd()"><Plus class="size-4" aria-hidden="true" />{{ t('classes.add') }}</Button>
         </EmptyState>
         <p v-else-if="!dayItems.length" class="text-sm text-muted-foreground">{{ t('classes.dayEmpty') }}</p>
         <ul v-else class="flex flex-col gap-2">
@@ -215,7 +221,7 @@ const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : 'outline')
                 @click="openId = c.id"
               >
                 <span class="font-medium">
-                  <span class="tabular-nums">{{ c.startTime }}</span> · {{ c.title || t('classes.defaultTitle') }}
+                  <span class="tabular-nums">{{ c.startTime }}</span> · {{ c.title || t(c.kind === 'self' ? 'classes.defaultSelfTitle' : 'classes.defaultTitle') }}
                 </span>
                 <span class="flex items-center gap-2 text-xs text-muted-foreground">
                   {{ t(`classes.kind.${c.kind}`) }} · {{ fmt(c.effectiveMin) }}
@@ -238,7 +244,7 @@ const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : 'outline')
             >
               <span class="text-sm">
                 {{ shortDay(c.date) }}, <span class="tabular-nums">{{ c.startTime }}</span>
-                · {{ c.title || t('classes.defaultTitle') }}
+                · {{ c.title || t(c.kind === 'self' ? 'classes.defaultSelfTitle' : 'classes.defaultTitle') }}
               </span>
               <span class="text-xs text-muted-foreground tabular-nums">{{ fmt(c.effectiveMin) }}</span>
             </button>
@@ -249,7 +255,7 @@ const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : 'outline')
       <p class="text-xs text-muted-foreground">{{ t('classes.honest') }}</p>
     </template>
 
-    <AddClassDialog :open="adding" :date="selected" @close="adding = false" @created="onCreated" />
+    <AddClassDialog :open="adding" :date="selected" :kind="addKind" @close="adding = false" @created="onCreated" />
     <AddClassDialog :open="!!editing" :date="selected" :item="editing" @close="cancelEdit" @saved="onSaved" />
     <ClassDetail :item="opened" @close="openId = null" @updated="onUpdated" @deleted="onDeleted" @edit="startEdit" />
   </div>

@@ -86,11 +86,11 @@ func (s *Server) handleReadingProgress(c fiber.Ctx) error {
 	return c.JSON(ReadingProgressResponse{Seconds: req.Seconds, ActiveMs: activeMs})
 }
 
-// handleWritingTime is POST /api/writing/time: seconds with a piece of writing
-// open, credited to the day's active minutes and nothing else (no read_s, no
+// handleScreenTime is POST /api/writing/time and POST /api/grammar/time:
+// seconds with a piece of writing (or a grammar lesson) open, credited to the day's active minutes and nothing else (no read_s, no
 // due_left — the same RecordPractice upsert free practice uses). Same 60 s
 // clamp per report as reading. ADR-102.
-func (s *Server) handleWritingTime(c fiber.Ctx) error {
+func (s *Server) handleScreenTime(c fiber.Ctx) error {
 	u, err := mustUser(c)
 	if err != nil {
 		return err

@@ -514,7 +514,8 @@ func (s *Server) buildApp() *fiber.App {
 	// «Письмо» (ADR-085): pieces of writing and the checks on them. Per-user,
 	// any signed-in learner; nothing here creates a card (a test counts).
 	api.Get("/writing/topics", s.requireAuth, s.handleWritingTopics)
-	api.Post("/writing/time", s.requireAuth, s.handleWritingTime)
+	api.Post("/writing/time", s.requireAuth, s.handleScreenTime)
+	api.Post("/grammar/time", s.requireAuth, s.handleScreenTime)
 	api.Post("/writing/checks/stop", s.requireAuth, s.handleWritingCheckStop)
 	api.Get("/writing", s.requireAuth, s.handleWritingList)
 	api.Post("/writing", s.requireAuth, s.handleWritingCreate)

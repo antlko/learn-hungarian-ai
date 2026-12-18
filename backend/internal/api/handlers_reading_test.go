@@ -132,6 +132,21 @@ func TestWritingTimeCountsMinutesOnly(t *testing.T) {
 	}
 }
 
+// Grammar time (ADR-105): same credit as writing time, a separate route.
+func TestGrammarTimeCountsMinutesOnly(t *testing.T) {
+	t.Parallel()
+	_, c := newPackedServer(t)
+	var out ReadingProgressResponse
+	if resp := c.json(http.MethodPost, "/api/grammar/time", map[string]any{"seconds": 30}, &out); resp.StatusCode != http.StatusOK {
+		t.Fatalf("POST /api/grammar/time: %d", resp.StatusCode)
+	}
+	var ov OverviewResponse
+	c.json(http.MethodGet, "/api/stats/overview", nil, &ov)
+	if ov.Today.ActiveMs != 30_000 || ov.Today.ReadS != 0 {
+		t.Errorf("ledger: activeMs=%d readS=%v, want 30000 / 0", ov.Today.ActiveMs, ov.Today.ReadS)
+	}
+}
+
 // Stars and the streak are separate measures (ADR-102): 20 minutes keeps the
 // streak and earns the first star; the goal (90) earns the third.
 func TestStreakMinutesAndStars(t *testing.T) {

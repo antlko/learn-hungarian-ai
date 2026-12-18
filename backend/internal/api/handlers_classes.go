@@ -70,7 +70,7 @@ func validateClass(c db.ClassSession) error {
 	if c.ActualMin != nil && !validActualMin(*c.ActualMin) {
 		return classBad("errors.classesBadActual")
 	}
-	if c.Kind != "individual" && c.Kind != "group" {
+	if c.Kind != "individual" && c.Kind != "group" && c.Kind != "self" {
 		return classBad("errors.classesBadKind")
 	}
 	switch c.Status {

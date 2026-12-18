@@ -3486,4 +3486,16 @@ S is FSRS stability in days. 180 days (`srs.ProgressFullDays`) is a declared dis
 
 **Amendment 2026-12-17 *(user request)*.** The «held / skipped» question is dropped. A class is held automatically once start + effective length has passed; the status is derived from the clock (migration 00029 turns old `skipped` rows into planned with `actual_min = 0`, i.e. 0 minutes). Its minutes now **do** count: `stats.Store` adds finished classes to each day's `active_ms` at read time (Days, Totals, StarsTotal), so «Всего занимался», the streak and the stars include them, and deleting the class from the calendar removes them. Still never written to `daily_log`, so there is nothing to go stale. The earlier «never counts toward the streak» is superseded.
 
+**Amendment 2026-12-18 *(user request)*.** A third kind, `self` («Самостоятельное»): the learner's own study, logged by hand like a class (migration 00030 rebuilds the table to widen the `kind` CHECK). The dialog defaults a `self` entry on today to end now, so it counts at once; «Записать самостоятельное» on the page opens the dialog with it preselected. Same rules otherwise: no timer, nothing written to `daily_log`.
+
 **Consequence.** The note is the learner's own text sent to their configured endpoint (default off or local); documented in API.md. The ranking is shallow lexical matching, not understanding, and says so by its label. Suggestion status and titles are frozen at generation time. **Rejected:** a timer; writing class minutes to `daily_log`; a free-text topic from the model (unvalidated); a timezone column.
+
+## ADR-105 — Time on a grammar lesson counts toward the day's minutes
+
+**Status:** accepted 2026-12-18 *(user request)* · follows [ADR-044](#adr-044), [ADR-102](#adr-102)
+
+**Context.** Reading a grammar lesson moved no counter, though it is study; only drill answers reported time.
+
+**Decision.** `GrammarView` runs `useActiveTime` (visible tab, 2-minute idle window, shorter than writing's 5: a tab left open and forgotten adds at most 2 minutes, and the server clamps every report to 60 s) while a topic's lesson is shown and the learner is not in the exercises, posting to `POST /api/grammar/time`, the same handler as `/api/writing/time`: 60 s clamp, `daily_log.active_ms` only (no `read_s`, no `due_left`). No scheduling or card state is touched.
+
+**Consequence.** Time with the exercises is not added here, because each answer already reports its duration. The tutor panel open on the lesson page counts as lesson time. **Rejected:** counting the whole page including drills (double count).

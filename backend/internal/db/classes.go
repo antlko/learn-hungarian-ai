@@ -14,7 +14,7 @@ import (
 type ClassSession struct {
 	ID          int64
 	Title       string
-	Kind        string // individual | group
+	Kind        string // individual | group | self
 	Date        string // YYYY-MM-DD
 	StartTime   string // HH:MM
 	PlannedMin  int

@@ -7,12 +7,12 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { classesApi } from '@/api'
-import { DURATION_PRESETS } from '@/lib/classes'
+import { DURATION_PRESETS, todayYmd } from '@/lib/classes'
 import { describeError } from '@/lib/errors'
 import type { ClassKind, ClassSession } from '@/types'
 
 /** «Добавить занятие»: the date is prefilled with the selected day; the length is the learner's to set. */
-const props = defineProps<{ open: boolean; date: string; item?: ClassSession | null }>()
+const props = defineProps<{ open: boolean; date: string; item?: ClassSession | null; kind?: ClassKind }>()
 const emit = defineEmits<{ close: []; created: [c: ClassSession]; saved: [c: ClassSession] }>()
 const { t } = useI18n()
 
@@ -22,6 +22,7 @@ const planned = ref<number>(60)
 const custom = ref<string | number>('')
 const kind = ref<ClassKind>('individual')
 const title = ref('')
+const timeTouched = ref(false)
 const busy = ref(false)
 const error = ref('')
 
@@ -35,11 +36,26 @@ watch(
     date.value = it?.date ?? props.date
     title.value = it?.title ?? ''
     startTime.value = it?.startTime ?? startTime.value
-    kind.value = it?.kind ?? 'individual'
+    kind.value = it?.kind ?? props.kind ?? 'individual'
+    timeTouched.value = !!it
     planned.value = it?.plannedMin ?? 60
     if (it && !DURATION_PRESETS.includes(it.plannedMin)) custom.value = String(it.plannedMin)
   },
 )
+
+// Self-study is logged after the fact: unless the learner picked a time, it
+// ends now, so it counts at once (a class counts once start + length passed).
+function endsNowStart(): string {
+  const now = new Date()
+  const mins = Math.max(0, now.getHours() * 60 + now.getMinutes() - planned.value)
+  return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`
+}
+function syncSelfTime() {
+  if (!props.item && kind.value === 'self' && !timeTouched.value && date.value === todayYmd()) {
+    startTime.value = endsNowStart()
+  }
+}
+watch([kind, planned, date, () => props.open], syncSelfTime)
 
 function pickPreset(n: number) {
   planned.value = n
@@ -89,8 +105,10 @@ const off = 'border-border hover:bg-accent'
 
       <div class="flex flex-col gap-1.5">
         <Label for="class-title">{{ t('classes.titleLabel') }}</Label>
-        <Input id="class-title" v-model="title" maxlength="120" :placeholder="t('classes.titlePlaceholder')" />
+        <Input id="class-title" v-model="title" maxlength="120" :placeholder="t(kind === 'self' ? 'classes.defaultSelfTitle' : 'classes.titlePlaceholder')" />
       </div>
+
+      <p v-if="kind === 'self'" class="text-xs text-muted-foreground">{{ t('classes.selfHint') }}</p>
 
       <div class="grid grid-cols-2 gap-3">
         <div class="flex flex-col gap-1.5">
@@ -99,7 +117,7 @@ const off = 'border-border hover:bg-accent'
         </div>
         <div class="flex flex-col gap-1.5">
           <Label for="class-time">{{ t('classes.startTime') }}</Label>
-          <Input id="class-time" v-model="startTime" type="time" required />
+          <Input id="class-time" v-model="startTime" type="time" required @input="timeTouched = true" />
         </div>
       </div>
 
@@ -138,7 +156,7 @@ const off = 'border-border hover:bg-accent'
         <span class="text-sm font-medium">{{ t('classes.kindLabel') }}</span>
         <div role="radiogroup" :aria-label="t('classes.kindLabel')" class="flex flex-wrap gap-2">
           <button
-            v-for="k in ['individual', 'group'] as ClassKind[]"
+            v-for="k in ['individual', 'group', 'self'] as ClassKind[]"
             :key="k"
             type="button"
             role="radio"

@@ -851,6 +851,7 @@ export"* in the shape ADR-011 itself named as honest. **Not** an `.apkg`: that r
 
 | Method | Path | Status | Notes |
 | --- | --- | --- | --- |
+| `POST` | `/api/grammar/time` | ✅ | same as `/api/writing/time` — time with a grammar topic's lesson open (not the exercises, which report their own duration), [ADR-105](../.claude/DECISIONS.md#adr-105) |
 | `POST` | `/api/writing/time` | ✅ | `{seconds}` → `{seconds, activeMs}`; same 60 s clamp as reading. Credits `daily_log.active_ms` only (no `read_s`, no `due_left`) — time with a «Письмо» piece open ([ADR-102](../.claude/DECISIONS.md#adr-102)) |
 | `POST` | `/api/reading/progress` | ✅ | `{seconds}` → `{seconds, activeMs}` — what was actually credited, echoed because the clamp means the two can differ. Clamped to 60 s per report, the same bound listening has. The reader was the one loop that reported nothing, so an hour with a text left the day's minutes unmoved and the streak unmet ([ADR-044](../.claude/DECISIONS.md#adr-044)). Zero is accepted and credits nothing — an idle tick is the normal case |
 
@@ -985,7 +986,7 @@ written to `daily_log`, the streak or the stars**. Dates are local `YYYY-MM-DD`,
 | Method | Path | Status | Notes |
 |---|---|---|---|
 | `GET` | `/api/classes?from=&to=` | ✅ | both required, inclusive, ≤ 400 days → `{items: [ClassSession], totals: {count, heldCount, plannedMin, heldMin}}`, ordered by date, startTime, id. `plannedMin` sums all classes; `heldMin` sums finished classes at `effectiveMin` |
-| `POST` | `/api/classes` | ✅ | `{title?, kind? ("individual" default \| "group"), date, startTime, plannedMin, notes?}` → **201** `ClassSession` (status starts `planned`) |
+| `POST` | `/api/classes` | ✅ | `{title?, kind? ("individual" default \| "group" \| "self"), date, startTime, plannedMin, notes?}` → **201** `ClassSession` (status starts `planned`) |
 | `GET` | `/api/classes/:id` | ✅ | `ClassSession` |
 | `PATCH` | `/api/classes/:id` | ✅ | every field optional: `{title, kind, date, startTime, plannedMin, actualMin, clearActualMin, notes}` → `ClassSession`. `clearActualMin: true` returns to the planned length |
 | `DELETE` | `/api/classes/:id` | ✅ | 204 |
