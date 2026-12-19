@@ -5,6 +5,11 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.20.1] — 2026-12-19 — Build fix
+
+### Fixed
+- **CI and the Docker image build failed** since 1.19.0: the class dialog had a prop and a local value both called `kind` (ESLint `vue/no-dupe-keys`). The prop is now `initialKind`. No change for the learner; v1.20.0 has the same features but no image.
+
 ## [1.20.0] — 2026-12-19 — Solo and coloured classes
 
 ### Changed

@@ -255,7 +255,7 @@ const statusTone = (s: ClassStatus) => (s === 'held' ? 'known' : 'outline')
       <p class="text-xs text-muted-foreground">{{ t('classes.honest') }}</p>
     </template>
 
-    <AddClassDialog :open="adding" :date="selected" :kind="addKind" @close="adding = false" @created="onCreated" />
+    <AddClassDialog :open="adding" :date="selected" :initial-kind="addKind" @close="adding = false" @created="onCreated" />
     <AddClassDialog :open="!!editing" :date="selected" :item="editing" @close="cancelEdit" @saved="onSaved" />
     <ClassDetail :item="opened" @close="openId = null" @updated="onUpdated" @deleted="onDeleted" @edit="startEdit" />
   </div>

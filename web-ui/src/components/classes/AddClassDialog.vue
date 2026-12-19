@@ -12,7 +12,7 @@ import { describeError } from '@/lib/errors'
 import type { ClassKind, ClassSession } from '@/types'
 
 /** «Добавить занятие»: the date is prefilled with the selected day; the length is the learner's to set. */
-const props = defineProps<{ open: boolean; date: string; item?: ClassSession | null; kind?: ClassKind }>()
+const props = defineProps<{ open: boolean; date: string; item?: ClassSession | null; initialKind?: ClassKind }>()
 const emit = defineEmits<{ close: []; created: [c: ClassSession]; saved: [c: ClassSession] }>()
 const { t } = useI18n()
 
@@ -36,7 +36,7 @@ watch(
     date.value = it?.date ?? props.date
     title.value = it?.title ?? ''
     startTime.value = it?.startTime ?? startTime.value
-    kind.value = it?.kind ?? props.kind ?? 'individual'
+    kind.value = it?.kind ?? props.initialKind ?? 'individual'
     timeTouched.value = !!it
     planned.value = it?.plannedMin ?? 60
     if (it && !DURATION_PRESETS.includes(it.plannedMin)) custom.value = String(it.plannedMin)
