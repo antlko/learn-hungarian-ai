@@ -5,6 +5,12 @@ the project uses [semantic versioning](https://semver.org/). Every design decisi
 is an ADR in [`.claude/DECISIONS.md`](.claude/DECISIONS.md), and every pedagogical claim traces to a
 note in [`.claude/research/`](.claude/research/README.md).
 
+## [1.20.0] — 2026-12-19 — Solo and coloured classes
+
+### Changed
+- **«Самостоятельное» is now «Соло»** (English: "Solo") everywhere in «Занятия».
+- **The calendar colours a class by its format:** individual teal, group paprika, solo green. A held class is a solid fill, a planned one a light tint, so the status is still readable.
+
 ## [1.19.0] — 2026-12-18 — Self-study and grammar time
 
 ### Added

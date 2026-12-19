@@ -1393,14 +1393,13 @@ it differs from the API's `totals.plannedMin`, which also includes held ones); t
 (own small component, Monday first, month and weekday names from `Intl` in the UI locale, today filled, the
 selected day ringed, «Сегодня» and prev/next buttons); the selected day's classes; «Ближайшие» (next planned
 classes within 60 days); a one-line note that a finished class counts by itself and a cancelled one is deleted. Each day is one
-button: from `sm` up a chip per class with its start time (held green, planned
-primary), below `sm` only dots, and the day list carries the detail. Loading shows skeletons; with no class at
+button: from `sm` up a chip per class with its start time (colour = format: individual teal, group paprika, solo green; held = solid fill, planned = tint), below `sm` only dots, and the day list carries the detail. Loading shows skeletons; with no class at
 all an empty state explains the feature and offers «Добавить занятие».
 
 ### 7b.2 Add and detail
 **«Добавить занятие»** (centred dialog on desktop, sheet on a phone): optional title (placeholder «Занятие с
 учителем»), date (prefilled with the selected day), start time, length as chips 30/45/60/90/120 min plus a
-free minutes field (5–600), format Индивидуальное / Групповое / Самостоятельное (own study: on today the start time defaults to «ends now», so it counts at once; header button «Записать самостоятельное» opens the dialog with this format preselected). **Detail** (same dialog component): status as plain text
+free minutes field (5–600), format Индивидуальное / Групповое / Соло (own study: on today the start time defaults to «ends now», so it counts at once; header button «Записать самостоятельное» opens the dialog with this format preselected). **Detail** (same dialog component): status as plain text
 (Запланировано / Состоялось, derived from the clock); «Фактическая длительность» (placeholder = planned; empty or «По
 плану» clears it; 0–600); notes «Что мы учили» (≤ 8000, saved on blur with a visible «Сохранено»); inline
 two-step delete («Удалить занятие вместе с заметками?», disarms after ~5 s, focus on «Отмена»). A planned class

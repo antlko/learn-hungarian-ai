@@ -2062,7 +2062,7 @@
     "logSelf": "Log self-study",
     "selfHint": "Studied on your own? Pick how long; the time is logged as already done.",
     "kindLabel": "Format",
-    "kind": { "individual": "Individual", "group": "Group", "self": "Self-study" },
+    "kind": { "individual": "Individual", "group": "Group", "self": "Solo" },
     "status": "Status",
     "statusName": { "planned": "Planned", "held": "Held" },
     "countedHint": "counted in your stats; if it did not happen, delete it",

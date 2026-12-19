@@ -44,13 +44,24 @@ const byDay = computed(() => {
   return m
 })
 
+// Colour = kind (teal individual, paprika group, sage solo); a held class is
+// a solid fill, a planned one a tint, so status stays readable too.
+const KIND_TINT: Record<string, string> = {
+  individual: 'bg-primary/10 text-primary',
+  group: 'bg-paprika/15 text-paprika',
+  self: 'bg-known/15 text-known',
+}
+const KIND_SOLID: Record<string, string> = {
+  individual: 'bg-primary text-primary-foreground',
+  group: 'bg-paprika text-background',
+  self: 'bg-known text-background',
+}
+const KIND_DOT: Record<string, string> = { individual: 'bg-primary', group: 'bg-paprika', self: 'bg-known' }
 function chipClass(c: ClassSession) {
-  if (c.status === 'held') return 'bg-known/15 text-known'
-  return 'bg-primary/10 text-primary'
+  return (c.status === 'held' ? KIND_SOLID : KIND_TINT)[c.kind] ?? KIND_TINT.individual
 }
 function dotClass(c: ClassSession) {
-  if (c.status === 'held') return 'bg-known'
-  return 'bg-primary'
+  return KIND_DOT[c.kind] ?? KIND_DOT.individual
 }
 function label(d: string) {
   const n = byDay.value.get(d)?.length ?? 0
